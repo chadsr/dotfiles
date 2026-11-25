@@ -19,15 +19,12 @@
   "mcp": {
     "servers": {
       "MCP_DOCKER": {
-        "command": [
-          "docker",
-          "mcp",
-          "gateway",
-          "run",
-          "--profile",
-          "dev-tools"
-        ],
-        "type": "local"
+        "headers": {
+          "Authorization": "Bearer {file:/run/user/1000/docker-mcp-gateway/token}"
+        },
+        "oauth": false,
+        "type": "remote",
+        "url": "http://172.17.0.1:8811/mcp"
       }
       // "debugmcp": {
       //   "type": "remote",
