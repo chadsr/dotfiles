@@ -18,7 +18,7 @@
   },
   "mcp": {
     "servers": {
-      "MCP_DOCKER": {
+      "MCP_GATEWAY": {
         "headers": {
           "Authorization": "Bearer {file:/run/user/1000/docker-mcp-gateway/token}"
         },
