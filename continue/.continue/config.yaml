@@ -22,7 +22,7 @@ models:
     roles:
       - embed
 mcpServers:
-  - name: MCP_DOCKER
+  - name: MCP_GATEWAY
     command: docker
     args:
       - mcp
