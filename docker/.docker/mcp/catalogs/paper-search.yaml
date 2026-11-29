@@ -1,0 +1,9 @@
+name: paper-search
+title: Paper Search
+type: server
+description: MCP, CLI, Skills for searching and downloading academic papers from multiple sources like arXiv, PubMed, bioRxiv, etc.
+icon: https://avatars.githubusercontent.com/u/197887910?v=4
+readme: https://desktop.docker.com/mcp/catalog/v3/readme/paper-search.md
+# Stock, as in Docker's catalog. The profile selects only the search and read tools:
+# a download would stay inside the server's container.
+image: mcp/paper-search:latest@sha256:19d0af269a5531403fbb042aad8277d1a9ec2315c972769c7ca8efb3a76eca34

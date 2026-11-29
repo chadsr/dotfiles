@@ -17,7 +17,9 @@ prepare)
   grep -qxF /.oc-sync-out/ "$t/.git/info/exclude" 2>/dev/null || echo /.oc-sync-out/ >>"$t/.git/info/exclude"
   rm -rf "$t/.oc-sync-out"
   # A submodule arrives as plain files: remove the previous copy first.
-  git -c core.quotePath=false -C "$t" ls-files --stage | grep "^160000" | cut -f2- | while IFS= read -r p; do rm -rf "${t:?}/${p:?}"; done
+  git -c core.quotePath=false -C "$t" ls-files --stage | grep "^160000" | cut -f2- | while IFS= read -r p; do
+    rm -rf "${t:?}/${p:?}"
+  done
   git -C "$t" reset -q --hard HEAD
   git -C "$t" clean -qfd
   ;;

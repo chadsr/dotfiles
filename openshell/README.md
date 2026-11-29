@@ -1,26 +1,27 @@
 # OpenShell
 
-> Run OpenCode for a git repository inside an OpenShell sandbox: your working
-> tree goes in, and the agent's work comes back when you quit.
+> Run OpenCode for a git repository inside an OpenShell sandbox: your working tree goes in,
+> and the agent's work comes back when you quit.
 
 ## Quick start
 
-You need the `openshell` CLI with its gateway running, Docker and `pass`. The
-MCP servers also need the `docker` package.
+You need the `openshell` CLI with its gateway running, Docker and `pass`.
+The MCP servers also need the `docker` package.
+`setup.sh` stows this package and links `gateway.toml` for the gateway.
 
 ```sh
 # 1. the two secrets (once)
 openssl rand -hex 32 | pass insert -e openshell/MCP_GATEWAY_AUTH_TOKEN
 pass insert openshell/ZAI_CODING_PLAN_API_KEY
 # 2. the profiles and providers (once)
-stow openshell && oc setup
+oc setup
 # 3. a session, from anywhere inside a git repository
 oc
 ```
 
 The first `oc` builds the image `openshell-opencode` and creates the sandbox.
-OpenCode works on a copy of the repository; when you quit, the agent's commits
-land on your branch and its uncommitted edits on your working tree.
+OpenCode works on a copy of the repository; when you quit,
+the agent's commits land on your branch and its uncommitted edits on your working tree.
 
 ## Usage
 
@@ -31,100 +32,121 @@ land on your branch and its uncommitted edits on your working tree.
 | `oc push [dir]`    | Send your branch and uncommitted files.               |
 | `oc stop [dir]`    | Sync out, then stop the sandbox.                      |
 | `oc rebuild [dir]` | Rebuild the image; a new image replaces the sandbox.  |
-| `oc setup`         | Import or update the profiles; run after editing one. |
+| `oc setup`         | Import or update the profiles and providers.         |
 
-`[dir]` defaults to the current directory. One session per repository at a
-time: a second `oc` there stops at a lock.
+`[dir]` defaults to the current directory.
+One session per repository at a time: a second `oc` there stops at a lock.
 
 ## How it works
 
-1. **In:** the commits of your branch as a git bundle, then the tracked and
-   not-ignored files, uncommitted edits included. Your `~/.agents/skills` and
-   OpenCode config are copied in too, and `mise install` runs for the
-   repository's tools.
-2. **Run:** OpenCode in the sandbox, with nothing mounted and placeholders
-   instead of secrets. MCP servers stay on the host, behind the allowlist of
-   the `mcp-gateway` profile.
-3. **Out:** the agent's commits fast-forward your branch, or wait on
-   `refs/oc-sync/<sandbox>` for a `git merge` when your branch moved since
-   launch. Its uncommitted edits come back as one patch; a hunk that clashes
-   with your own edits is left in a `<file>.rej` file.
+1. **In:** the commits of your branch as a git bundle, then the tracked and not-ignored files,
+   uncommitted edits included.
+   Your `~/.agents/skills` and OpenCode config are copied in too, and `mise install` runs for the repository's tools.
+2. **Run:** OpenCode in the sandbox, with nothing of yours mounted and placeholders instead of secrets.
+   The one mount is the host's Docker MCP downloads, read-only at `/mnt/mcp-downloads`.
+   MCP servers stay on the host, behind the allowlist of the `mcp-gateway` profile.
+3. **Out:** the agent's commits fast-forward your branch,
+   or wait on `refs/oc-sync/<sandbox>` for a `git merge` when your branch moved since launch.
+   A second tip parked there goes to `refs/oc-sync/<sandbox>-<hash>`.
+   A fast-forward keeps your uncommitted files; staged changes become unstaged.
+   The agent's uncommitted edits come back as one patch;
+   a hunk that clashes with your own edits is left in a `<file>.rej` file.
 
 ## Configuration
 
-Everything lives in `.config/openshell/`. The code is `.local/bin/oc` and its
-sandbox side, `.local/lib/oc/sandbox.sh`.
+Everything lives in `.config/openshell/`.
+The code is `.local/bin/oc` and its sandbox side, `.local/lib/oc/sandbox.sh`.
 
 | To change              | Edit                        | Then         |
 | ---------------------- | --------------------------- | ------------ |
 | The MCP tool allowlist | `profiles/mcp-gateway.yaml` | `oc setup`   |
 | Allowed network access | `policies/opencode.yaml`    | `oc`         |
 | The sandbox image      | `images/opencode/`          | `oc rebuild` |
+| The downloads mount    | `oc` (`DOWNLOADS_MOUNT`)    | `oc`         |
 
-In the profile, `deny_rules` win over `rules`. Do not add the MCP endpoint to
-the policy: the profile contributes it.
+The downloads path is also in `policies/opencode.yaml`.
+
+In the profile, `deny_rules` win over `rules`.
+Do not add the MCP endpoint to the policy: the profile contributes it.
+
+`oc setup` works one way: it replaces the gateway's stored profile with the repo file.
+A change made with the CLI is lost unless you copy it into the file first.
+`oc` stops with `run 'oc setup'` when a profile file changed since the last one.
+A sandbox gets `policies/opencode.yaml` when it is created,
+so an edit made with `openshell policy` is replaced at the next recreation.
+
+The downloads mount needs `allow_driver_config` in `gateway.toml`, which the gateway reads when it starts.
+`docker-mcp-gateway-run` creates the `docker-mcp-downloads` volume with the labels the gateway requires,
+and gives its root to uid 1000, the user of the servers that write to it, at every start.
+`oc` creates the labelled volume only when it is missing; the sandbox only reads it.
 
 > [!IMPORTANT]
 > A changed image, policy or profile makes the next `oc` replace the sandbox,
-> and work that was not pulled is gone with it. `oc` refuses while the sandbox
-> holds unsynced work.
+> and work that was not pulled is gone with it.
+> `oc` refuses while the sandbox holds unsynced work.
 
 ## Secrets
 
-`pass` is the only place a secret is stored. `oc setup` creates each provider
-from the `pass` entry `openshell/<ENV_VAR>` named in its profile.
+`pass` is the only place a secret is stored.
+`oc setup` creates each provider from the `pass` entry `openshell/<ENV_VAR>` named in its profile and, on every run,
+stores that entry's current value again.
 
-To rotate a value, update the `pass` entry first, then the provider:
-
-```sh
-export MCP_GATEWAY_AUTH_TOKEN="$(pass show openshell/MCP_GATEWAY_AUTH_TOKEN)"
-openshell provider update mcp-gateway --credential MCP_GATEWAY_AUTH_TOKEN --wait
-```
-
-The API key rotates the same way: `ZAI_CODING_PLAN_API_KEY` and
-`zai-coding-plan`.
-
-The gateway reads its token file only at start, so a rotated gateway token
-also needs this (restart a running `opencode serve` in the sandbox too):
-
-```sh
-docker-mcp-token --refresh && \
-  systemctl --user restart docker-mcp-gateway.service
-```
+To rotate a value, update the `pass` entry, then run `oc setup`.
+It updates the providers and the gateway's token file, and restarts a running gateway when the token changed.
+A session that is already open in a sandbox needs a restart.
 
 ## Troubleshooting
 
-- **`WARNING: no gateway token` or `WARNING: docker-mcp-token not found`**:
-  MCP is refused, the session still runs. Stow the `docker` package and start
-  the gateway socket:
+- **`WARNING: no gateway token` or `WARNING: docker-mcp-token not found`**: MCP is refused, the session still runs.
+  Stow the `docker` package and start the gateway socket:
 
   ```sh
   systemctl --user enable --now docker-mcp-gateway.socket
   ```
 
-- **`ERROR: missing pass entry openshell/<VAR>`**: add it with
-  `pass insert openshell/<VAR>`, then run `oc setup` again.
+  A gateway start that fails (exit status 78) stays failed until the socket proxy stops,
+  5 minutes after the last connection.
+  Fix the cause, then:
+
+  ```sh
+  systemctl --user restart docker-mcp-gateway.service
+  ```
+
+- **`ERROR: missing pass entry openshell/<VAR>`**: add it with `pass insert openshell/<VAR>`, then run `oc setup` again.
 - **MCP 403 in the sandbox** (`Version negotiation failed`):
-  `openshell logs <sandbox> --source sandbox | grep DENIED` prints the denied
-  protocol version or method. Allow it in `profiles/mcp-gateway.yaml` and run
-  `oc setup`.
-- **`… holds unsynced work`**: the sandbox has work that is not on the host
-  yet. `oc pull <dir>` brings it back; delete the state file it names to
-  discard it.
-- **`ERROR: the work is still in sandbox …`**: nothing is lost. Fix the cause,
-  then run `oc pull <dir>`.
-- **`*.rej` files**: the agent changed lines you had changed too. Merge them by
-  hand; the whole patch is kept as
-  `~/.local/state/oc-sync/<sandbox>.rejected.patch`.
+  `openshell logs <sandbox> --source sandbox | grep DENIED` prints the denied protocol version or method.
+  Allow it in `profiles/mcp-gateway.yaml` and run `oc setup`.
+- **`… holds unsynced work`**: the sandbox has work that is not on the host yet.
+  `oc pull <dir>` brings it back; delete the state file it names to discard it.
+- **`ERROR: the work is still in sandbox …`**: nothing is lost.
+  Fix the cause, then run `oc pull <dir>`.
+- **`ERROR: … is gone`**: the checkout is no longer in the sandbox, or the sandbox itself is gone.
+  What changed there since the last sync cannot be pulled;
+  `oc` drops the state file and the next `oc` sends a full copy.
+- **`ERROR: sandbox … does not start`**: `oc` prints the gateway's message.
+  A sandbox that stays in an error state needs `openshell sandbox stop <sandbox>`, then `oc` again.
+  With unsynced work inside, `oc` keeps the sandbox and names the state file.
+- **`sandbox create` fails naming a label of `docker-mcp-downloads`**:
+  a Docker MCP server created the volume without it.
+  Run `docker volume rm docker-mcp-downloads` while no MCP server or sandbox holds it; the next `oc` creates it again.
+- **`*.rej` files**: the agent changed lines you had changed too.
+  Merge them by hand; the whole patch is kept as `~/.local/state/oc-sync/<sandbox>.rejected-<time>.patch`.
+- **`ERROR: nothing was applied: git apply drops a file …`**:
+  you deleted or renamed on the host a file the agent edited,
+  or you created a file with the name of one the agent added.
+  Nothing is applied and the pull is not recorded.
+  Set the host file right and run `oc pull <dir>`, or delete the state file to discard the sandbox's work.
 
 ## Limits
 
-- Host edits reach the sandbox at the next `oc`; the sandbox's work reaches
-  the host only through a pull.
+- Host edits reach the sandbox at the next `oc`; the sandbox's work reaches the host only through a pull.
 - gitignored files are not sent.
-- A submodule goes in as a plain directory: its files are there, but edits
-  inside it do not come back.
-- The agent cannot push to GitHub from inside the sandbox. Commits leave
-  through a pull.
-- `basedpyright-langserver` is not in the image; a repository that needs it
-  must provide it through mise or uv.
+- A submodule goes in as a plain directory: its files are there, but edits inside it do not come back.
+- Stashes and commits on other branches stay in the sandbox; they are gone when the sandbox is replaced.
+- Containers cannot run inside a sandbox: the agent can write a Dockerfile or compose file, but you run it on the host.
+- Two sessions that declare one openspec store pull one after the other;
+  the second one's commits wait on `refs/oc-sync/<sandbox>` in the store.
+- Only the store itself is synced, not the `members` its context lists.
+- The agent cannot push to GitHub from inside the sandbox.
+  Commits leave through a pull.
+- `basedpyright-langserver` is not in the image; a repository that needs it must provide it through mise.

@@ -1,0 +1,31 @@
+{
+  // Custom MCP servers only (image tags/digests, npx and uvx pins)
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "schedule": ["monthly"],
+  "enabledManagers": ["custom.regex"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["docker/.docker/mcp/catalogs/*.yaml"],
+      "matchStrings": [
+        "image:\\s*(?<depName>[^\\s'\":@]+):(?<currentValue>[^\\s'\"@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+      ],
+      "datasourceTemplate": "docker",
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["docker/.docker/mcp/catalogs/*.yaml"],
+      "matchStrings": [
+        "npx[\\s'\",-]+(?:--yes[\\s'\",-]+)?(?<depName>@?[^@\\s'\"]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)",
+      ],
+      "datasourceTemplate": "npm",
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["docker/.docker/mcp/catalogs/*.yaml"],
+      "matchStrings": ["uvx\\s+(?<depName>@?[^@\\s'\"]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "pypi",
+      "versioningTemplate": "pep440",
+    },
+  ],
+}

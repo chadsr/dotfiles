@@ -10,4 +10,12 @@ if [[ ! -s "$TOKEN_FILE" ]]; then
 fi
 MCP_GATEWAY_AUTH_TOKEN="$(<"$TOKEN_FILE")"
 export MCP_GATEWAY_AUTH_TOKEN
+# Carries the labels OpenShell needs to mount this volume
+/usr/bin/docker volume inspect docker-mcp-downloads >/dev/null 2>&1 ||
+  /usr/bin/docker volume create --label openshell.ai/sandbox-attachable=true \
+    --label openshell.ai/sandbox-attachable-workspace=default docker-mcp-downloads >/dev/null
+# Its root belongs to uid 1000, the user the servers write as; a new volume is root's.
+/usr/bin/docker run --rm --network none --cap-drop ALL --cap-add CHOWN --user 0:0 \
+  --volume docker-mcp-downloads:/mnt/mcp-downloads busybox:stable-musl chown 1000:1000 /mnt/mcp-downloads ||
+  echo "warning: docker-mcp-downloads is not uid 1000's: servers running as uid 1000 cannot write to it" >&2
 exec /usr/bin/docker mcp gateway run --transport streaming --host 172.17.0.1 --port 18811 --profile dev-tools

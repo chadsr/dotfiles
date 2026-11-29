@@ -43,9 +43,42 @@
       "action": "external_directory",
       "effect": "allow",
       "resource": "/tmp/opencode/**"
+    },
+    {
+      "action": "external_directory",
+      "effect": "allow",
+      // The openspec stores oc syncs into the sandbox.
+      "resource": "/sandbox/openspec/stores/**"
     }
   ],
-  "plugins": ["@tarquinen/opencode-dcp@latest"],
+  "plugins": [
+    "@tarquinen/opencode-dcp@latest",
+    "@dietrichgebert/ponytail@latest"
+  ],
+  // Deny wildcard and root for every agent. `?` matches one char.
+  "policies": [
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "external_directory:?"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "external_directory:/"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "external_directory:/?"
+    },
+    // The GitHub CLI is off limits for every agent.
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:gh*"
+    }
+  ],
   "providers": {
     "zai-coding-plan": {
       "models": {

@@ -1,8 +1,12 @@
 # Sandbox policy for OpenCode. A change makes the next `oc` recreate the sandbox.
 filesystem_policy:
   include_workdir: true
-  read_only: [/bin, /usr, /lib, /etc, /app, /proc, /var/log, /dev/urandom]
+  # Mounted read-only by oc: the host's Docker MCP downloads.
+  read_only: [/bin, /usr, /lib, /etc, /app, /proc, /var/log, /dev/urandom, /mnt/mcp-downloads]
   read_write: [/tmp, /dev/null]
+# Never run without the filesystem rules: fail to start instead.
+landlock:
+  compatibility: hard_requirement
 # The MCP gateway endpoint comes from the mcp-gateway profile: no rule for it here.
 network_policies:
   sandbox_mcp:
@@ -27,6 +31,12 @@ network_policies:
     name: Sandbox mise tool downloads
     endpoints:
       - host: mise-versions.jdx.dev
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # Signature check of the tools it downloads.
+      - host: tuf-repo-cdn.sigstore.dev
         port: 443
         protocol: rest
         access: read-only
@@ -56,6 +66,13 @@ network_policies:
         protocol: rest
         access: read-only
         enforcement: enforce
+      # Tools mise installs through npm (prettier).
+      - host: registry.npmjs.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+        allow_encoded_slash: true
     binaries:
       - path: /usr/bin/mise
 version: 1

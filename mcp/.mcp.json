@@ -1,9 +1,12 @@
 {
   "mcpServers": {
     "MCP_GATEWAY": {
-      "args": ["mcp", "gateway", "run", "--profile", "dev-tools"],
-      "command": "docker",
-      "disable": false
+      "disable": false,
+      "headers": {
+        "Authorization": "Bearer ${MCP_GATEWAY_AUTH_TOKEN}"
+      },
+      "type": "http",
+      "url": "http://172.17.0.1:8811/mcp"
     }
   }
 }

@@ -1,0 +1,37 @@
+name: chrome-devtools
+title: Chrome DevTools MCP
+type: server
+description: 'MCP server for Chrome DevTools'
+image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+longLived: true
+user: '1000:1000'
+# The shared folder is the workspace: file names and the temp folder land there.
+env:
+  - name: TMPDIR
+    value: /mnt/mcp-downloads/.chrome-devtools-tmp
+  # Node would keep a compile cache under TMPDIR
+  - name: NODE_DISABLE_COMPILE_CACHE
+    value: '1'
+# Each start empties the temp folder and removes Chrome's stale profile locks,
+# which would keep it from starting. The gateway drops every brace from a command.
+command:
+  - sh
+  - -c
+  - |
+    rm -f /home/ubuntu/chrome-prof/SingletonLock /home/ubuntu/chrome-prof/SingletonCookie
+    rm -f /home/ubuntu/chrome-prof/SingletonSocket
+    rm -rf /mnt/mcp-downloads/.chrome-devtools-tmp
+    mkdir -p /mnt/mcp-downloads/.chrome-devtools-tmp
+    cd /mnt/mcp-downloads
+    exec npx --yes chrome-devtools-mcp@1.14.0 \
+      --workspace=/mnt/mcp-downloads \
+      --executablePath=$(find /ms-playwright -type f -name chrome | head -1) \
+      --headless \
+      --chromeArg=--no-sandbox \
+      --chromeArg=--disable-dev-shm-usage \
+      --userDataDir=/home/ubuntu/chrome-prof \
+      --no-usage-statistics
+# npm cache and browser profile
+volumes:
+  - docker-mcp-chrome-devtools-home:/home/ubuntu
+  - docker-mcp-downloads:/mnt/mcp-downloads

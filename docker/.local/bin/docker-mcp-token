@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Writes the docker MCP gateway bearer token to a token-only file.
-#   docker-mcp-token [--refresh]    write the file when it is missing or empty; --refresh always rewrites it
+#   docker-mcp-token [--refresh]    write the file when it is missing or empty
+#                                   --refresh syncs it with pass and prints changed or unchanged
 set -euo pipefail
 
 PASS_ENTRY=openshell/MCP_GATEWAY_AUTH_TOKEN
@@ -38,6 +39,11 @@ if [[ ! "$TOKEN" =~ $TOKEN_RE ]]; then
   echo "        generate a new one with: openssl rand -hex 32 | pass insert -e $PASS_ENTRY" >&2
   exit 1
 fi
+# --refresh says whether the value changed: the gateway reads the file at start only.
+if [[ "${1:-}" == --refresh && -s "$TOKEN_FILE" && "$(<"$TOKEN_FILE")" == "$TOKEN" ]]; then
+  echo unchanged
+  exit 0
+fi
 install -d -m 700 -- "$TOKEN_DIR"
 if ! (
   umask 077
@@ -47,3 +53,4 @@ if ! (
   echo "ERROR: could not write $TOKEN_FILE" >&2
   exit 1
 fi
+if [[ "${1:-}" == --refresh ]]; then echo changed; fi

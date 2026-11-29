@@ -1,0 +1,18 @@
+name: playwright
+title: Playwright
+type: server
+description: Playwright MCP server.
+icon: https://avatars.githubusercontent.com/u/6154722?v=4
+readme: https://desktop.docker.com/mcp/catalog/v3/readme/playwright.md
+# Microsoft's own image; the catalog's mcp/playwright is older.
+image: mcr.microsoft.com/playwright/mcp:latest@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
+longLived: true
+# Output lands in the shared folder and the reply names each file in full.
+# A bare file name is saved to the server's own home instead.
+env:
+  - name: PLAYWRIGHT_MCP_OUTPUT_DIR
+    value: /mnt/mcp-downloads/playwright
+  - name: PLAYWRIGHT_MCP_FILE_PATHS
+    value: absolute
+volumes:
+  - docker-mcp-downloads:/mnt/mcp-downloads

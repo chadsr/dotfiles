@@ -2,10 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/Opencode-DCP/opencode-dynamic-context-pruning/master/dcp.schema.json",
   "compress": {
     "modelMaxLimits": {
-      "provider/glm-5.4": "50%"
+      "zai-coding-plan/glm-5.3": "60%",
+      "zai-coding-plan/glm-5.4": "60%"
     },
     "modelMinLimits": {
-      "provider/glm-5.4": "20%"
+      "zai-coding-plan/glm-5.3": "20%",
+      "zai-coding-plan/glm-5.4": "20%"
     }
   }
 }

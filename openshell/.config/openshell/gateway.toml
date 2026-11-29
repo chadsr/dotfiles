@@ -10,3 +10,6 @@ compute_driver = "docker"
 [openshell.drivers.docker]
 # docker0 address, not loopback: the gateway rejects the host.openshell.internal Host header on loopback.
 host_gateway_ip = "172.17.0.1"
+
+# Lets oc mount the host's docker-mcp-downloads volume read-only (DOWNLOADS_MOUNT in oc).
+allow_driver_config = true

@@ -40,7 +40,7 @@ endpoints:
           method: resources/list
       - allow:
           method: resources/templates/list
-      # brave: 8 of 8 allowed.
+      # brave: allowed.
       - allow:
           method: tools/call
           tool: brave_image_search
@@ -65,14 +65,14 @@ endpoints:
       - allow:
           method: tools/call
           tool: brave_web_search
-      # context7: 2 of 2 allowed.
+      # context7: allowed.
       - allow:
           method: tools/call
-          tool: get-library-docs
+          tool: query-docs
       - allow:
           method: tools/call
           tool: resolve-library-id
-      # github-official: 23 of 41 allowed.
+      # github-official: allowed.
       - allow:
           method: tools/call
           tool: get_commit
@@ -111,6 +111,9 @@ endpoints:
           tool: list_commits
       - allow:
           method: tools/call
+          tool: list_issue_fields
+      - allow:
+          method: tools/call
           tool: list_issue_types
       - allow:
           method: tools/call
@@ -123,6 +126,9 @@ endpoints:
           tool: list_releases
       - allow:
           method: tools/call
+          tool: list_repository_collaborators
+      - allow:
+          method: tools/call
           tool: list_tags
       - allow:
           method: tools/call
@@ -130,6 +136,9 @@ endpoints:
       - allow:
           method: tools/call
           tool: search_code
+      - allow:
+          method: tools/call
+          tool: search_commits
       - allow:
           method: tools/call
           tool: search_issues
@@ -142,7 +151,10 @@ endpoints:
       - allow:
           method: tools/call
           tool: search_users
-      # playwright: 13 of 23 allowed.
+      - allow:
+          method: tools/call
+          tool: ui_get
+      # playwright: allowed.
       - allow:
           method: tools/call
           tool: browser_click
@@ -152,6 +164,18 @@ endpoints:
       - allow:
           method: tools/call
           tool: browser_console_messages
+      - allow:
+          method: tools/call
+          tool: browser_drag
+      - allow:
+          method: tools/call
+          tool: browser_evaluate
+      - allow:
+          method: tools/call
+          tool: browser_fill_form
+      - allow:
+          method: tools/call
+          tool: browser_handle_dialog
       - allow:
           method: tools/call
           tool: browser_hover
@@ -169,7 +193,13 @@ endpoints:
           tool: browser_network_requests
       - allow:
           method: tools/call
+          tool: browser_press_key
+      - allow:
+          method: tools/call
           tool: browser_resize
+      - allow:
+          method: tools/call
+          tool: browser_select_option
       - allow:
           method: tools/call
           tool: browser_snapshot
@@ -181,8 +211,11 @@ endpoints:
           tool: browser_take_screenshot
       - allow:
           method: tools/call
+          tool: browser_type
+      - allow:
+          method: tools/call
           tool: browser_wait_for
-      # io-github-ChromeDevTools-chrome-devtools-mcp: 18 of 29 allowed.
+      # chrome-devtools: allowed.
       - allow:
           method: tools/call
           tool: click
@@ -191,10 +224,28 @@ endpoints:
           tool: close_page
       - allow:
           method: tools/call
+          tool: drag
+      - allow:
+          method: tools/call
+          tool: emulate
+      - allow:
+          method: tools/call
+          tool: evaluate_script
+      - allow:
+          method: tools/call
+          tool: fill
+      - allow:
+          method: tools/call
+          tool: fill_form
+      - allow:
+          method: tools/call
           tool: get_console_message
       - allow:
           method: tools/call
           tool: get_network_request
+      - allow:
+          method: tools/call
+          tool: handle_dialog
       - allow:
           method: tools/call
           tool: hover
@@ -212,6 +263,9 @@ endpoints:
           tool: list_pages
       - allow:
           method: tools/call
+          tool: navigate_page
+      - allow:
+          method: tools/call
           tool: new_page
       - allow:
           method: tools/call
@@ -224,10 +278,16 @@ endpoints:
           tool: performance_stop_trace
       - allow:
           method: tools/call
+          tool: press_key
+      - allow:
+          method: tools/call
           tool: resize_page
       - allow:
           method: tools/call
           tool: select_page
+      - allow:
+          method: tools/call
+          tool: take_heapsnapshot
       - allow:
           method: tools/call
           tool: take_screenshot
@@ -236,8 +296,11 @@ endpoints:
           tool: take_snapshot
       - allow:
           method: tools/call
+          tool: type_text
+      - allow:
+          method: tools/call
           tool: wait_for
-      # penpot: 4 of 4 allowed.
+      # penpot: allowed.
       - allow:
           method: tools/call
           tool: execute_code
@@ -250,14 +313,20 @@ endpoints:
       - allow:
           method: tools/call
           tool: penpot_api_info
-      # io-github-SylphxAI-pdf-reader-mcp: 3 of 3 allowed.
+      # anymd: allowed.
       - allow:
           method: tools/call
-          tool: read_pdf
+          tool: inspect
       - allow:
           method: tools/call
-          tool: search_pdf
-      # paper-search: 57 of 57 allowed.
+          tool: outline
+      - allow:
+          method: tools/call
+          tool: read
+      - allow:
+          method: tools/call
+          tool: search
+      # paper-search: allowed.
       - allow:
           method: tools/call
           tool: get_crossref_paper_by_doi
@@ -266,13 +335,7 @@ endpoints:
           tool: read_arxiv_paper
       - allow:
           method: tools/call
-          tool: read_base_paper
-      - allow:
-          method: tools/call
           tool: read_biorxiv_paper
-      - allow:
-          method: tools/call
-          tool: read_citeseerx_paper
       - allow:
           method: tools/call
           tool: read_doaj_paper
@@ -290,22 +353,13 @@ endpoints:
           tool: read_openaire_paper
       - allow:
           method: tools/call
-          tool: read_semantic_paper
-      - allow:
-          method: tools/call
           tool: read_zenodo_paper
       - allow:
           method: tools/call
           tool: search_arxiv
       - allow:
           method: tools/call
-          tool: search_base
-      - allow:
-          method: tools/call
           tool: search_biorxiv
-      - allow:
-          method: tools/call
-          tool: search_citeseerx
       - allow:
           method: tools/call
           tool: search_core
@@ -314,19 +368,10 @@ endpoints:
           tool: search_crossref
       - allow:
           method: tools/call
-          tool: search_dblp
-      - allow:
-          method: tools/call
           tool: search_doaj
       - allow:
           method: tools/call
           tool: search_europepmc
-      - allow:
-          method: tools/call
-          tool: search_google_scholar
-      - allow:
-          method: tools/call
-          tool: search_hal
       - allow:
           method: tools/call
           tool: search_iacr
@@ -348,97 +393,22 @@ endpoints:
       - allow:
           method: tools/call
           tool: search_pubmed
-      - allow:
-          method: tools/call
-          tool: search_semantic
-      - allow:
-          method: tools/call
-          tool: search_ssrn
-      - allow:
-          method: tools/call
-          tool: search_unpaywall
-      - allow:
-          method: tools/call
-          tool: search_zenodo
-      # rest of paper-search and pdf-reader
-      - allow:
-          method: tools/call
-          tool: pdf_evidence
-      - allow:
-          method: tools/call
-          tool: download_arxiv
-      - allow:
-          method: tools/call
-          tool: download_base
-      - allow:
-          method: tools/call
-          tool: download_biorxiv
-      - allow:
-          method: tools/call
-          tool: download_citeseerx
-      - allow:
-          method: tools/call
-          tool: download_crossref
-      - allow:
-          method: tools/call
-          tool: download_dblp
-      - allow:
-          method: tools/call
-          tool: download_doaj
-      - allow:
-          method: tools/call
-          tool: download_hal
-      - allow:
-          method: tools/call
-          tool: download_iacr
-      - allow:
-          method: tools/call
-          tool: download_medrxiv
-      - allow:
-          method: tools/call
-          tool: download_openaire
-      - allow:
-          method: tools/call
-          tool: download_openalex
-      - allow:
-          method: tools/call
-          tool: download_pubmed
-      - allow:
-          method: tools/call
-          tool: download_scihub
-      - allow:
-          method: tools/call
-          tool: download_semantic
-      - allow:
-          method: tools/call
-          tool: download_ssrn
-      - allow:
-          method: tools/call
-          tool: download_with_fallback
-      - allow:
-          method: tools/call
-          tool: download_zenodo
+      # rest of paper-search
       - allow:
           method: tools/call
           tool: read_crossref_paper
-      - allow:
-          method: tools/call
-          tool: read_dblp_paper
       - allow:
           method: tools/call
           tool: read_openalex_paper
       - allow:
           method: tools/call
           tool: read_pubmed_paper
-      - allow:
-          method: tools/call
-          tool: read_ssrn_paper
-      # gateway-internal: 1 of 8 allowed.
+      # gateway-internal: allowed.
       - allow:
           method: tools/call
           tool: mcp-find
     deny_rules:
-      # gateway-internal: 7 denied.
+      # gateway-internal: denied.
       - method: tools/call
         tool: code-mode
       - method: tools/call
@@ -453,7 +423,7 @@ endpoints:
         tool: mcp-exec
       - method: tools/call
         tool: mcp-remove
-      # github-official: 18 denied.
+      # github-official: denied.
       - method: tools/call
         tool: add_comment_to_pending_review
       - method: tools/call
@@ -487,51 +457,58 @@ endpoints:
       - method: tools/call
         tool: sub_issue_write
       - method: tools/call
+        tool: update_issue_comment
+      - method: tools/call
         tool: update_pull_request
       - method: tools/call
         tool: update_pull_request_branch
-      # playwright: 10 denied.
-      - method: tools/call
-        tool: browser_drag
+      # playwright: denied.
       - method: tools/call
         tool: browser_drop
       - method: tools/call
-        tool: browser_evaluate
+        tool: browser_emulate_media
       - method: tools/call
         tool: browser_file_upload
       - method: tools/call
-        tool: browser_fill_form
-      - method: tools/call
-        tool: browser_handle_dialog
-      - method: tools/call
-        tool: browser_press_key
+        tool: browser_find
       - method: tools/call
         tool: browser_run_code_unsafe
+      # chrome-devtools: denied.
       - method: tools/call
-        tool: browser_select_option
+        tool: get_css_styles
       - method: tools/call
-        tool: browser_type
-      # io-github-ChromeDevTools-chrome-devtools-mcp: 11 denied.
+        tool: screencast_start
       - method: tools/call
-        tool: drag
+        tool: screencast_stop
       - method: tools/call
-        tool: emulate
-      - method: tools/call
-        tool: evaluate_script
-      - method: tools/call
-        tool: fill
-      - method: tools/call
-        tool: fill_form
-      - method: tools/call
-        tool: handle_dialog
-      - method: tools/call
-        tool: navigate_page
-      - method: tools/call
-        tool: press_key
-      - method: tools/call
-        tool: take_heapsnapshot
-      - method: tools/call
-        tool: type_text
+        tool: set_logpoints
       - method: tools/call
         tool: upload_file
+      # paper-search: denied.
+      - method: tools/call
+        tool: download_arxiv
+      - method: tools/call
+        tool: download_biorxiv
+      - method: tools/call
+        tool: download_crossref
+      - method: tools/call
+        tool: download_doaj
+      - method: tools/call
+        tool: download_hal
+      - method: tools/call
+        tool: download_iacr
+      - method: tools/call
+        tool: download_medrxiv
+      - method: tools/call
+        tool: download_openaire
+      - method: tools/call
+        tool: download_openalex
+      - method: tools/call
+        tool: download_pubmed
+      - method: tools/call
+        tool: download_scihub
+      - method: tools/call
+        tool: download_with_fallback
+      - method: tools/call
+        tool: download_zenodo
 binaries: [/usr/local/bin/opencode]

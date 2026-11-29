@@ -1,9 +1,8 @@
 # docker MCP gateway backend, started through docker-mcp-gateway-proxy.service.
 [Unit]
 Description=docker mcp gateway (docker0-bound)
-Wants=network-online.target
 Requires=docker-secrets-engine-shim.service
-After=network-online.target docker-secrets-engine-shim.service
+After=docker-secrets-engine-shim.service
 BindsTo=docker-mcp-gateway-proxy.service
 
 [Service]
