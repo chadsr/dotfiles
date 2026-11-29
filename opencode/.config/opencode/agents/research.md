@@ -9,24 +9,22 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
-  # Scratch space for notes, saved papers and scripts.
+  # Scratch space.
   - action: edit
     resource: "/tmp/opencode/*"
     effect: allow
   - action: external_directory
     resource: "*"
     effect: allow
-  # Shell is free, except rm and git: both can destroy uncommitted work.
-  # rm asks unless it stays under /tmp/opencode.
+  # Shell is free, except rm and git, which can destroy uncommitted work.
   - action: shell
     resource: "rm *"
     effect: ask
-  # shortcut: an rm that also names another path passes,
-  # upgrade when shell rules can be scoped to a directory
+  # shortcut: rm that also touches other paths passes, upgrade when shell rules take a directory
   - action: shell
     resource: "rm?*tmp/opencode/*"
     effect: allow
-  # Git, read-only
+  # Git: read commands only; diff, log and show can write via --output.
   - action: shell
     resource: "git*"
     effect: deny
