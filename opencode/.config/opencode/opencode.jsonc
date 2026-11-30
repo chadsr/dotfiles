@@ -1,5 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "build": { "model": "zai-coding-plan/glm-5.4#high" },
+    "plan": { "model": "zai-coding-plan/glm-5.4#high" },
+    "research": { "model": "zai-coding-plan/glm-5.4#max" },
+    "review": { "model": "zai-coding-plan/glm-5.4#max" },
+    "security-review": { "model": "zai-coding-plan/glm-5.4#max" }
+  },
   "lsp": {
     // "basedpyright": {
     //   "command": [
@@ -53,10 +60,8 @@
     {
       "action": "external_directory",
       "effect": "allow",
-      // Skillshare's universal target: reference material every agent reads.
       "resource": "~/.agents/skills/**"
     },
-    // A skill is an instruction every later session follows: this stays read-only.
     {
       "action": "edit",
       "effect": "deny",
