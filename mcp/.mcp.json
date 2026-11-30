@@ -1,13 +1,7 @@
 {
   "mcpServers": {
     "MCP_DOCKER": {
-      "args": [
-        "mcp",
-        "gateway",
-        "run",
-        "--profile",
-        "dev-tools"
-      ],
+      "args": ["mcp", "gateway", "run", "--profile", "dev-tools"],
       "command": "docker",
       "disable": false
     }

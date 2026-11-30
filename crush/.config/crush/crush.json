@@ -2,59 +2,34 @@
   "$schema": "https://charm.land/crush.json",
   "lsp": {
     "basedpyright": {
-      "args": [
-        "--stdio"
-      ],
+      "args": ["--stdio"],
       "command": "basedpyright-langserver",
       "disabled": false,
-      "filetypes": [
-        "py"
-      ],
-      "root_markers": [
-        "pyrightconfig.json",
-        "pyproject.toml"
-      ]
+      "filetypes": ["py"],
+      "root_markers": ["pyrightconfig.json", "pyproject.toml"]
     },
     "go": {
       "command": "gopls",
       "disabled": false
     },
     "ruff": {
-      "args": [
-        "server"
-      ],
+      "args": ["server"],
       "command": "ruff",
       "disabled": false,
-      "filetypes": [
-        "py"
-      ],
-      "root_markers": [
-        "pyproject.toml"
-      ]
+      "filetypes": ["py"],
+      "root_markers": ["pyproject.toml"]
     },
     "typescript": {
-      "args": [
-        "--stdio"
-      ],
+      "args": ["--stdio"],
       "command": "typescript-language-server",
       "disabled": false,
-      "filetypes": [
-        "ts"
-      ],
-      "root_markers": [
-        "package.json"
-      ]
+      "filetypes": ["ts"],
+      "root_markers": ["package.json"]
     }
   },
   "mcp": {
     "MCP_DOCKER": {
-      "args": [
-        "mcp",
-        "gateway",
-        "run",
-        "--profile",
-        "dev-tools"
-      ],
+      "args": ["mcp", "gateway", "run", "--profile", "dev-tools"],
       "command": "docker",
       "type": "stdio"
     }

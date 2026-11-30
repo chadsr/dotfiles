@@ -4,8 +4,5 @@
   "space.colors": {
     "sp3b353dbbb74c3561444d488fddf3fb88": "ansi6"
   },
-  "workspace.panels": [
-    "files",
-    "changes"
-  ]
+  "workspace.panels": ["files", "changes"]
 }

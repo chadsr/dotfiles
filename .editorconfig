@@ -11,23 +11,15 @@ trim_trailing_whitespace = true
 insert_final_newline = true
 max_line_length = 120
 
-# Written by an app: its long lines come back on the next save.
-[{.metadata.json,index.json,thunar.xml,settings.json,settings.yml,config.yaml,.p10k.zsh,btop.conf}]
+# Formatted by biome, yamlfmt or taplo, which cannot wrap strings
+[*.{json,jsonc,yaml,yml,toml}]
 max_line_length = off
 
-# Docker exports the profile; the catalogs pin images by digest.
-[docker/.docker/mcp/**]
+# No formatter can wrap these
+[{*.pub,*-flags.conf,btop.conf,.p10k.zsh,*.xml}]
 max_line_length = off
 
-# Cannot be wrapped: one key, flag, alias, URL or option value per line.
-[{*.pub,*-flags.conf}]
-max_line_length = off
-
-[{git/.config/git/config,.github/dependabot.yml}]
-max_line_length = off
-
-# ** so the jellyfin-mpv-shim symlink to the mpv config is covered too.
-[**/mpv.conf]
+[{**/mpv.conf,git/.config/git/config}]
 max_line_length = off
 
 # shortcut: their long lines are refactored away on feature/openshell-setup, drop once merged

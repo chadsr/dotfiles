@@ -7,12 +7,5 @@
     "anonymousId": "anon",
     "noticeSeen": true
   },
-  "workflows": [
-    "propose",
-    "explore",
-    "apply",
-    "update",
-    "sync",
-    "archive"
-  ]
+  "workflows": ["propose", "explore", "apply", "update", "sync", "archive"]
 }

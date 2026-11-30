@@ -1,21 +1,310 @@
 // -*- mode: json -*-
 {
-  "layer": "top", // Waybar at top layer
-  "position": "top",
+  "backlight": {
+    "format": "{percent}% {icon}",
+    "format-icons": ["", ""],
+    "on-click": "nwg-displays"
+  },
+  "battery": {
+    "bat": "BAT0",
+    "events": {
+      "on-discharging": "notify-send -u normal 'Battery' Discharging",
+      "on-discharging-critical": "notify-send -u critical 'Battery Critical!'",
+      "on-discharging-warning": "notify-send -u normal 'Low Battery'"
+    },
+    "format": "{capacity}% {icon}",
+    "format-alt": "{time} {power}W {icon}",
+    "format-charging": "{capacity}% ",
+    "format-icons": ["", "", "", "", ""],
+    "format-plugged": "{capacity}% ",
+    "states": {
+      "critical": 15,
+      "warning": 30
+    }
+  },
+  "bluetooth": {
+    "format": " {status}",
+    "format-connected": " {device_alias}",
+    "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+    "on-click": "ghostty --class=ghostty.floattui -e bluetuith",
+    // "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
+    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+  },
+  "cava": {
+    "actions": {
+      "on-click-right": "mode"
+    },
+    "autosens": 1,
+    "bar_delimiter": 0,
+    "bars": 16,
+    "cava_config": "$XDG_CONFIG_HOME/cava/config",
+    "data_format": "ascii",
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+    "hide_on_silence": true,
+    "method": "pipewire",
+    "noise_reduction": 0,
+    "sensitivity": 1,
+    "sleep_timer": 5
+  },
+  "clock": {
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-down": "shift_down",
+      "on-scroll-up": "shift_up"
+    },
+    "calendar": {
+      "format": {
+        "days": "<span color='#b4befe'><b>{}</b></span>",
+        "months": "<span color='#b4befe'><b>{}</b></span>",
+        "today": "<span color='#a6e3a1'><b><u>{}</u></b></span>",
+        "weekdays": "<span color='#cba6f7'><b>{}</b></span>",
+        "weeks": "<span color='#cba6f7'><b>W{}</b></span>"
+      },
+      "mode": "month",
+      "mode-mon-col": 2,
+      "on-scroll": 3,
+      "weeks-pos": "right"
+    },
+    "format": "{:%H:%M} ",
+    "format-alt": "{:%A, %B %d, %Y}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+  },
+  "cpu": {
+    "format": "{usage}% ",
+    "interval": 5,
+    "on-click": "coolercontrol",
+    "tooltip": true
+  },
+  "custom/aibar": {
+    "exec": "ai-usagebar --format '{vendor_short} {session_pct}% · {session_reset}'",
+    "interval": 300,
+    "on-click": "ghostty --class=ghostty.floattui -e ai-usagebar-tui",
+    "on-scroll-down": "ai-usagebar --cycle-prev",
+    "on-scroll-up": "ai-usagebar --cycle-next",
+    "return-type": "json",
+    "signal": 13,
+    "tooltip": true
+  },
+  "custom/calendar": {
+    "exec": "$HOME/.config/waybar/modules/khal/waybar-khal",
+    "format": "🗓️ {}",
+    "hide-empty-text": true,
+    "interval": 300,
+    "on-click-right": "vdirsyncer sync",
+    "return-type": "json",
+    "tooltip": true
+  },
+  "custom/crypto": {
+    "exec": "/usr/bin/waybar-crypto",
+    "exec-if": "timeout 1 bash -c 'exec 3<>/dev/tcp/pro-api.coinmarketcap.com/443'",
+    "format": "{}",
+    "interval": 600,
+    "return-type": "json",
+    "tooltip": true
+  },
+  "custom/left-spacer-audio": {
+    "format": "░▒▓",
+    "tooltip": false
+  },
+  "custom/left-spacer-organisation": {
+    "format": "░▒▓",
+    "tooltip": false
+  },
+  "custom/right-spacer-hardware": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-spacer-information": {
+    "format": "▓▒░",
+    "tooltip": false
+  },
+  "custom/right-spacer-organisation": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-spacer-tray": {
+    "format": "▓▒░",
+    "tooltip": false
+  },
+  "custom/right-spacer-workspaces": {
+    "format": "",
+    "tooltip": false
+  },
+  // "custom/logout": {
+  //     "tooltip": false,
+  //     "format": "",
+  //     "on-click": "wlogout"
+  // },
+  "custom/swaync": {
+    "escape": true,
+    "exec": "swaync-client -swb",
+    "exec-if": "which swaync-client",
+    "format": "{icon}",
+    "format-icons": {
+      "dnd-inhibited-none": "",
+      "dnd-inhibited-notification": "<span foreground='#8800ff'><sup></sup> </span>",
+      "dnd-none": "",
+      "dnd-notification": "<span foreground='#8800ff'><sup></sup></span>",
+      "inhibited-none": "",
+      "inhibited-notification": "<span foreground='#8800ff'><sup></sup></span>",
+      "none": "",
+      "notification": "<span foreground='#8800ff'><sup></sup></span>"
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "return-type": "json",
+    "tooltip": false
+  },
+  "custom/todo": {
+    "exec": "$HOME/.config/waybar/modules/todo/waybar-todo",
+    "format": "📝 {}",
+    "hide-empty-text": true,
+    "interval": 300,
+    "on-click-right": "vdirsyncer sync",
+    "return-type": "json",
+    "tooltip": true
+  },
+  "custom/updates": {
+    "exec": "waybar-module-pacman-updates --no-zero-output --interval-seconds 60 --network-interval-seconds 300",
+    "exec-if": "which waybar-module-pacman-updates",
+    "format": "{} {icon}",
+    "format-icons": {
+      "has-updates": "󱍷",
+      "updated": "󰂪"
+    },
+    "return-type": "json"
+  },
+  "custom/weather": {
+    "exec": "wttrbar",
+    "format": "{} °C",
+    "interval": 3600,
+    "return-type": "json",
+    "tooltip": true
+  },
+  "custom/yubikey": {
+    "exec": "$HOME/.config/waybar/modules/yubikey/waybar-yubikey",
+    "return-type": "json"
+  },
+  "disk": {
+    "format": "{percentage_used}% 󰋊",
+    "interval": 600,
+    "on-click": "ghostty --class=ghostty.floattui -e dua i",
+    "paths": ["/"]
+  },
+  "gamemode": {
+    "format": "{glyph}",
+    "format-alt": "{glyph} {count}",
+    "glyph": "",
+    "hide-not-running": true,
+    "icon-name": "input-gaming-symbolic",
+    "icon-size": 20,
+    "icon-spacing": 4,
+    "tooltip": true,
+    "tooltip-format": "Games running: {count}",
+    "use-icon": true
+  },
+  "group/hardware": {
+    "children-class": "group-hardware",
+    "drawer": {
+      "children-class": "hardware",
+      "transition-duration": 500,
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "temperature",
+      "temperature#gpu",
+      "cpu",
+      "memory",
+      "disk",
+      "power-profiles-daemon"
+    ],
+    "orientation": "horizontal"
+  },
+  "group/information": {
+    "children-class": "group-organisation",
+    "modules": ["custom/weather", "custom/crypto"],
+    "orientation": "horizontal"
+  },
+  "group/network": {
+    "children-class": "group-network",
+    "drawer": {
+      "children-class": "network",
+      "transition-duration": 500,
+      "transition-left-to-right": true
+    },
+    "modules": ["bluetooth", "network", "network#vpn", "custom/aibar"],
+    "orientation": "horizontal"
+  },
+  "group/organisation": {
+    "children-class": "group-organisation",
+    "modules": ["clock", "custom/calendar", "custom/todo", "mpris", "cava"],
+    "orientation": "horizontal"
+  },
+  "group/tray": {
+    "children-class": "group-tray",
+    "modules": [
+      "tray",
+      "custom/updates",
+      "systemd-failed-units",
+      "privacy",
+      "gamemode",
+      "custom/yubikey"
+    ],
+    "orientation": "horizontal"
+  },
+  "group/workspaces": {
+    "children-class": "group-workspaces",
+    "modules": [
+      "sway/workspaces",
+      "hyprland/workspaces",
+      "sway/mode",
+      "idle_inhibitor"
+    ],
+    "orientation": "horizontal"
+  },
   "height": 24, // Waybar height (to be removed for auto height)
-  // Choose the order of the modules
-  "modules-left": [
-    "group/workspaces",
-    "custom/right-spacer-workspaces",
-    "group/tray",
-    "custom/right-spacer-tray",
-  ],
+  "hyprland/workspaces": {
+    "all-outputs": true,
+    "disable-scroll": true,
+    "format": "{name} {icon}",
+    "format-icons": {
+      "active": "",
+      "default": "",
+      "urgent": ""
+    },
+    "on-click": "activate"
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    },
+    "tooltip": false
+  },
+  "layer": "top", // Waybar at top layer
+  "memory": {
+    "format": "{}% ",
+    "interval": 10,
+    "on-click": "coolercontrol",
+    "tooltip": true
+  },
   "modules-center": [
     "custom/left-spacer-organisation",
     "group/organisation",
     "custom/right-spacer-organisation",
     "group/information",
-    "custom/right-spacer-information",
+    "custom/right-spacer-information"
+  ],
+  // Choose the order of the modules
+  "modules-left": [
+    "group/workspaces",
+    "custom/right-spacer-workspaces",
+    "group/tray",
+    "custom/right-spacer-tray"
   ],
   "modules-right": [
     "custom/left-spacer-audio",
@@ -26,420 +315,142 @@
     "backlight",
     "battery",
     "custom/logout",
-    "custom/swaync",
+    "custom/swaync"
   ],
-  "custom/right-spacer-workspaces": {
-    "format": "",
-    "tooltip": false,
-  },
-  "custom/right-spacer-tray": {
-    "format": "▓▒░",
-    "tooltip": false,
-  },
-  "custom/left-spacer-organisation": {
-    "format": "░▒▓",
-    "tooltip": false,
-  },
-  "custom/right-spacer-organisation": {
-    "format": "",
-    "tooltip": false,
-  },
-  "custom/right-spacer-information": {
-    "format": "▓▒░",
-    "tooltip": false,
-  },
-  "custom/left-spacer-audio": {
-    "format": "░▒▓",
-    "tooltip": false,
-  },
-  "custom/right-spacer-hardware": {
-    "format": "",
-    "tooltip": false,
-  },
-  "sway/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": true,
-    "format": "{name} {icon}",
-    "format-icons": {
-      "urgent": "",
-      "focused": "",
-      "default": "",
-    },
-  },
-  "hyprland/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": true,
-    "format": "{name} {icon}",
-    "on-click": "activate",
-    "format-icons": {
-      "urgent": "",
-      "active": "",
-      "default": "",
-    },
-  },
-  "sway/mode": {
-    "format": " <span style=\"italic\">{}</span>",
-  },
-  "idle_inhibitor": {
-    "tooltip": false,
-    "format": "{icon}",
-    "format-icons": {
-      "activated": "",
-      "deactivated": "",
-    },
-  },
-  "group/workspaces": {
-    "orientation": "horizontal",
-    "children-class": "group-workspaces",
-    "modules": ["sway/workspaces", "hyprland/workspaces", "sway/mode", "idle_inhibitor"],
-  },
-  "tray": {
-    "icon-size": 16,
-    "spacing": 8,
-    "show-passive-items": true,
-    "icons": {
-      "Nextcloud": "nextcloud",
-      "steam": "steam",
-      "Evolution Tray": "evolution",
-      "qBittorrent": "qbittorrent",
-    },
-  },
-  "custom/updates": {
-    "format": "{} {icon}",
-    "return-type": "json",
-    "format-icons": {
-      "has-updates": "󱍷",
-      "updated": "󰂪",
-    },
-    "exec-if": "which waybar-module-pacman-updates",
-    "exec": "waybar-module-pacman-updates --no-zero-output --interval-seconds 60 --network-interval-seconds 300",
-  },
-  "custom/yubikey": {
-    "exec": "$HOME/.config/waybar/modules/yubikey/waybar-yubikey",
-    "return-type": "json",
-  },
-  "systemd-failed-units": {
-    "hide-on-ok": true,
-    "format": " {nr_failed_system}  {nr_failed_user} ",
-    "system": true,
-    "user": true,
-    "on-click": "ghostty --class=ghostty.floattui -e systemctl-tui",
-  },
-  "group/tray": {
-    "orientation": "horizontal",
-    "children-class": "group-tray",
-    "modules": [
-      "tray",
-      "custom/updates",
-      "systemd-failed-units",
-      "privacy",
-      "gamemode",
-      "custom/yubikey",
-    ],
-  },
-  "clock": {
-    "format": "{:%H:%M} ",
-    "format-alt": "{:%A, %B %d, %Y}",
-    "tooltip-format": "<tt><small>{calendar}</small></tt>",
-    "calendar": {
-      "mode": "month",
-      "mode-mon-col": 2,
-      "weeks-pos": "right",
-      "on-scroll": 3,
-      "format": {
-        "months": "<span color='#b4befe'><b>{}</b></span>",
-        "days": "<span color='#b4befe'><b>{}</b></span>",
-        "weeks": "<span color='#cba6f7'><b>W{}</b></span>",
-        "weekdays": "<span color='#cba6f7'><b>{}</b></span>",
-        "today": "<span color='#a6e3a1'><b><u>{}</u></b></span>",
-      },
-    },
-    "actions": {
-      "on-click-right": "mode",
-      "on-scroll-up": "shift_up",
-      "on-scroll-down": "shift_down",
-    },
-  },
-  "custom/calendar": {
-    "format": "🗓️ {}",
-    "tooltip": true,
-    "interval": 300,
-    "exec": "$HOME/.config/waybar/modules/khal/waybar-khal",
-    "return-type": "json",
-    "hide-empty-text": true,
-    "on-click-right": "vdirsyncer sync",
-  },
-  "custom/todo": {
-    "exec": "$HOME/.config/waybar/modules/todo/waybar-todo",
-    "return-type": "json",
-    "format": "📝 {}",
-    "interval": 300,
-    "tooltip": true,
-    "hide-empty-text": true,
-    "on-click-right": "vdirsyncer sync",
-  },
-  "group/organisation": {
-    "orientation": "horizontal",
-    "children-class": "group-organisation",
-    "modules": ["clock", "custom/calendar", "custom/todo", "mpris", "cava"],
-  },
-  "group/information": {
-    "orientation": "horizontal",
-    "children-class": "group-organisation",
-    "modules": ["custom/weather", "custom/crypto"],
-  },
-  "sway/window": {
-    "format": "{}",
-    "max-length": 128,
-    "all-outputs": true,
-    "offscreen-css": true,
-    "offscreen-css-text": "(inactive)",
-  },
-  "temperature": {
-    "interval": 5,
-    "format": "{temperatureC}°C ",
-    "tooltip-format": "CPU Temperature: {temperatureC}°C",
-    "hwmon-path": "/tmp/cpu_temperature",
-    "critical-threshold": 85,
-    "on-click": "coolercontrol",
-  },
-  "temperature#gpu": {
-    "interval": 5,
-    "format": "{temperatureC}°C ",
-    "tooltip-format": "GPU Temperature: {temperatureC}°C",
-    "hwmon-path": "/tmp/gpu_temperature",
-    "critical-threshold": 85,
-    "on-click": "lact",
-  },
-  "cpu": {
-    "format": "{usage}% ",
-    "interval": 5,
-    "tooltip": true,
-    "on-click": "coolercontrol",
-  },
-  "memory": {
-    "format": "{}% ",
-    "interval": 10,
-    "tooltip": true,
-    "on-click": "coolercontrol",
-  },
-  "disk": {
-    "interval": 600,
-    "format": "{percentage_used}% 󰋊",
-    "paths": ["/"],
-    "on-click": "ghostty --class=ghostty.floattui -e dua i",
-  },
-  "power-profiles-daemon": {
-    "format": "{icon} {profile}",
-    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-    "tooltip": true,
-    "format-icons": {
-      "default": "",
-      "performance": "",
-      "balanced": "",
-      "power-saver": "",
-    },
-  },
-  "group/hardware": {
-    "orientation": "horizontal",
-    "children-class": "group-hardware",
-    "modules": ["temperature", "temperature#gpu", "cpu", "memory", "disk", "power-profiles-daemon"],
-    "drawer": {
-      "transition-duration": 500,
-      "children-class": "hardware",
-      "transition-left-to-right": true,
-    },
-  },
-  "custom/weather": {
-    "format": "{} °C",
-    "tooltip": true,
-    "interval": 3600,
-    "exec": "wttrbar",
-    "return-type": "json",
-  },
-  "custom/crypto": {
-    "format": "{}",
-    "interval": 600,
-    "return-type": "json",
-    "exec": "/usr/bin/waybar-crypto",
-    "exec-if": "timeout 1 bash -c 'exec 3<>/dev/tcp/pro-api.coinmarketcap.com/443'",
-    "tooltip": true,
-  },
-  "backlight": {
-    "format": "{percent}% {icon}",
-    "format-icons": ["", ""],
-    "on-click": "nwg-displays",
-  },
-  "battery": {
-    "bat": "BAT0",
-    "states": {
-      "warning": 30,
-      "critical": 15,
-    },
-    "events": {
-      "on-discharging-warning": "notify-send -u normal 'Low Battery'",
-      "on-discharging-critical": "notify-send -u critical 'Battery Critical!'",
-      "on-discharging": "notify-send -u normal 'Battery' Discharging",
-    },
-    "format": "{capacity}% {icon}",
-    "format-charging": "{capacity}% ",
-    "format-plugged": "{capacity}% ",
-    "format-alt": "{time} {power}W {icon}",
-    "format-icons": ["", "", "", "", ""],
-  },
-  "network": {
-    "interval": 5,
-    "interface": "wl*",
-    "format-icons": [""],
-    "format-disconnected": "{icon}",
-    "format-wifi": "{essid} {signalStrength}% {icon}",
-    "tooltip-format": "{ifname} | {ipaddr}/{cidr} | ↑{bandwidthUpBits} ↓{bandwidthDownBits}",
-    "on-click": "networkmanager_dmenu",
-  },
-  "network#vpn": {
-    "interval": 5,
-    "interface": "tun*",
-    "format-icons": ["\uf023"],
-    "format-disconnected": "",
-    "format": "VPN {icon}",
-    "tooltip-format": "{ifname} | {ipaddr}/{cidr} | ↑{bandwidthUpBits} ↓{bandwidthDownBits}",
-    "on-click": "networkmanager_dmenu",
-  },
-  "bluetooth": {
-    "format": " {status}",
-    "format-connected": " {device_alias}",
-    "format-connected-battery": " {device_alias} {device_battery_percentage}%",
-    // "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
-    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-    "tooltip-format-connected":
-      "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
-    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-    "on-click": "ghostty --class=ghostty.floattui -e bluetuith",
-  },
-  "pulseaudio": {
-    "scroll-step": 1,
-    "format": "{volume}% {icon}",
-    "format-bluetooth": "{volume}% {icon}",
-    "format-muted": "",
-    "format-icons": {
-      "headphones": "",
-      "handsfree": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": ["", ""],
-    },
-    "on-click": "pavucontrol",
-  },
-  "cava": {
-    "cava_config": "$XDG_CONFIG_HOME/cava/config",
-    "method": "pipewire",
-    "hide_on_silence": true,
-    "sleep_timer": 5,
-    "autosens": 1,
-    "data_format": "ascii",
-    "sensitivity": 1,
-    "noise_reduction": 0,
-    "bars": 16,
-    "bar_delimiter": 0,
-    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
-    "actions": {
-      "on-click-right": "mode",
-    },
-  },
-  "gamemode": {
-    "format": "{glyph}",
-    "format-alt": "{glyph} {count}",
-    "glyph": "",
-    "hide-not-running": true,
-    "use-icon": true,
-    "icon-name": "input-gaming-symbolic",
-    "icon-spacing": 4,
-    "icon-size": 20,
-    "tooltip": true,
-    "tooltip-format": "Games running: {count}",
-  },
-  "privacy": {
-    "icon-spacing": 4,
-    "icon-size": 18,
-    "ignore": [
-      {
-        "type": "audio-in",
-        "name": "cava",
-      },
-    ],
-    "modules": [
-      {
-        "type": "screenshare",
-        "tooltip": true,
-      },
-      {
-        "type": "audio-in",
-        "tooltip": true,
-      },
-      {
-        "type": "location",
-        "tooltip": true,
-      },
-    ],
-  },
-  "group/network": {
-    "orientation": "horizontal",
-    "children-class": "group-network",
-    "modules": ["bluetooth", "network", "network#vpn", "custom/aibar"],
-    "drawer": {
-      "transition-duration": 500,
-      "children-class": "network",
-      "transition-left-to-right": true,
-    },
-  },
   "mpris": {
     "format": "{player_icon} {title} - {artist}",
     "format-paused": "{status_icon} <i>{title} - {artist}</i>",
+    "ignored-players": ["brave", "chromium", "cromite", "firefox", "librewolf"],
     "interval": 5,
     "player-icons": {
-      "default": "🎵",
+      "default": "🎵"
     },
     "status-icons": {
-      "paused": "⏸",
-    },
-    "ignored-players": ["brave", "chromium", "cromite", "firefox", "librewolf"],
+      "paused": "⏸"
+    }
   },
-  // "custom/logout": {
-  //     "tooltip": false,
-  //     "format": "",
-  //     "on-click": "wlogout"
-  // },
-  "custom/swaync": {
-    "tooltip": false,
-    "format": "{icon}",
+  "network": {
+    "format-disconnected": "{icon}",
+    "format-icons": [""],
+    "format-wifi": "{essid} {signalStrength}% {icon}",
+    "interface": "wl*",
+    "interval": 5,
+    "on-click": "networkmanager_dmenu",
+    "tooltip-format": "{ifname} | {ipaddr}/{cidr} | ↑{bandwidthUpBits} ↓{bandwidthDownBits}"
+  },
+  "network#vpn": {
+    "format": "VPN {icon}",
+    "format-disconnected": "",
+    "format-icons": ["\uf023"],
+    "interface": "tun*",
+    "interval": 5,
+    "on-click": "networkmanager_dmenu",
+    "tooltip-format": "{ifname} | {ipaddr}/{cidr} | ↑{bandwidthUpBits} ↓{bandwidthDownBits}"
+  },
+  "position": "top",
+  "power-profiles-daemon": {
+    "format": "{icon} {profile}",
     "format-icons": {
-      "notification": "<span foreground='#8800ff'><sup></sup></span>",
-      "none": "",
-      "dnd-notification": "<span foreground='#8800ff'><sup></sup></span>",
-      "dnd-none": "",
-      "inhibited-notification": "<span foreground='#8800ff'><sup></sup></span>",
-      "inhibited-none": "",
-      "dnd-inhibited-notification": "<span foreground='#8800ff'><sup></sup> </span>",
-      "dnd-inhibited-none": "",
+      "balanced": "",
+      "default": "",
+      "performance": "",
+      "power-saver": ""
     },
-    "return-type": "json",
-    "exec-if": "which swaync-client",
-    "exec": "swaync-client -swb",
-    "on-click": "swaync-client -t -sw",
-    "on-click-right": "swaync-client -d -sw",
-    "escape": true,
-  },
-  "custom/aibar": {
-    "exec": "ai-usagebar --format '{vendor_short} {session_pct}% · {session_reset}'",
-    "return-type": "json",
-    "interval": 300,
-    "signal": 13,
     "tooltip": true,
-    "on-click": "ghostty --class=ghostty.floattui -e ai-usagebar-tui",
-    "on-scroll-up": "ai-usagebar --cycle-next",
-    "on-scroll-down": "ai-usagebar --cycle-prev",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}"
   },
+  "privacy": {
+    "icon-size": 18,
+    "icon-spacing": 4,
+    "ignore": [
+      {
+        "name": "cava",
+        "type": "audio-in"
+      }
+    ],
+    "modules": [
+      {
+        "tooltip": true,
+        "type": "screenshare"
+      },
+      {
+        "tooltip": true,
+        "type": "audio-in"
+      },
+      {
+        "tooltip": true,
+        "type": "location"
+      }
+    ]
+  },
+  "pulseaudio": {
+    "format": "{volume}% {icon}",
+    "format-bluetooth": "{volume}% {icon}",
+    "format-icons": {
+      "car": "",
+      "default": ["", ""],
+      "handsfree": "",
+      "headphones": "",
+      "headset": "",
+      "phone": "",
+      "portable": ""
+    },
+    "format-muted": "",
+    "on-click": "pavucontrol",
+    "scroll-step": 1
+  },
+  "sway/mode": {
+    "format": " <span style=\"italic\">{}</span>"
+  },
+  "sway/window": {
+    "all-outputs": true,
+    "format": "{}",
+    "max-length": 128,
+    "offscreen-css": true,
+    "offscreen-css-text": "(inactive)"
+  },
+  "sway/workspaces": {
+    "all-outputs": true,
+    "disable-scroll": true,
+    "format": "{name} {icon}",
+    "format-icons": {
+      "default": "",
+      "focused": "",
+      "urgent": ""
+    }
+  },
+  "systemd-failed-units": {
+    "format": " {nr_failed_system}  {nr_failed_user} ",
+    "hide-on-ok": true,
+    "on-click": "ghostty --class=ghostty.floattui -e systemctl-tui",
+    "system": true,
+    "user": true
+  },
+  "temperature": {
+    "critical-threshold": 85,
+    "format": "{temperatureC}°C ",
+    "hwmon-path": "/tmp/cpu_temperature",
+    "interval": 5,
+    "on-click": "coolercontrol",
+    "tooltip-format": "CPU Temperature: {temperatureC}°C"
+  },
+  "temperature#gpu": {
+    "critical-threshold": 85,
+    "format": "{temperatureC}°C ",
+    "hwmon-path": "/tmp/gpu_temperature",
+    "interval": 5,
+    "on-click": "lact",
+    "tooltip-format": "GPU Temperature: {temperatureC}°C"
+  },
+  "tray": {
+    "icon-size": 16,
+    "icons": {
+      "Evolution Tray": "evolution",
+      "Nextcloud": "nextcloud",
+      "qBittorrent": "qbittorrent",
+      "steam": "steam"
+    },
+    "show-passive-items": true,
+    "spacing": 8
+  }
 }

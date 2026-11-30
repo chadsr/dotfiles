@@ -70,8 +70,8 @@
     "debug-openshell-cluster": {
       "commit": "659b45f3bed896897de20a8b67289916a3d9fffc",
       "file_hashes": {
-        "SKILL.md": "sha256:ac614882d081c651c6aba3e340f0e431867cee24d2cd073222527dbbb6f4ad39",
-        "references/supervisor-middleware.md": "sha256:e5c705e4498285a94d49e58d722f08dff26fe4184c31e40f5c4b57b96f2f82a2"
+        "references/supervisor-middleware.md": "sha256:e5c705e4498285a94d49e58d722f08dff26fe4184c31e40f5c4b57b96f2f82a2",
+        "SKILL.md": "sha256:ac614882d081c651c6aba3e340f0e431867cee24d2cd073222527dbbb6f4ad39"
       },
       "installed_at": "2026-11-27T23:39:56.559595244+01:00",
       "repo_url": "https://github.com/ai-openshell/OpenShell.git",
@@ -84,8 +84,8 @@
     "generate-sandbox-policy": {
       "commit": "9f7cc51329c775441b953499633ab765831cff38",
       "file_hashes": {
-        "SKILL.md": "sha256:d172f3992f39c0104754009584b3746c0e3cc49f2543ebd2671d137963ed51f6",
-        "examples.md": "sha256:60a3912debe46b70f2a7ec38ae88275223db1d312f21646194d580cbc4c8dc02"
+        "examples.md": "sha256:60a3912debe46b70f2a7ec38ae88275223db1d312f21646194d580cbc4c8dc02",
+        "SKILL.md": "sha256:d172f3992f39c0104754009584b3746c0e3cc49f2543ebd2671d137963ed51f6"
       },
       "installed_at": "2026-11-25T13:11:46.183708976+01:00",
       "repo_url": "https://github.com/ai-openshell/OpenShell.git",
@@ -98,8 +98,8 @@
     "grilling": {
       "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
       "file_hashes": {
-        "SKILL.md": "sha256:a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
-        "agents/openai.yaml": "sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+        "agents/openai.yaml": "sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
+        "SKILL.md": "sha256:a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2"
       },
       "installed_at": "2026-11-25T13:11:47.430971601+01:00",
       "repo_url": "https://github.com/mattpocock/skills.git",
@@ -125,8 +125,8 @@
     "herdr-gpui-browser": {
       "commit": "904b2d07f4cff828f898d57854d7a04e2e075fa4",
       "file_hashes": {
-        "SKILL.md": "sha256:ee0d634a4a377a79050d35e2c2ab909c08c62074394f3eb4c5474b40ddc989f7",
-        "examples/instagram-fetch.html": "sha256:8930f7b49a13ad4672008be854d68a25b4337e9560d5e25deb8e35632d338674"
+        "examples/instagram-fetch.html": "sha256:8930f7b49a13ad4672008be854d68a25b4337e9560d5e25deb8e35632d338674",
+        "SKILL.md": "sha256:ee0d634a4a377a79050d35e2c2ab909c08c62074394f3eb4c5474b40ddc989f7"
       },
       "installed_at": "2026-11-26T10:34:51.650007838+01:00",
       "repo_url": "https://github.com/sheprd-labs/sheprd.git",
@@ -152,7 +152,6 @@
     "langfuse": {
       "commit": "d3b712390e7ac647575c5c898bd24c3bdb82c227",
       "file_hashes": {
-        "SKILL.md": "sha256:79ff73ef739ba17f8f34a5a5d717185325a296481a9a3e7cd5c17c729ed3bcdb",
         "references/ci-cd.md": "sha256:5edb2bd3d6be5cca67d52a403be6ca3763182ac0473ae9a91ea43de7b5306264",
         "references/cli.md": "sha256:6cf4b1bb2fcb7eb84408d76efe55b3c3e36b4a7fabfaa33f058a03c3c23b4dda",
         "references/cost-optimization.md": "sha256:4e046ff992158272ba17c6dc50adea3585440cedd1af7cf43b12f0745eb791c5",
@@ -165,7 +164,8 @@
         "references/setting-up-evals.md": "sha256:bb17bd66132bd05d43f234c820cd12d19403d53bb657ab441c0039248cd61c3a",
         "references/skill-feedback.md": "sha256:4a95834cdaacfd4248bdd1a079550981472803a461f824a0b2cc506e055f50c7",
         "references/user-feedback.md": "sha256:1111706198dad1adeea04fd700688b44b8a16ed9459b77198d6ce6a04556f2d6",
-        "references/v4-project-migration.md": "sha256:5c90d77d5b2ced9fd9e4b3110eb666a77be5f2193eb2880ead1f14bc2efd1c46"
+        "references/v4-project-migration.md": "sha256:5c90d77d5b2ced9fd9e4b3110eb666a77be5f2193eb2880ead1f14bc2efd1c46",
+        "SKILL.md": "sha256:79ff73ef739ba17f8f34a5a5d717185325a296481a9a3e7cd5c17c729ed3bcdb"
       },
       "installed_at": "2026-11-27T12:44:27.356603234+01:00",
       "repo_url": "https://github.com/langfuse/skills.git",
@@ -204,10 +204,10 @@
     "openspec": {
       "commit": "bf31e0b5d18a225809daff8c65d2f081d5178c97",
       "file_hashes": {
-        "SKILL.md": "sha256:d1a7bc41fef98ad98c3b69fa926901908f7b3e95be38b9ade39287056cb3b0b3",
         "references/answers.md": "sha256:ffa8c242ba1a5cea9e0f16c9ca2641ddecc0a7de0a7c4d2dca7aab2b321cb806",
         "references/where-things-stand.md": "sha256:7abd5d2b62a3818a7a8e920d2207e609150564b7fd9c26043e922463380f8371",
-        "references/without-skills.md": "sha256:43bb917fb50249b066efb711a4dc1c8bf2ea982ca490d9a475e6a88cacf9ed1d"
+        "references/without-skills.md": "sha256:43bb917fb50249b066efb711a4dc1c8bf2ea982ca490d9a475e6a88cacf9ed1d",
+        "SKILL.md": "sha256:d1a7bc41fef98ad98c3b69fa926901908f7b3e95be38b9ade39287056cb3b0b3"
       },
       "installed_at": "2026-11-29T15:59:42.357650813+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
@@ -298,12 +298,12 @@
     "penpot-anti-slop": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:d84d9d73a8d5e3895f927eeaa859ec0dff671bccb1515736471791f4bfd1d76e",
         "references/01-penpot-mapping.md": "sha256:add33c820e7715827214980f6ce04ec4c9aba76abbb1d4a067cb48d44ae89175",
         "references/02-direction-playbook.md": "sha256:89fb1bc6eceee675e656957eda1ce6072c62a9ca356314b05aceee2049e16cad",
         "references/03-exam-protocol.md": "sha256:48d8ae6e03deb45fe3ad6406d642ad71152daba2d867bb5aeb56e05c0b33b75b",
         "references/04-deck-tells.md": "sha256:7f100adb603912b995992d76785d72d86a7f8efcd000b5a587dadb7d597d32c4",
         "references/05-anti-rationalization.md": "sha256:5b73b42e484a7bf5457eab1f6a16ce651113c1695ccac00c42d9b9e0b8014def",
+        "SKILL.md": "sha256:d84d9d73a8d5e3895f927eeaa859ec0dff671bccb1515736471791f4bfd1d76e",
         "scripts/antiSlopPrefs.js": "sha256:ed1d088e380df8e2db74681b8dfa3ecf5a27bc577c42c5fa53fd9b51e0a4b642",
         "scripts/listFontCandidates.js": "sha256:b486decaec5432b151f91757799f8d901bd34e5a9d5ab0f64d1082c65377b6f6",
         "scripts/scanSlopProbes.js": "sha256:f4ccdafe2805365e4ad7a69a860c1588edf175c3916c414a40bf8d1095e23650",
@@ -320,11 +320,11 @@
     "penpot-audit-accessibility": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:7742b4b85a1572d562d0d59ae030d9cdb88cab976a0e53b8d182f5417c3150d4",
         "references/01-inspection.md": "sha256:5a706c08d943ec0c875f78c44983304a968f9a75f57f2ba0f9ac448941a7defd",
         "references/02-contrast-checks.md": "sha256:4fec3198952d9e0cf5bdc8d316deeb7a89d709235e7ce82ade482d9e1a9c39f3",
         "references/03-sizing-checks.md": "sha256:550ec4ddf1ad84fece8432ab3245d9c3d3ac03c090d37fa73330f71cfa997950",
         "references/04-report-generation.md": "sha256:261105d24c20fd4fc4e932f07ca7f44e824e049afd02f288abec4f63ea114502",
+        "SKILL.md": "sha256:7742b4b85a1572d562d0d59ae030d9cdb88cab976a0e53b8d182f5417c3150d4",
         "scripts/checkColorContrast.js": "sha256:1c30cebef6e3a3ee2e41e1842f31c7cdea2b335edd07588466112bfa4de6396b",
         "scripts/checkTouchTargets.js": "sha256:ec4de0eb5d617c7128e48ad16994ca5cd40c63996975301ac4b145aa75014603",
         "scripts/collectAccessibilityData.js": "sha256:ecc6e8fc371cd61d340721d36bdc4d8f4c7e89afb053516264f3ce896dbab722",
@@ -341,11 +341,11 @@
     "penpot-audit-tokens": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:c130d7d3c753c7bd4dbf2772c8bacadc4ec89f48df4b03c683a6142026d94905",
         "references/01-inspection.md": "sha256:62223b77cdf9865f662f2526de77cfd678ffb86d62de15c5f7bc73c38619ab01",
         "references/02-hardcoded-value-detection.md": "sha256:d9a22f305750838f2a3644b0c681f547eccfbc920319d8ba034f38c12840fead",
         "references/03-orphan-and-grid-checks.md": "sha256:c8158224d453361037c0a070433dc42d48c3970768d8ae8584c47e8a6f69e6ea",
         "references/04-report-generation.md": "sha256:140cb281af753eae66679f30061e562ad5755eb9bd5515bb4705b8a3fa19f2da",
+        "SKILL.md": "sha256:c130d7d3c753c7bd4dbf2772c8bacadc4ec89f48df4b03c683a6142026d94905",
         "scripts/checkGridAndOrphans.js": "sha256:d511ec3873abade2d25ef4cab773c2486c355eb5df801f8413d64ca074eab7c7",
         "scripts/collectStyleUsage.js": "sha256:e33e414bba12aa2aba2317aff6f06ce66c9107feecfa58788ec9cbb54324a0f0",
         "scripts/detectHardcodedValues.js": "sha256:26b4e499fe61b75b69831baf0501502a22138cc4f39227b38050ef20d99cc277",
@@ -362,7 +362,6 @@
     "penpot-build-deck": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:5127dac60f57c4b3a74cb8527d1514824641bfde751a753e7a644aff8507ae4d",
         "references/01-deck-brief-analysis.md": "sha256:21f880d3eec0a2b837a97ac97305d62dbc433f567db8d52fd7ab92b4a1d1a818",
         "references/02-deck-styles.md": "sha256:cda09167b1e7003adddd95f5c1ce0f175cee964a626dc64bcb7a03f87f326383",
         "references/03-slide-archetypes.md": "sha256:3f955048ec00f43295e0a012fb498c38862f0e7149a79cd57b72bc861b768a4e",
@@ -372,6 +371,7 @@
         "references/07-critique-framework.md": "sha256:670c28544b1c636a6e6ec04235948427da66c4ebe61703b62ecbc54afb26aaf4",
         "references/08-anti-rationalization.md": "sha256:37ac5082f63a5bf4cfcb6490acf8f8fb1161c60b65792bf8b8a279d161be483d",
         "references/09-error-recovery.md": "sha256:4bb3bdc4366e5a133e115314569adbdeba90460f3b23dba6b237bd2aea0329f8",
+        "SKILL.md": "sha256:5127dac60f57c4b3a74cb8527d1514824641bfde751a753e7a644aff8507ae4d",
         "scripts/applyDeckEffects.js": "sha256:848bc4c962dfbcacc94ec448f6f491913223532a22aaaf66f75fe480183f1145",
         "scripts/auditDeckQuality.js": "sha256:3422042128517bb7b21ed01ec8b5a19fbf8a382a1aff4bb580df5437db28a389",
         "scripts/buildSlide.js": "sha256:f8855ffab3720409d5557e0c384f1e95f0147b84e8712f9b1d1dac8a35390f67",
@@ -390,13 +390,13 @@
     "penpot-build-from-code": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:a995e5af88383d28469325713536f6182a5fbe874ba1ce1094192abf2a657f50",
         "references/01-discovery.md": "sha256:9d7171a1c5751d4a62ff16b5583acab85b96d469c0989de3a15f2a140690580f",
         "references/02-component-assembly.md": "sha256:467b017b413efcc0b8d896910b2b0f55997b58b351112ea28472800f7bfdcb08",
         "references/03-token-binding.md": "sha256:52b1317df4b446a5796b0ef6964ae3162c5b28de91f665f5ff1fe0ba8210d9e4",
         "references/04-incremental-transform.md": "sha256:8d879d286d86241573685463eb4b1e9588346c6434279fc72200dceccf1a00b0",
         "references/05-anti-rationalization.md": "sha256:32698fc825b0cdf6c2c7a698559652bac849315393dd3412629075a2a4997621",
         "references/06-error-recovery.md": "sha256:6ad49285ec76c1a4ba21706ee169c8469ea8051904372439d47dfc6518f04be0",
+        "SKILL.md": "sha256:a995e5af88383d28469325713536f6182a5fbe874ba1ce1094192abf2a657f50",
         "scripts/buildSection.js": "sha256:362f813e4c77b8d4317d57a733d31a40d7058822df5bdd6e2d5caeab598081cf",
         "scripts/createScreenWrapper.js": "sha256:0b389faf01443ea6ba85b28f8a77e150cb36586f5a20c5736b6ecc6cfa6f49b9",
         "scripts/inspectDesignSystem.js": "sha256:a7cb5b46e784e53ae6a1dc061057611801d68d4e79f3e9aa854391bec93c292e",
@@ -413,7 +413,6 @@
     "penpot-build-screen": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:69cdec95a4a351eadcb3ca22e7778c65b864a404a3b04afb258e6cf44eea8bbd",
         "references/01-brief-analysis.md": "sha256:20d9630385517aac33200e721745fec4a23c4edbad87deaeda3b2e9f896f35ea",
         "references/02-style-profiles.md": "sha256:d7c151acbf4b1cfb99addcf2aa69627b83597db2662a90d98019987ae1661e84",
         "references/03-layout-composition.md": "sha256:618ac6e368f134e182de7c5f890ba02e6d7818cebf840c4d4dc96a5b9c21e311",
@@ -421,6 +420,7 @@
         "references/05-critique-framework.md": "sha256:9234baf7ec9893c17e7efe2f901113651a1504232b0ed5184370d919da927b1b",
         "references/06-anti-rationalization.md": "sha256:d1d979ddf76cc873142f1d6e02bd1e4b9c1850f3ca7ec5f65cf796d55381c474",
         "references/07-error-recovery.md": "sha256:3d67963414d3bdaffbced802670be0029b4c2a747eb9addbdf11b750fbb0ab32",
+        "SKILL.md": "sha256:69cdec95a4a351eadcb3ca22e7778c65b864a404a3b04afb258e6cf44eea8bbd",
         "scripts/assembleScreen.js": "sha256:b7ef27046d41c627a2d86dd8f301bd37eec90b7d8f4f32e63dfcea972f6d1751",
         "scripts/auditScreenQuality.js": "sha256:1c864f90e933f4fdcda8f224b48728ee3f3739f95777fbdacfc8aad87329e8a5",
         "scripts/buildSection.js": "sha256:b293b09ad6b8b30546bd5f4e6cc2ea6c51aaf39310310de018f655361180c405",
@@ -438,13 +438,13 @@
     "penpot-component-factory": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:36588bb069eefcfe04f1767dc625abcb100a360dcb2835cdacb4a018bed4dc44",
         "references/01-variant-axes.md": "sha256:cd502f5cb630a690ff5c3d781741493ad34fdc70bd679307b871a53a8275c6db",
         "references/02-flex-grid-layout.md": "sha256:218f68133b833f20ba7c75881d2f7ea7e1624ae4c416885f3353c600d606643c",
         "references/03-variant-api.md": "sha256:c9c81f3b018c85df1b42005714d342fc6f2a197b584ac4e2a2637280eca5a0dc",
         "references/04-instance-swap-detach.md": "sha256:7b9531c1abdcab93acd796b6d5753a4162cc509c8e9fb9379dfe1d2993e2aad2",
         "references/05-anti-rationalization.md": "sha256:0d38b74d7a9f87f728f74052ccc393bce3e545440dfa72116be892450dd64619",
         "references/06-error-recovery.md": "sha256:f250257bc8ede6f8ce42dac3e89f58573f2a86daf96a4491b6cdadb84740df91",
+        "SKILL.md": "sha256:36588bb069eefcfe04f1767dc625abcb100a360dcb2835cdacb4a018bed4dc44",
         "scripts/buildComponentBase.js": "sha256:8692c0cb35ef25e32c222844b9da9b23741853921f2dee4aae973ef578e670e4",
         "scripts/createVariantGroup.js": "sha256:16074f0106fcad26458f8630053559ff2903b160f8957ea953b77b1350d494f9",
         "scripts/createVariants.js": "sha256:202ce7e9349c866e01c47d5b3d53224e28525305d3cc8b04ab40ec330c6c9a96",
@@ -462,12 +462,12 @@
     "penpot-design-md": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:8e3a1b7c9466f915adff7678ab8901dea04fab5b061f259bb66d90fc44dd7090",
         "references/01-extraction.md": "sha256:00a994e0121048acb74927c9d75bbe9e6305d57f35cb5f956cbbf824b4c8cfd6",
         "references/02-designmd-format.md": "sha256:72f5468519fb6e461e1a32a2b27fc65842919cf8f3b6627cbace55dea94f6279",
         "references/03-inference.md": "sha256:365495a8e538678e87cc6af5ed3ec4c9e9ef4d507e2fa5d3a8a811624e5603b6",
         "references/04-designmd-template.md": "sha256:fec626caddf218dcb46af0b6bdc12f0329f3851c4411a52cf11c3c3e27eddf00",
         "references/05-anti-rationalization.md": "sha256:1cd5b377f2d845d6349738a5a4e218630e0e3bdcfa04d5179c4571570dec7283",
+        "SKILL.md": "sha256:8e3a1b7c9466f915adff7678ab8901dea04fab5b061f259bb66d90fc44dd7090",
         "scripts/extractDesignData.js": "sha256:0eb50a23c2072486ed47e8ea125213e9c88a01763b4716853f299b4a58056d09",
         "scripts/sampleComponentStyles.js": "sha256:a878beea6dcde9e17bcc2e78b64587f6dc75332cf29cbb24e57345cd433e0546"
       },
@@ -482,12 +482,12 @@
     "penpot-design-to-code-review": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:a7ba69e51f7f93d1f2e197d1a633f5501da65e478eb5388f68cda2c4f9556f9d",
         "references/01-extract-markup-style.md": "sha256:2840b8af6a71276c08cb5cc06db89af973fc1660103fef348b9a0394d89d03ca",
         "references/02-mapping-to-source.md": "sha256:93c7153a597e9977a6bc73ea9eac3f37524ecce8ca5def3ced2c85a83e4d9c1b",
         "references/03-storybook-compare.md": "sha256:4a9d8c11e89302144f0d64950c8ecfcad01468eb93f42bc7f091b227b9146e03",
         "references/04-drift-report.md": "sha256:1f25038f34b580d9bdd5ac69783e6c58200dfbdb68611e903b084130913d2f81",
         "references/05-anti-rationalization.md": "sha256:40cc880f7fbe6536271a867adbde9be51dd389466350c45543c153d02dcbed5d",
+        "SKILL.md": "sha256:a7ba69e51f7f93d1f2e197d1a633f5501da65e478eb5388f68cda2c4f9556f9d",
         "scripts/exportForCompare.js": "sha256:b9f4666099cdb91c3cd466d35b4103b03c5f6c75b92b1952c5695db4a97df8fa",
         "scripts/extractMarkupStyle.js": "sha256:55fce3cb1d37b8e7652b1e777387ba8db30a3516e28d1c3ea78b62a5a8e6a8aa",
         "scripts/generateDriftReport.js": "sha256:fc9013abde7cad5929cf6ee6d41f8b8bc6c23a11f351fc80ad162728f462ca99"
@@ -503,13 +503,13 @@
     "penpot-document-handoff": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:cdc253604759c005a9a31b7e029b1e5bba75a98990c87b03819fd33e8c717720",
         "references/01-annotation-anatomy.md": "sha256:d1ad5a6f8ea037dd1b4365f2dee9420119b86b514cdac26f0314a92e507ac3ec",
         "references/02-handoff-brief.md": "sha256:32c61f3d3f061d0d6375a7f18629228ace121a596a331e9810cb82a7b8d9b502",
         "references/03-layout-placement.md": "sha256:e17333a3e1ef5aa90dc3c44244978e738ab21d7760d88f9958e63c11e67eb158",
         "references/04-component-and-tokens.md": "sha256:1c983c8b2d3f9bcfc9000c14cfaf63003244f28112aed85495ace35ca76c2121",
         "references/05-anti-rationalization.md": "sha256:dd9373761bb630566406b4557ed250e572ea6df9c4df00e0079b2ae7266511d9",
         "references/06-error-recovery.md": "sha256:f5bffe54f72e3c009eb041fabe3f356a6710965a5659fe3e650a976b1ccc78b4",
+        "SKILL.md": "sha256:cdc253604759c005a9a31b7e029b1e5bba75a98990c87b03819fd33e8c717720",
         "scripts/addTooltipCallout.js": "sha256:60e2a70c5f81503252824fe55ffde556ea8ae24a8c2fdf403f8298d984f25ab7",
         "scripts/buildContextCard.js": "sha256:48e9956afeb4bee2801d8f1f3e3996871a5509f0282273a031305b237674e20a",
         "scripts/finalizeHandoff.js": "sha256:22e07d0c017e013f43df6dffc59d414b781286546dcc87028c16a39a3a15e2a0",
@@ -527,7 +527,6 @@
     "penpot-foundations": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:6330e3ac4504e6a87e2d80423baad14707bff2c1c1780bfe80b74ac4c4ce30bf",
         "references/01-discovery.md": "sha256:4c07b36460621c94ceda2a95e052f66b8b195217ab19c502ef89b31c6221d634",
         "references/02-token-architecture.md": "sha256:62eefe1e46161da80c674898d3c6ce7c3ba0372972354aac629cca2400e0f229",
         "references/03-infer-from-design.md": "sha256:7560cb1a2174339689593ce8dfb12d09b4a0c7331fdedcc24ba9e92e3b721c79",
@@ -535,6 +534,7 @@
         "references/05-naming.md": "sha256:60e786f07a2e5387e99e5f83877f4f23c7a0696429ca75bf76565a6dfbea6ac7",
         "references/06-anti-rationalization.md": "sha256:b65f0ae2b4351878631195af249e7ee6ac3cf155fecb7ce3ac3e73dd7ac1e09b",
         "references/07-error-recovery.md": "sha256:cf345d7497d1d7a3ce2529c3aa952b066e1ff98ecd09b44954b83e8838c3fbab",
+        "SKILL.md": "sha256:6330e3ac4504e6a87e2d80423baad14707bff2c1c1780bfe80b74ac4c4ce30bf",
         "scripts/applyTokensToShapes.js": "sha256:0ba12687f14475551098ab7021b1b04c52a7e87870ee1511360070dda2683b88",
         "scripts/bindTokensToElements.js": "sha256:ddfd7ffc4c789a7128eeb85d0e33e093f1308654003f8a8c2ca06c5c16e99ee9",
         "scripts/createSemanticTokens.js": "sha256:6f98df9123dce09db5ecc72b553b50dcea30d10f17c84c874559416852adaa4a",
@@ -555,7 +555,6 @@
     "penpot-migrate": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:fd54ddf5f8cad8167f6e9a81fca3bcc9ec4f418ceb8a51778d5fd24661397d28",
         "references/01-figma-analysis.md": "sha256:f755fa7e43dd21a0d00f9c2b15980bcacd89eef034567dc870e5ee3ce411ae83",
         "references/02-ir-building.md": "sha256:4c7795c541373c31ce378bd4ebcbe127fd38d7e080574206c2ab8825f19ba9c1",
         "references/03-token-migration.md": "sha256:1bb54a12e817eeef17281e0991624490f8c6f0ca6cee9f3966f173aba5f74495",
@@ -564,6 +563,7 @@
         "references/06-screen-migration.md": "sha256:4c3f21ac6d1e327560cc5ac9b7f8c064884e68805dbe7346a0916232f1a217ed",
         "references/07-validation.md": "sha256:137a6319857cfc7ac1689540e77b979f533f813a5fe5a4ec20263d22f41ff8b2",
         "references/08-error-recovery.md": "sha256:3fb0465d731460f9cfbc3a7a364eb62252499a451404be46bd466bdc87f1e988",
+        "SKILL.md": "sha256:fd54ddf5f8cad8167f6e9a81fca3bcc9ec4f418ceb8a51778d5fd24661397d28",
         "scripts/analyzeFigmaStructure.js": "sha256:209e91bc97b4f5495f9fc73db23c10bc20ddd9c20cddeb4d405fa5fd735e02e6",
         "scripts/buildIR.js": "sha256:cfc786d24664eebffbf9f6cb7336d574aabc93abf29a8afa89134f394ee5cf9d",
         "scripts/migrateComponent.js": "sha256:465625fe0aba02e80684c59c929574e7e4fc6e8687c9d20b57b485f149bfc6cf",
@@ -582,11 +582,11 @@
     "penpot-rename-layers": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
       "file_hashes": {
-        "SKILL.md": "sha256:6f43d440c76a41a8f512efae562f380cabc317db2b03c8748d1902704bfac18b",
         "references/01-inspection.md": "sha256:69a05603f16fae2699a507b844cac05c34e70bbc3738846c2975663acb646316",
         "references/02-semantic-inference.md": "sha256:fe718529a9b78dd0d04a3a18347411a2a05e24db377b122d36bd4caa0678caaf",
         "references/03-renaming-strategy.md": "sha256:e6f8c0470b5a6b67b2e89e53da93fe812f9a1bab4bc96bf91c1c18678004757f",
         "references/04-anti-rationalization.md": "sha256:f4629034ac4989bc5f23641b40a3950da2ea88cdbe406b996df6a20408c46a03",
+        "SKILL.md": "sha256:6f43d440c76a41a8f512efae562f380cabc317db2b03c8748d1902704bfac18b",
         "scripts/inspectLayerStructure.js": "sha256:9ece72ca5ff5b6b45bfc65c0e97f4f816601f2c4a56ed85607d08113d8f06aa7",
         "scripts/renameLayer.js": "sha256:c4203dd59c8e448c7ae463adc4b1174cae27b2cd7f0b348640136ead059d0211"
       },
@@ -601,9 +601,9 @@
     "penpot-router": {
       "commit": "0f0e2b88b02246292f4db8eae8b4ecc42bf2ea9a",
       "file_hashes": {
-        "SKILL.md": "sha256:ad5edb29e0fa33c25648fc81af016a0f7d66340b697c83a529dfe53dba408033",
         "references/01-intent-taxonomy.md": "sha256:c8b14934cb54e6217d7173e6e7b744d7fb48358ed336234ee4cc669ae810eeed",
-        "references/02-preflight-overview.md": "sha256:9c99e1e7ceedb2c0e0daa446289350e3e6770ddfe8d09ae3c713a52196879c54"
+        "references/02-preflight-overview.md": "sha256:9c99e1e7ceedb2c0e0daa446289350e3e6770ddfe8d09ae3c713a52196879c54",
+        "SKILL.md": "sha256:ad5edb29e0fa33c25648fc81af016a0f7d66340b697c83a529dfe53dba408033"
       },
       "installed_at": "2026-11-30T13:11:26.082323261+01:00",
       "repo_url": "https://github.com/penpot/penpot-ai-kit.git",
@@ -668,7 +668,6 @@
     "shadcn-svelte": {
       "commit": "bc58063f60b0944a7f9e08af29ffe1e3bfe5756d",
       "file_hashes": {
-        "SKILL.md": "sha256:1c11b03e380578beb93807b46f3a0c4b243e1aeeef27e8782fe8bf2c8dfcf862",
         "agents/openai.yml": "sha256:39293434702908c2b54a57ef4512f06d0195b43d6a13154d91d577bbd4d3fad7",
         "assets/shadcn-svelte-small.png": "sha256:ab571a7acd192a769531b5ea5e2105f40128b52e90fbdeb31e712d5fd18f6350",
         "assets/shadcn-svelte.png": "sha256:256a06954d29e566b01695f0fa3574c0a6d69991098e756d8cc0704ee376ce3f",
@@ -685,6 +684,7 @@
         "rules/forms.md": "sha256:614363e74742e97acb775c8030d738635da230f8ccd8c5fa1d12171e68bfd318",
         "rules/icons.md": "sha256:cd291c6bf9b916b0e5d625eaf2ee1699e1dda4bbf7802a2c07ef18182a04d848",
         "rules/styling.md": "sha256:62d661d54f36f0188a123a7f0dd30ea20c37f6ca2843404f3eaa0ba1ac77f575",
+        "SKILL.md": "sha256:1c11b03e380578beb93807b46f3a0c4b243e1aeeef27e8782fe8bf2c8dfcf862",
         "scripts/showcase-coverage.mjs": "sha256:0eb7b7fc17d95ea35344c144ecabcc75a0f48aa85afd9429f4ca55da2de78d14",
         "scripts/showcase-coverage.test.mjs": "sha256:f1758071607e9f32469b1781eff653736c69552292118aab5c4bebe149ca175c"
       },
@@ -699,8 +699,6 @@
     "skillshare": {
       "commit": "2a892e7ca98df4c2de05750d9586b1d2acc3f7df",
       "file_hashes": {
-        "SKILL.md": "sha256:ceef5a5f96f81f2a16976e7d654d039b3d76db918b1bd1164262e5983b30e980",
-        "references/TROUBLESHOOTING.md": "sha256:6964001f3f1fcbaadf0daae7478724ffd12196c20c7b3762876385670660cd99",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:d02da887bdc52a5656527400060fca9ccd3c9a409b8e92c79eb7eb3232398937",
         "references/backup.md": "sha256:d794b66b18120cfaae0dcb3773031a08426895fd618d02393337a1eb57f98f6f",
@@ -715,8 +713,10 @@
         "references/plugins.md": "sha256:b16252bcceb2db7b5293b3773d11202b7e85ac2088eab9b0cf8c55275b2391e8",
         "references/status.md": "sha256:25fe44838fd96e49c9cc639483532e15141462ca644f24a9bd6b3fbff29a8131",
         "references/sync.md": "sha256:59c80f77226c0e45782291dbe5859f2ea082657502f08099a6b6408a08157a7c",
+        "references/TROUBLESHOOTING.md": "sha256:6964001f3f1fcbaadf0daae7478724ffd12196c20c7b3762876385670660cd99",
         "references/targets.md": "sha256:f0b2db33056ee697402b3fbcc172379ab25490751237d0159168a56d6778613f",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
+        "SKILL.md": "sha256:ceef5a5f96f81f2a16976e7d654d039b3d76db918b1bd1164262e5983b30e980",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       },
       "installed_at": "2026-11-30T13:11:35.4924692+01:00",
@@ -730,9 +730,9 @@
     "tdd": {
       "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
       "file_hashes": {
-        "SKILL.md": "sha256:5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
         "agents/openai.yaml": "sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
         "mocking.md": "sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+        "SKILL.md": "sha256:5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
         "tests.md": "sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
       },
       "installed_at": "2026-11-25T13:12:55.286189363+01:00",
@@ -746,9 +746,9 @@
     "web-design-reviewer": {
       "commit": "93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf",
       "file_hashes": {
-        "SKILL.md": "sha256:a08a147cfe555dabe30f2c8f2e267f287e992f74f2b802e68989884338e23b17",
         "references/framework-fixes.md": "sha256:e678c549dd5f69094d53eb5785f0c34ae4cd150a92ac1f79785065fc835276f6",
-        "references/visual-checklist.md": "sha256:1b69f0544481861186705f8446f1b44040d9a9879cfa7ba363a44afe7e5ad510"
+        "references/visual-checklist.md": "sha256:1b69f0544481861186705f8446f1b44040d9a9879cfa7ba363a44afe7e5ad510",
+        "SKILL.md": "sha256:a08a147cfe555dabe30f2c8f2e267f287e992f74f2b802e68989884338e23b17"
       },
       "installed_at": "2026-11-25T13:12:56.733769195+01:00",
       "repo_url": "https://github.com/github/awesome-copilot.git",

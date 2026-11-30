@@ -3,9 +3,7 @@
     "caddyfile": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Bowen Sun <me@nusnewob.dev>"
-        ],
+        "authors": ["Bowen Sun <me@nusnewob.dev>"],
         "capabilities": [],
         "context_servers": {},
         "description": "Caddyfile support with syntax highlighting and Tree-sitter grammar.",
@@ -19,9 +17,7 @@
         "icon_themes": [],
         "id": "caddyfile",
         "language_servers": {},
-        "languages": [
-          "languages/caddyfile"
-        ],
+        "languages": ["languages/caddyfile"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -38,9 +34,7 @@
     "catppuccin": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Catppuccin <releases@catppuccin.com>"
-        ],
+        "authors": ["Catppuccin <releases@catppuccin.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "🦀 Soothing pastel theme for Zed",
@@ -68,16 +62,12 @@
     "catppuccin-icons": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Catppuccin <releases@catppuccin.com>"
-        ],
+        "authors": ["Catppuccin <releases@catppuccin.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "🦊 Soothing pastel icons for Zed",
         "grammars": {},
-        "icon_themes": [
-          "icon_themes/catppuccin-icons.json"
-        ],
+        "icon_themes": ["icon_themes/catppuccin-icons.json"],
         "id": "catppuccin-icons",
         "language_servers": {},
         "languages": [],
@@ -97,9 +87,7 @@
     "codebook": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Bo"
-        ],
+        "authors": ["Bo"],
         "capabilities": [],
         "context_servers": {},
         "description": "📒 A fast, code aware spell checker.",
@@ -176,9 +164,7 @@
     "csv": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Jason Lee <huacnlee@gmail.com>"
-        ],
+        "authors": ["Jason Lee <huacnlee@gmail.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "CSV language support.",
@@ -192,9 +178,7 @@
         "icon_themes": [],
         "id": "csv",
         "language_servers": {},
-        "languages": [
-          "languages/csv"
-        ],
+        "languages": ["languages/csv"],
         "lib": {
           "kind": "Rust",
           "version": "0.0.4"
@@ -245,10 +229,7 @@
               "Docker Compose": "dockercompose",
               "Dockerfile": "dockerfile"
             },
-            "languages": [
-              "Dockerfile",
-              "Docker Compose"
-            ]
+            "languages": ["Dockerfile", "Docker Compose"]
           },
           "dockerfile-language-server": {
             "code_action_kinds": null,
@@ -257,10 +238,7 @@
             "languages": []
           }
         },
-        "languages": [
-          "languages/docker-compose",
-          "languages/dockerfile"
-        ],
+        "languages": ["languages/docker-compose", "languages/dockerfile"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -277,9 +255,7 @@
     "github-actions": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Samantha Nguyen <contact@samanthanguyen.me>"
-        ],
+        "authors": ["Samantha Nguyen <contact@samanthanguyen.me>"],
         "capabilities": [],
         "context_servers": {},
         "description": "GitHub Actions LSP support for Zed.",
@@ -297,14 +273,10 @@
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "GitHub Actions"
-            ]
+            "languages": ["GitHub Actions"]
           }
         },
-        "languages": [
-          "languages/github_actions"
-        ],
+        "languages": ["languages/github_actions"],
         "lib": {
           "kind": "Rust",
           "version": "0.6.0"
@@ -336,9 +308,7 @@
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "Go"
-            ]
+            "languages": ["Go"]
           }
         },
         "languages": [],
@@ -358,9 +328,7 @@
     "graphql": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Ivan Buryak <ivan.buryak@gmail.com>"
-        ],
+        "authors": ["Ivan Buryak <ivan.buryak@gmail.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "GraphQL extension for Zed",
@@ -380,8 +348,8 @@
             "language_ids": {
               "Astro": "astro",
               "GraphQL": "graphql",
-              "JSX": "javascriptreact",
               "JavaScript": "javascript",
+              "JSX": "javascriptreact",
               "Svelte": "svelte",
               "TSX": "typescriptreact",
               "TypeScript": "typescript",
@@ -399,9 +367,7 @@
             ]
           }
         },
-        "languages": [
-          "languages/graphql"
-        ],
+        "languages": ["languages/graphql"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -418,9 +384,7 @@
     "html": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Isaac Clayton <slightknack@gmail.com>"
-        ],
+        "authors": ["Isaac Clayton <slightknack@gmail.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "HTML support.",
@@ -444,9 +408,7 @@
             "languages": []
           }
         },
-        "languages": [
-          "languages/html"
-        ],
+        "languages": ["languages/html"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -463,9 +425,7 @@
     "ini": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Raunak Raj <bajrangcoders@gmail.com>"
-        ],
+        "authors": ["Raunak Raj <bajrangcoders@gmail.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "Support for ini and ini like files (ini, conf, cfg) and systemd unit files (automount, mount, path, scope, service, slice, socket, swap, target, timer)",
@@ -479,9 +439,7 @@
         "icon_themes": [],
         "id": "ini",
         "language_servers": {},
-        "languages": [
-          "languages/ini"
-        ],
+        "languages": ["languages/ini"],
         "lib": {
           "kind": null,
           "version": null
@@ -498,10 +456,7 @@
     "kotlin": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "evrsen",
-          "cholwell"
-        ],
+        "authors": ["evrsen", "cholwell"],
         "capabilities": [],
         "context_servers": {},
         "description": "Kotlin language support.",
@@ -528,9 +483,7 @@
             "languages": []
           }
         },
-        "languages": [
-          "languages/kotlin"
-        ],
+        "languages": ["languages/kotlin"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -578,10 +531,7 @@
             "languages": []
           }
         },
-        "languages": [
-          "languages/bibtex",
-          "languages/latex"
-        ],
+        "languages": ["languages/bibtex", "languages/latex"],
         "lib": {
           "kind": "Rust",
           "version": "0.1.0"
@@ -598,9 +548,7 @@
     "lua": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Max Brunsfeld <max@zed.dev>"
-        ],
+        "authors": ["Max Brunsfeld <max@zed.dev>"],
         "capabilities": [],
         "context_servers": {},
         "description": "Lua support.",
@@ -623,16 +571,10 @@
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "Lua",
-              "EmmyLuadoc"
-            ]
+            "languages": ["Lua", "EmmyLuadoc"]
           }
         },
-        "languages": [
-          "languages/lua",
-          "languages/emmyluadoc"
-        ],
+        "languages": ["languages/lua", "languages/emmyluadoc"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -671,9 +613,7 @@
         "icon_themes": [],
         "id": "make",
         "language_servers": {},
-        "languages": [
-          "languages/make"
-        ],
+        "languages": ["languages/make"],
         "lib": {
           "kind": null,
           "version": null
@@ -690,9 +630,7 @@
     "markdownlint": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Vitaly Slobodin <vitaliy.slobodin@gmail.com>"
-        ],
+        "authors": ["Vitaly Slobodin <vitaliy.slobodin@gmail.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "LSP support for `markdownlint`",
@@ -704,10 +642,7 @@
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "Markdown",
-              "Markdown-Inline"
-            ]
+            "languages": ["Markdown", "Markdown-Inline"]
           }
         },
         "languages": [],
@@ -727,9 +662,7 @@
     "proto": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Zed Industries <support@zed.dev>"
-        ],
+        "authors": ["Zed Industries <support@zed.dev>"],
         "capabilities": [],
         "context_servers": {},
         "description": "Protocol Buffers support.",
@@ -747,30 +680,22 @@
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "Proto"
-            ]
+            "languages": ["Proto"]
           },
           "protobuf-language-server": {
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "Proto"
-            ]
+            "languages": ["Proto"]
           },
           "protols": {
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "Proto"
-            ]
+            "languages": ["Proto"]
           }
         },
-        "languages": [
-          "languages/proto"
-        ],
+        "languages": ["languages/proto"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -787,9 +712,7 @@
     "rainbow-csv": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Hans <weartistt@gmail.com>"
-        ],
+        "authors": ["Hans <weartistt@gmail.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "Highlight CSV with different rainbow colors to make them more readable",
@@ -840,9 +763,7 @@
     "scss": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Raunak Raj <bajrangcoders@gmail.com>"
-        ],
+        "authors": ["Raunak Raj <bajrangcoders@gmail.com>"],
         "capabilities": [],
         "context_servers": {},
         "description": "SCSS and SASS support",
@@ -870,9 +791,7 @@
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "SCSS"
-            ]
+            "languages": ["SCSS"]
           },
           "some-sass-lsp": {
             "code_action_kinds": null,
@@ -881,17 +800,10 @@
               "SASS": "sass",
               "SCSS": "scss"
             },
-            "languages": [
-              "SCSS",
-              "SASS"
-            ]
+            "languages": ["SCSS", "SASS"]
           }
         },
-        "languages": [
-          "languages/sassdoc",
-          "languages/sass",
-          "languages/scss"
-        ],
+        "languages": ["languages/sassdoc", "languages/sass", "languages/scss"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -908,12 +820,7 @@
     "sql": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "nervenes",
-          "notpeter",
-          "phileix",
-          "tammyxiong"
-        ],
+        "authors": ["nervenes", "notpeter", "phileix", "tammyxiong"],
         "capabilities": [],
         "context_servers": {},
         "description": "SQL language support.",
@@ -927,9 +834,7 @@
         "icon_themes": [],
         "id": "sql",
         "language_servers": {},
-        "languages": [
-          "languages/sql"
-        ],
+        "languages": ["languages/sql"],
         "lib": {
           "kind": null,
           "version": null
@@ -946,9 +851,7 @@
     "svelte": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Zed Industries <support@zed.dev>"
-        ],
+        "authors": ["Zed Industries <support@zed.dev>"],
         "capabilities": [],
         "context_servers": {},
         "description": "Svelte support",
@@ -969,9 +872,7 @@
             "languages": []
           }
         },
-        "languages": [
-          "languages/svelte"
-        ],
+        "languages": ["languages/svelte"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -1020,18 +921,10 @@
               "Objective-C++": "objective-cpp",
               "Swift": "swift"
             },
-            "languages": [
-              "Swift",
-              "C",
-              "C++",
-              "Objective-C",
-              "Objective-C++"
-            ]
+            "languages": ["Swift", "C", "C++", "Objective-C", "Objective-C++"]
           }
         },
-        "languages": [
-          "languages/swift"
-        ],
+        "languages": ["languages/swift"],
         "lib": {
           "kind": "Rust",
           "version": "0.6.0"
@@ -1069,14 +962,10 @@
             "code_action_kinds": null,
             "language": null,
             "language_ids": {},
-            "languages": [
-              "TOML"
-            ]
+            "languages": ["TOML"]
           }
         },
-        "languages": [
-          "languages/toml"
-        ],
+        "languages": ["languages/toml"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -1093,9 +982,7 @@
     "vue": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "Zed Industries <support@zed.dev>"
-        ],
+        "authors": ["Zed Industries <support@zed.dev>"],
         "capabilities": [],
         "context_servers": {},
         "description": "Vue support.",
@@ -1110,11 +997,7 @@
         "id": "vue",
         "language_servers": {
           "vue-language-server": {
-            "code_action_kinds": [
-              "",
-              "quickfix",
-              "refactor.rewrite"
-            ],
+            "code_action_kinds": ["", "quickfix", "refactor.rewrite"],
             "language": "Vue.js",
             "language_ids": {
               "Vue.js": "vue"
@@ -1122,9 +1005,7 @@
             "languages": []
           }
         },
-        "languages": [
-          "languages/vue"
-        ],
+        "languages": ["languages/vue"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -1141,11 +1022,7 @@
     "xml": {
       "dev": false,
       "manifest": {
-        "authors": [
-          "sweetppro",
-          "notpeter",
-          "moilolon"
-        ],
+        "authors": ["sweetppro", "notpeter", "moilolon"],
         "capabilities": [],
         "context_servers": {},
         "description": "XML syntax support.",
@@ -1165,14 +1042,10 @@
             "language_ids": {
               "XML": "xml"
             },
-            "languages": [
-              "XML"
-            ]
+            "languages": ["XML"]
           }
         },
-        "languages": [
-          "languages/xml"
-        ],
+        "languages": ["languages/xml"],
         "lib": {
           "kind": "Rust",
           "version": "0.7.0"
@@ -1229,28 +1102,10 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "bib",
-          "bibtex",
-          "biblatex"
-        ]
+        "path_suffixes": ["bib", "bibtex", "biblatex"]
       },
       "path": "languages/bibtex",
       "query_files": 5
-    },
-    "CSV": {
-      "extension": "csv",
-      "grammar": "csv",
-      "hidden": false,
-      "matcher": {
-        "first_line_pattern": null,
-        "modeline_aliases": [],
-        "path_suffixes": [
-          "csv"
-        ]
-      },
-      "path": "languages/csv",
-      "query_files": 1
     },
     "Caddyfile": {
       "extension": "caddyfile",
@@ -1259,13 +1114,22 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "Caddyfile",
-          "caddyfile"
-        ]
+        "path_suffixes": ["Caddyfile", "caddyfile"]
       },
       "path": "languages/caddyfile",
       "query_files": 27
+    },
+    "CSV": {
+      "extension": "csv",
+      "grammar": "csv",
+      "hidden": false,
+      "matcher": {
+        "first_line_pattern": null,
+        "modeline_aliases": [],
+        "path_suffixes": ["csv"]
+      },
+      "path": "languages/csv",
+      "query_files": 1
     },
     "Docker Compose": {
       "extension": "dockerfile",
@@ -1291,11 +1155,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "Dockerfile",
-          "Containerfile",
-          "dockerfile"
-        ]
+        "path_suffixes": ["Dockerfile", "Containerfile", "dockerfile"]
       },
       "path": "languages/dockerfile",
       "query_files": 17
@@ -1331,11 +1191,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "graphql",
-          "gql",
-          "graphqls"
-        ]
+        "path_suffixes": ["graphql", "gql", "graphqls"]
       },
       "path": "languages/graphql",
       "query_files": 15
@@ -1347,14 +1203,44 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "html",
-          "htm",
-          "shtml"
-        ]
+        "path_suffixes": ["html", "htm", "shtml"]
       },
       "path": "languages/html",
       "query_files": 63
+    },
+    "ini": {
+      "extension": "ini",
+      "grammar": "ini",
+      "hidden": false,
+      "matcher": {
+        "first_line_pattern": null,
+        "modeline_aliases": [],
+        "path_suffixes": [
+          "ini",
+          "inf",
+          "conf",
+          "cfg",
+          "automount",
+          "mount",
+          "path",
+          "scope",
+          "service",
+          "slice",
+          "socket",
+          "swap",
+          "target",
+          "timer",
+          "container",
+          "volume",
+          "network",
+          "kube",
+          "image",
+          "build",
+          "pod"
+        ]
+      },
+      "path": "languages/ini",
+      "query_files": 5
     },
     "Kotlin": {
       "extension": "kotlin",
@@ -1363,10 +1249,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "kt",
-          "kts"
-        ]
+        "path_suffixes": ["kt", "kts"]
       },
       "path": "languages/kotlin",
       "query_files": 191
@@ -1378,12 +1261,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "tex",
-          "latex",
-          "sty",
-          "cls"
-        ]
+        "path_suffixes": ["tex", "latex", "sty", "cls"]
       },
       "path": "languages/latex",
       "query_files": 695
@@ -1395,9 +1273,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "lua"
-        ]
+        "path_suffixes": ["lua"]
       },
       "path": "languages/lua",
       "query_files": 543
@@ -1428,9 +1304,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "proto"
-        ]
+        "path_suffixes": ["proto"]
       },
       "path": "languages/proto",
       "query_files": 541
@@ -1442,9 +1316,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "csv"
-        ]
+        "path_suffixes": ["csv"]
       },
       "path": "languages/csv",
       "query_files": 1
@@ -1480,9 +1352,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "tsv"
-        ]
+        "path_suffixes": ["tsv"]
       },
       "path": "languages/tsv",
       "query_files": 1
@@ -1494,40 +1364,10 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "sass"
-        ]
+        "path_suffixes": ["sass"]
       },
       "path": "languages/sass",
       "query_files": 575
-    },
-    "SCSS": {
-      "extension": "scss",
-      "grammar": "scss",
-      "hidden": false,
-      "matcher": {
-        "first_line_pattern": null,
-        "modeline_aliases": [],
-        "path_suffixes": [
-          "scss"
-        ]
-      },
-      "path": "languages/scss",
-      "query_files": 31
-    },
-    "SQL": {
-      "extension": "sql",
-      "grammar": "sql",
-      "hidden": false,
-      "matcher": {
-        "first_line_pattern": null,
-        "modeline_aliases": [],
-        "path_suffixes": [
-          "sql"
-        ]
-      },
-      "path": "languages/sql",
-      "query_files": 539
     },
     "SassDoc": {
       "extension": "scss",
@@ -1541,6 +1381,30 @@
       "path": "languages/sassdoc",
       "query_files": 17
     },
+    "SCSS": {
+      "extension": "scss",
+      "grammar": "scss",
+      "hidden": false,
+      "matcher": {
+        "first_line_pattern": null,
+        "modeline_aliases": [],
+        "path_suffixes": ["scss"]
+      },
+      "path": "languages/scss",
+      "query_files": 31
+    },
+    "SQL": {
+      "extension": "sql",
+      "grammar": "sql",
+      "hidden": false,
+      "matcher": {
+        "first_line_pattern": null,
+        "modeline_aliases": [],
+        "path_suffixes": ["sql"]
+      },
+      "path": "languages/sql",
+      "query_files": 539
+    },
     "Svelte": {
       "extension": "svelte",
       "grammar": "svelte",
@@ -1548,9 +1412,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "svelte"
-        ]
+        "path_suffixes": ["svelte"]
       },
       "path": "languages/svelte",
       "query_files": 63
@@ -1562,10 +1424,7 @@
       "matcher": {
         "first_line_pattern": "^#!.*\\bswift\\b",
         "modeline_aliases": [],
-        "path_suffixes": [
-          "swift",
-          "swiftinterface"
-        ]
+        "path_suffixes": ["swift", "swiftinterface"]
       },
       "path": "languages/swift",
       "query_files": 671
@@ -1577,12 +1436,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "Cargo.lock",
-          "toml",
-          "Pipfile",
-          "uv.lock"
-        ]
+        "path_suffixes": ["Cargo.lock", "toml", "Pipfile", "uv.lock"]
       },
       "path": "languages/toml",
       "query_files": 639
@@ -1594,9 +1448,7 @@
       "matcher": {
         "first_line_pattern": null,
         "modeline_aliases": [],
-        "path_suffixes": [
-          "vue"
-        ]
+        "path_suffixes": ["vue"]
       },
       "path": "languages/vue",
       "query_files": 63
@@ -1608,46 +1460,10 @@
       "matcher": {
         "first_line_pattern": "^<.*xml",
         "modeline_aliases": [],
-        "path_suffixes": [
-          "xml"
-        ]
+        "path_suffixes": ["xml"]
       },
       "path": "languages/xml",
       "query_files": 13
-    },
-    "ini": {
-      "extension": "ini",
-      "grammar": "ini",
-      "hidden": false,
-      "matcher": {
-        "first_line_pattern": null,
-        "modeline_aliases": [],
-        "path_suffixes": [
-          "ini",
-          "inf",
-          "conf",
-          "cfg",
-          "automount",
-          "mount",
-          "path",
-          "scope",
-          "service",
-          "slice",
-          "socket",
-          "swap",
-          "target",
-          "timer",
-          "container",
-          "volume",
-          "network",
-          "kube",
-          "image",
-          "build",
-          "pod"
-        ]
-      },
-      "path": "languages/ini",
-      "query_files": 5
     }
   },
   "themes": {

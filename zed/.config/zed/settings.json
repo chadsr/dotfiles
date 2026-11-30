@@ -35,23 +35,11 @@
     "provider": "ollama"
   },
   "file_types": {
-    "GitHub Actions": [
-      ".github/workflows/*.yml",
-      ".github/workflows/*.yaml"
-    ],
-    "gitconfig": [
-      ".gitmodules"
-    ],
-    "javascript": [
-      "*.rules"
-    ],
-    "properties": [
-      "*.list",
-      "config"
-    ],
-    "systemd-conf": [
-      "*.unit"
-    ]
+    "GitHub Actions": [".github/workflows/*.yml", ".github/workflows/*.yaml"],
+    "gitconfig": [".gitmodules"],
+    "javascript": ["*.rules"],
+    "properties": ["*.list", "config"],
+    "systemd-conf": ["*.unit"]
   },
   "git_panel": {
     "dock": "left"

@@ -65,10 +65,5 @@
       "label": ""
     }
   },
-  "widgets": [
-    "title",
-    "dnd",
-    "notifications",
-    "buttons-grid"
-  ]
+  "widgets": ["title", "dnd", "notifications", "buttons-grid"]
 }

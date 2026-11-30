@@ -1,6 +1,5 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "websearch": false,
   "lsp": {
     // "basedpyright": {
     //   "command": [
@@ -26,10 +25,10 @@
           "gateway",
           "run",
           "--profile",
-          "dev-tools",
+          "dev-tools"
         ],
         "type": "local"
-      },
+      }
       // "debugmcp": {
       //   "type": "remote",
       //   "url": "http://localhost:3001/mcp"
@@ -49,32 +48,31 @@
       "resource": "/tmp/opencode/**"
     }
   ],
+  "plugins": ["@tarquinen/opencode-dcp@latest"],
   "providers": {
     "zai-coding-plan": {
       "models": {
-        "glm-5.4": {
-          "settings": {
-            "reasoningEffort": "high",
-            "thinking": {
-              "type": "enabled",
-              "clear_thinking": false
-            }
-          }
-        },
         "glm-5.3": {
           "settings": {
             "reasoningEffort": "max",
             "thinking": {
-              "type": "enabled",
-              "clear_thinking": false
+              "clear_thinking": false,
+              "type": "enabled"
             }
           }
         },
+        "glm-5.4": {
+          "settings": {
+            "reasoningEffort": "high",
+            "thinking": {
+              "clear_thinking": false,
+              "type": "enabled"
+            }
+          }
+        }
       }
     }
   },
   "update": "disable",
-  "plugins": [
-    "@tarquinen/opencode-dcp@latest"
-  ]
+  "websearch": false
 }

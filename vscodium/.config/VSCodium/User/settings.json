@@ -1,5 +1,4 @@
 {
-  "C_Cpp.intelliSenseEngine": "disabled",
   "[aur-pkgbuild]": {
     "editor.defaultFormatter": "foxundermoon.shell-format"
   },
@@ -88,8 +87,7 @@
     "editor.defaultFormatter": "redhat.vscode-yaml"
   },
   "bashIde.enableSourceErrorDiagnostics": true,
-  "cSpell.language": "en-GB",
-  "cSpell.userWords": [],
+  "C_Cpp.intelliSenseEngine": "disabled",
   "chat.agent.sandbox.credentials.authenticategh": false,
   "chat.agent.sandbox.credentials.authenticategit": false,
   "chat.copilotCliCommand.enabled": false,
@@ -104,6 +102,8 @@
   "coverage-gutters.showGutterCoverage": false,
   "coverage-gutters.showRulerCoverage": true,
   "coverage-gutters.watchOnActivate": true,
+  "cSpell.language": "en-GB",
+  "cSpell.userWords": [],
   "css.validate": false,
   "dictation.experimental.llmCleanup": false,
   "diffEditor.ignoreTrimWhitespace": false,
@@ -121,10 +121,10 @@
   "explorer.confirmDelete": true,
   "explorer.confirmDragAndDrop": false,
   "files.associations": {
+    ".gitmodules": "gitconfig",
     "*.list": "properties",
     "*.rules": "javascript",
     "*.unit": "systemd-conf",
-    ".gitmodules": "gitconfig",
     "config": "properties"
   },
   "files.autoSave": "afterDelay",
@@ -152,10 +152,10 @@
     "https://opencode.ai/config.json": true,
     "https://opencode.ai/tui.json": true,
     "https://opencode.ai/v2/cli.json": true,
-    "https://raw.githubusercontent.com/Opencode-DCP/opencode-dynamic-context-pruning/master/dcp.schema.json": true,
     "https://raw.githubusercontent.com/devcontainers/spec/": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,
     "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/schema/2025-11-25/schema.json": true,
+    "https://raw.githubusercontent.com/Opencode-DCP/opencode-dynamic-context-pruning/master/dcp.schema.json": true,
     "https://schemastore.azurewebsites.net/": true,
     "https://spec.openapis.org/": true,
     "https://www.schemastore.org/": true
@@ -190,17 +190,11 @@
   "python.experiments.enabled": false,
   "python.languageServer": "None",
   "python.terminal.activateEnvInCurrentTerminal": true,
-  "python.testing.pytestArgs": [
-    "--capture=tee-sys",
-    "--log-cli-level=INFO"
-  ],
+  "python.testing.pytestArgs": ["--capture=tee-sys", "--log-cli-level=INFO"],
   "redhat.telemetry.enabled": false,
   "scss.validate": false,
   "security.workspace.trust.untrustedFiles": "newWindow",
-  "stylelint.validate": [
-    "css",
-    "scss"
-  ],
+  "stylelint.validate": ["css", "scss"],
   "svelte.enable-ts-plugin": true,
   "telemetry.telemetryLevel": "off",
   "terminal.integrated.defaultProfile.linux": "zsh",

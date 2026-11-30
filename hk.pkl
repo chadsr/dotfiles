@@ -1,54 +1,69 @@
 amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+
 import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
 
 fail_fast = false
 
-exclude = List(
-    ".git_submodules",
-)
+exclude = List(".git_submodules")
 
 steps = new Mapping {
-    ["cljstyle"] = new Step {
-        glob = List("**/*.clj", "**/*.cljc", "**/*.edn")
-        check = "cljstyle check {{files}}"
-        fix = "cljstyle fix {{files}}"
+  ["biome"] = (Builtins.biome) {
+    // Also format json(c)
+    glob = List("**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx", "**/*.json", "**/*.jsonc")
+  }
+  ["check-added-large-files"] = (Builtins.check_added_large_files) {
+    // 500 kB default rejects the 11 MB wallpaper.
+    check = "hk util check-added-large-files --maxkb 16384 {{files}}"
+  }
+  ["check-case-conflict"] = Builtins.check_case_conflict
+  ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
+  ["check-merge-conflict"] = Builtins.check_merge_conflict
+  ["check-symlinks"] = Builtins.check_symlinks
+  ["cljstyle"] = new Step {
+    glob = List("**/*.clj", "**/*.cljc", "**/*.edn")
+    check = "cljstyle check {{files}}"
+    fix = "cljstyle fix {{files}}"
+  }
+  ["destroyed-symlinks"] = Builtins.destroyed_symlinks
+  ["detect-private-key"] = Builtins.detect_private_key
+  ["editorconfig-checker"] = Builtins.editorconfig_checker
+  ["end-of-file-fixer"] = Builtins.newlines
+  ["hadolint"] = Builtins.hadolint
+  ["jactionlint"] = Builtins.jactionlint
+  ["luacheck"] = Builtins.luacheck
+  ["mise"] = Builtins.mise
+  ["mixed-line-ending"] = Builtins.mixed_line_ending
+  ["pkl-format"] = Builtins.pkl_format
+  ["rumdl-format"] = (Builtins.rumdl_format) {
+    exclude = List("skillshare/.config/skillshare/**/*.md")
+  }
+  ["ruff"] = Builtins.ruff
+  ["shellcheck"] = Builtins.shellcheck
+  ["shfmt"] = Builtins.shfmt
+  ["stylelint"] = (Builtins.stylelint) {
+    check = new CommandSpec {
+      command =
+        "stylelint --config-basedir \"$(mise where npm:stylelint-config-standard)\" {{files}}"
+      effect = "read"
     }
-    ["detect-private-key"] = Builtins.detect_private_key
-    ["editorconfig-checker"] = Builtins.editorconfig_checker
-    ["end-of-file-fixer"] = Builtins.newlines
-    ["hadolint"] = Builtins.hadolint
-    ["jactionlint"] = Builtins.jactionlint
-    ["jq"] = Builtins.jq
-    ["luacheck"] = Builtins.luacheck
-    ["mixed-line-ending"] = Builtins.mixed_line_ending
-    ["rumdl-format"] = (Builtins.rumdl_format) {
-        exclude = List(
-            "skillshare/.config/skillshare/**/*.md",
-        )
+    fix = new CommandSpec {
+      command =
+        "stylelint --fix --config-basedir \"$(mise where npm:stylelint-config-standard)\" {{files}}"
+      effect = "write"
     }
-    ["shellcheck"] = Builtins.shellcheck
-    ["shfmt"] = Builtins.shfmt
-    ["stylelint"] = (Builtins.stylelint) {
-        check = new CommandSpec {
-            command = "stylelint --config-basedir \"$(mise where npm:stylelint-config-standard)\" {{files}}"
-            effect = "read"
-        }
-        fix = new CommandSpec {
-            command = "stylelint --fix --config-basedir \"$(mise where npm:stylelint-config-standard)\" {{files}}"
-            effect = "write"
-        }
-    }
-    ["stylua"] = Builtins.stylua
-    ["taplo-format"] = Builtins.taplo_format
-    ["trailing-whitespace"] = Builtins.trailing_whitespace
-    ["typos"] = (Builtins.typos) {
-        apply_check_diff = false
-        fix = "typos --force-exclude {{files}}"
-    }
-    ["yamlfmt"] = Builtins.yamlfmt
-    ["shellharden"] = (Builtins.shellharden) {
-        apply_check_diff = false
-        fix = "shellharden --check {{files}}"
-    }
-    ["zizmor"] = Builtins.zizmor
+  }
+  ["stylua"] = Builtins.stylua
+  ["taplo-format"] = Builtins.taplo_format
+  ["trailing-whitespace"] = Builtins.trailing_whitespace
+  ["typos"] = (Builtins.typos) {
+    apply_check_diff = false
+    fix = "typos --force-exclude {{files}}"
+  }
+  ["yamlfmt"] = Builtins.yamlfmt
+  ["shellharden"] = (Builtins.shellharden) {
+    apply_check_diff = false
+    fix = "shellharden --check {{files}}"
+  }
+  ["xmllint"] = Builtins.xmllint
+  ["zizmor"] = Builtins.zizmor
 }
