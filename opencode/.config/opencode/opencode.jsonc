@@ -49,6 +49,18 @@
       "effect": "allow",
       // The openspec stores oc syncs into the sandbox.
       "resource": "/sandbox/openspec/stores/**"
+    },
+    {
+      "action": "external_directory",
+      "effect": "allow",
+      // Skillshare's universal target: reference material every agent reads.
+      "resource": "~/.agents/skills/**"
+    },
+    // A skill is an instruction every later session follows: this stays read-only.
+    {
+      "action": "edit",
+      "effect": "deny",
+      "resource": "~/.agents/skills/**"
     }
   ],
   "plugins": [
@@ -77,6 +89,47 @@
       "action": "tool.use",
       "effect": "deny",
       "resource": "shell:gh*"
+    },
+    // keep agents off the local credentials (ai-openshell/openshell#5832)
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*service.json*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "read:*/opencode/service.json"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:opencode api *"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*ZAI_CODING_PLAN_API_KEY*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*MCP_GATEWAY_AUTH_TOKEN*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:env *"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:printenv*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*/environ*"
     }
   ],
   "providers": {
