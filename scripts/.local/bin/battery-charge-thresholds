@@ -1,0 +1,244 @@
+#!/usr/bin/env bash
+
+# Requests a full battery charge when the last one is too old.
+#
+# The udev rule limits charging to 60..80% unless
+# $state_dir/<supply>/full-charge-requested exists.  While it exists, UPower
+# drops the charge limit so the battery charges to 100%.
+#
+# Usage: battery-charge-thresholds [check|full|normal|status]
+
+set -euo pipefail
+
+full_charge_months=3
+full_charge_capacity=95
+normal_end=80 # must match the udev rule
+limit_retry_seconds=86400
+
+power_supply_dir=/sys/class/power_supply
+# Machine state outside $HOME, so the udev rule (root) can read it too.
+state_dir=/var/lib/battery-charge-thresholds
+
+log() {
+  printf '%s: %s\n' "$1" "$2"
+}
+
+notify() {
+  notify-send --app-name "Battery" --urgency=normal "$1" "${2:-}" 2>/dev/null || true
+}
+
+attr() {
+  local file="$power_supply_dir/$1/$2" value
+
+  [[ -r $file ]] || return 1
+  read -r value <"$file" || [[ -n $value ]] || return 1
+  printf '%s\n' "$value"
+}
+
+# Batteries that have a charge end threshold.
+batteries() {
+  local dir type
+
+  for dir in "$power_supply_dir"/*; do
+    type=$(attr "${dir##*/}" type) || continue
+    [[ $type == Battery && -f $dir/charge_control_end_threshold ]] || continue
+    printf '%s\n' "${dir##*/}"
+  done
+}
+
+stored_time() {
+  local stamp=
+
+  [[ -r $1 ]] || return 1
+  read -r stamp <"$1" || true
+  [[ $stamp =~ ^[0-9]+$ ]] && printf '%s\n' "$stamp"
+}
+
+store_time() {
+  date +%s >"$1"
+}
+
+# True if the stored time is at least N seconds old, or absent.
+older_than() {
+  local stamp
+
+  stamp=$(stored_time "$1") || return 0
+  (($(date +%s) - stamp >= $2))
+}
+
+recently_full_charged() {
+  local last cutoff
+
+  last=$(stored_time "$1") || return 1
+  cutoff=$(date -d "$full_charge_months months ago" +%s)
+  ((last >= cutoff))
+}
+
+format_time() {
+  date -d "@$1" '+%Y-%m-%d %H:%M'
+}
+
+# The day (dd.mm.yy) a full charge is due after the given time.
+due_day() {
+  date -d "$(date -d "@$1" '+%Y-%m-%d') + $full_charge_months months" '+%d.%m.%y'
+}
+
+# Asks UPower (root) to enable or disable the charge limit ("-" is "_" in its names).
+set_limit() {
+  local supply=$1 enabled=$2 output
+  local dest=org.freedesktop.UPower
+  local path="/org/freedesktop/UPower/devices/battery_${supply//-/_}"
+
+  output=$(gdbus call --system --dest "$dest" --object-path "$path" \
+    --method org.freedesktop.UPower.Device.EnableChargeThreshold "$enabled" 2>&1) || {
+    log "$supply" "WARNING: UPower could not set the charge limit to $enabled: ${output#GDBus.Error:}"
+    return 1
+  }
+}
+
+# Lifts the charge limit and checks sysfs; UPower ignores write failures.
+lift_limit() {
+  local supply=$1 reason=$2 end
+
+  set_limit "$supply" false || true
+  end=$(attr "$supply" charge_control_end_threshold) || end=unknown
+  if [[ $end == 100 ]]; then
+    log "$supply" "charge limit lifted, the battery will charge to 100%"
+    notify "Full battery charge started" "${reason^}."
+  else
+    log "$supply" "WARNING: the charge limit is still ${end}%, no full charge will happen"
+    notify "Full battery charge failed" "The charge limit is still at ${end}%"
+  fi
+}
+
+# Restores the charge limit; if that falls short, udev applies it at the next
+# battery event.
+restore_limit() {
+  local supply=$1 end
+
+  set_limit "$supply" true || true
+  end=$(attr "$supply" charge_control_end_threshold) || end=unknown
+  if [[ $end == "$normal_end" ]]; then
+    log "$supply" "charge limit restored"
+  else
+    log "$supply" "charge limit is at ${end}%, udev restores it at the next battery event"
+  fi
+}
+
+# Records the request, then lifts the charge limit.
+request_full_charge() {
+  local supply=$1 reason=$2 dir="$state_dir/$1"
+
+  mkdir -p -- "$dir"
+  store_time "$dir/full-charge-requested"
+  log "$supply" "$reason"
+  lift_limit "$supply" "$reason"
+}
+
+cancel_full_charge() {
+  local supply=$1 dir="$state_dir/$1"
+
+  if [[ -e $dir/full-charge-requested ]]; then
+    rm -f -- "$dir/full-charge-requested"
+    log "$supply" "full charge cancelled"
+    notify "Full battery charge cancelled"
+    restore_limit "$supply"
+  fi
+}
+
+# Finishes a requested charge, or requests one when due.
+check_supply() {
+  local supply=$1 dir="$state_dir/$1" marker="$state_dir/$1/full-charge-requested"
+  local status capacity end stopped=0
+
+  status=$(attr "$supply" status) || return 0
+  capacity=$(attr "$supply" capacity) || return 0
+  end=$(attr "$supply" charge_control_end_threshold) || return 0
+  [[ $capacity =~ ^[0-9]+$ && $end =~ ^[0-9]+$ ]] || return 0
+
+  # Full or Not charging; the status may lag at 100%.
+  [[ $status != Charging && $status != Discharging || $capacity -eq 100 ]] && stopped=1
+
+  if [[ $stopped == 1 && $capacity -ge $full_charge_capacity && -e $marker ]]; then
+    # Done at 100%; a charge that stops short is accepted after a day.
+    if [[ $capacity -eq 100 ]] || older_than "$marker" "$limit_retry_seconds"; then
+      mkdir -p -- "$dir"
+      store_time "$dir/last-full-charge"
+      rm -f -- "$marker"
+      log "$supply" "full charge reached at ${capacity}%"
+      notify "Battery charged to ${capacity}%" "The next full charge is due after $(due_day "$(date +%s)")"
+      restore_limit "$supply"
+    fi
+  elif [[ $stopped == 1 && $capacity -eq 100 ]]; then
+    # Full without a request: just record it.
+    mkdir -p -- "$dir"
+    store_time "$dir/last-full-charge"
+  elif [[ -e $marker ]]; then
+    # Limit reset meanwhile: ask again, at most daily.
+    if [[ $end -lt 100 ]] && older_than "$marker" "$limit_retry_seconds"; then
+      request_full_charge "$supply" "charge limit is back at ${end}%, requesting a full charge again"
+    fi
+  elif ! recently_full_charged "$dir/last-full-charge"; then
+    request_full_charge "$supply" "no full charge in the last $full_charge_months months, requesting one"
+  fi
+}
+
+show_status() {
+  local supply=$1 dir="$state_dir/$1" start end requested last
+
+  start=$(attr "$supply" charge_control_start_threshold) || start='-'
+  end=$(attr "$supply" charge_control_end_threshold) || end='?'
+  printf '%s: charge thresholds %s/%s%%, %s%% (%s)\n' "$supply" "$start" "$end" \
+    "$(attr "$supply" capacity)" "$(attr "$supply" status)"
+  if requested=$(stored_time "$dir/full-charge-requested"); then
+    printf '  full charge requested %s, charging to 100%%\n' "$(format_time "$requested")"
+  elif last=$(stored_time "$dir/last-full-charge") && recently_full_charged "$dir/last-full-charge"; then
+    printf '  last full charge %s, the next one is due after %s\n' "$(format_time "$last")" \
+      "$(due_day "$last")"
+  else
+    printf '  no full charge in the last %s months, one is due\n' "$full_charge_months"
+  fi
+}
+
+usage() {
+  cat <<EOF
+usage: battery-charge-thresholds [check|full|normal|status]
+
+  check   request a full charge if the last one is older than $full_charge_months months (default)
+  full    request a full charge now
+  normal  cancel a pending full charge and restore the charge limit
+  status  show the charge thresholds and the last full charge
+EOF
+}
+
+main() {
+  local supply
+  local -a supplies
+  mapfile -t supplies < <(batteries)
+
+  case ${1:-check} in
+  check)
+    for supply in "${supplies[@]}"; do check_supply "$supply"; done
+    ;;
+  full)
+    for supply in "${supplies[@]}"; do
+      request_full_charge "$supply" "full charge requested"
+    done
+    ;;
+  normal)
+    for supply in "${supplies[@]}"; do cancel_full_charge "$supply"; done
+    ;;
+  status)
+    for supply in "${supplies[@]}"; do show_status "$supply"; done
+    ;;
+  -h | --help)
+    usage
+    ;;
+  *)
+    usage >&2
+    return 2
+    ;;
+  esac
+}
+
+main "$@"

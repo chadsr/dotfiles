@@ -1,0 +1,6 @@
+[Unit]
+Description=Request a full battery charge when the last one is too old (oneshot)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/battery-charge-thresholds check

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the battery charge thresholds hourly (timer)
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
