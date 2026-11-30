@@ -1,3 +1,8 @@
 # GitHub-flavored markdown semantics for rumdl
 [global]
 flavor = "gfm"
+editorconfig = true
+
+[MD013]
+reflow = true
+reflow-mode = "semantic-line-breaks"

@@ -1,0 +1,45 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "rules": {
+    "alpha-value-notation": "number",
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "define-color"
+        ]
+      }
+    ],
+    "color-function-alias-notation": "with-alpha",
+    "color-function-notation": "legacy",
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": [
+          "backdrop"
+        ]
+      }
+    ],
+    "selector-type-no-unknown": [
+      true,
+      {
+        "ignoreTypes": [
+          "box",
+          "flowbox",
+          "flowboxchild",
+          "highlight",
+          "overlay",
+          "progressbar",
+          "scale",
+          "scrollbar",
+          "slider",
+          "tooltip",
+          "trough",
+          "window"
+        ]
+      }
+    ]
+  }
+}

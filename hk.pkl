@@ -18,6 +18,16 @@ steps = new Mapping {
     ["mixed-line-ending"] = Builtins.mixed_line_ending
     ["shellcheck"] = Builtins.shellcheck
     ["shfmt"] = Builtins.shfmt
+    ["stylelint"] = (Builtins.stylelint) {
+        check = new CommandSpec {
+            command = "stylelint --config-basedir \"$(mise where npm:stylelint-config-standard)\" {{files}}"
+            effect = "read"
+        }
+        fix = new CommandSpec {
+            command = "stylelint --fix --config-basedir \"$(mise where npm:stylelint-config-standard)\" {{files}}"
+            effect = "write"
+        }
+    }
     ["stylua"] = Builtins.stylua
     ["taplo-format"] = Builtins.taplo_format
     ["trailing-whitespace"] = Builtins.trailing_whitespace

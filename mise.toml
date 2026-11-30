@@ -1,5 +1,8 @@
 [tools]
 "github:lunarmodules/luacheck" = "latest"
+"npm:stylelint-config-standard" = "latest"
+"npm:stylelint" = "latest"
+biome = "latest"
 cljstyle = "latest"
 editorconfig-checker = "latest"
 hadolint = "latest"

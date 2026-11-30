@@ -9,3 +9,27 @@ end_of_line = lf
 charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = true
+max_line_length = 120
+
+# Written by an app: its long lines come back on the next save.
+[{.metadata.json,index.json,thunar.xml,settings.json,settings.yml,config.yaml,.p10k.zsh,btop.conf}]
+max_line_length = off
+
+# Docker exports the profile; the catalogs pin images by digest.
+[docker/.docker/mcp/**]
+max_line_length = off
+
+# Cannot be wrapped: one key, flag, alias, URL or option value per line.
+[{*.pub,*-flags.conf}]
+max_line_length = off
+
+[{git/.config/git/config,.github/dependabot.yml}]
+max_line_length = off
+
+# ** so the jellyfin-mpv-shim symlink to the mpv config is covered too.
+[**/mpv.conf]
+max_line_length = off
+
+# shortcut: their long lines are refactored away on feature/openshell-setup, drop once merged
+[{setup.sh,setup-lib.sh,setup-macos.sh,store-secrets.sh}]
+max_line_length = off
