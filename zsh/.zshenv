@@ -54,7 +54,8 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
       ssh_auth_sock=$(gpgconf --list-dirs agent-ssh-socket 2>/dev/null)
       [[ -S "$ssh_auth_sock" ]] && export SSH_AUTH_SOCK=$ssh_auth_sock
     fi
-    [[ -n "${GPG_TTY:-}" ]] && command -v gpg-connect-agent >/dev/null 2>&1 && gpg-connect-agent updatestartuptty /bye >/dev/null
+    [[ -n "${GPG_TTY:-}" ]] && command -v gpg-connect-agent >/dev/null 2>&1 &&
+      gpg-connect-agent updatestartuptty /bye >/dev/null
   fi
 
   LINUX_ASKPASS=$(command -v wayprompt-ssh-askpass || true)
@@ -122,7 +123,8 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
       ssh_auth_sock=$(gpgconf --list-dirs agent-ssh-socket 2>/dev/null)
       [[ -S "$ssh_auth_sock" ]] && export SSH_AUTH_SOCK=$ssh_auth_sock
     fi
-    [[ -n "${GPG_TTY:-}" ]] && command -v gpg-connect-agent >/dev/null 2>&1 && gpg-connect-agent updatestartuptty /bye >/dev/null
+    [[ -n "${GPG_TTY:-}" ]] && command -v gpg-connect-agent >/dev/null 2>&1 &&
+      gpg-connect-agent updatestartuptty /bye >/dev/null
   fi
 
   MAC_ASKPASS=$(command -v ssh-askpass || true)

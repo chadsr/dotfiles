@@ -27,6 +27,7 @@ button:focus {
 #lock {
     background-image: image(url("./lock.png"));
 }
+
 #lock:focus {
     background-image: image(url("./lock-hover.png"));
 }
@@ -34,6 +35,7 @@ button:focus {
 #logout {
     background-image: image(url("./logout.png"));
 }
+
 #logout:focus {
     background-image: image(url("./logout-hover.png"));
 }
@@ -41,6 +43,7 @@ button:focus {
 #suspend {
     background-image: image(url("./sleep.png"));
 }
+
 #suspend:focus {
     background-image: image(url("./sleep-hover.png"));
 }
@@ -48,6 +51,7 @@ button:focus {
 #shutdown {
     background-image: image(url("./power.png"));
 }
+
 #shutdown:focus {
     background-image: image(url("./power-hover.png"));
 }
@@ -55,6 +59,7 @@ button:focus {
 #reboot {
     background-image: image(url("./restart.png"));
 }
+
 #reboot:focus {
     background-image: image(url("./restart-hover.png"));
 }

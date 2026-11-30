@@ -5,7 +5,8 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 fi
 
 # environment.d once per login session
-if [[ "$OSTYPE" == "linux-gnu"* && -x /usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator ]]; then
+if [[ "$OSTYPE" == "linux-gnu"* &&
+  -x /usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator ]]; then
   while IFS='=' read -r _env_d_key _env_d_val; do
     [[ "$_env_d_key" == "PATH" ]] && continue
     export "$_env_d_key=$_env_d_val"

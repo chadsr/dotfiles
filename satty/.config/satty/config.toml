@@ -3,7 +3,8 @@
 # Start Satty in fullscreen mode
 fullscreen = true
 # fullscreen = true
-# since 0.20.1, this can be written like below. Current is just the current screen, all is all screens. This may depend on the compositor.
+# since 0.20.1, this can be written like below. Current is just the current screen, all is all screens. This may depend
+# on the compositor.
 #fullscreen = "all"
 #fullscreen = "current-screen"
 # resize initially (0.20.1)
@@ -27,7 +28,8 @@ initial-tool = "brush"
 copy-command = "wl-copy"
 # Increase or decrease the size of the annotations
 annotation-size-factor = 2
-# Filename to use for saving action. Omit to disable saving to file. Might contain format specifiers: https://docs.rs/chrono/latest/chrono/format/strftime/index.html
+# Filename to use for saving action. Omit to disable saving to file. Might contain format specifiers:
+# https://docs.rs/chrono/latest/chrono/format/strftime/index.html
 # starting with 0.20.0, can contain leading tilde (~) for home directory
 # starting with 0.21.0, save as uses this as initial filename/path when available
 output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H-%M-%S.png"
@@ -35,11 +37,13 @@ output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H-%M-%S.png"
 save-after-copy = false
 # Hide toolbars by default
 default-hide-toolbars = false
-# Experimental (since 0.20.0): whether window focus shows/hides toolbars. This does not affect initial state of toolbars, see default-hide-toolbars.
+# Experimental (since 0.20.0): whether window focus shows/hides toolbars. This does not affect initial state of
+# toolbars, see default-hide-toolbars.
 focus-toggles-toolbars = false
 # Fill shapes by default (since 0.20.0)
 default-fill-shapes = false
-# The primary highlighter to use, the other is accessible by holding CTRL at the start of a highlight [possible values: block, freehand]
+# The primary highlighter to use, the other is accessible by holding CTRL at the start of a highlight [possible values:
+# block, freehand]
 primary-highlighter = "block"
 # Disable notifications
 disable-notifications = false
@@ -58,7 +62,8 @@ action-on-enter = "save-to-clipboard"
 # Right click to copy
 # Deprecated: use actions-on-right-click instead
 right-click-copy = false
-# request no window decoration. Please note that the compositor has the final say in this. At this point. requires xdg-decoration-unstable-v1.
+# request no window decoration. Please note that the compositor has the final say in this. At this point. requires
+# xdg-decoration-unstable-v1.
 no-window-decoration = true
 # experimental feature: adjust history size for brush input smoothing (0: disabled, default: 0, try e.g. 5 or 10)
 brush-smooth-history-size = 10
@@ -69,13 +74,15 @@ pan-step-size = 50.0
 zoom-factor = 1.1
 # experimental feature (0.20.1): The length to move the text when using arrow keys. defaults to 50.0
 text-move-length = 50.0
-# experimental feature (0.20.1): Scale factor on the input image when it was taken (e.g. DPI scale on the monitor it was recorded from).
+# experimental feature (0.20.1): Scale factor on the input image when it was taken (e.g. DPI scale on the monitor it was
+# recorded from).
 # This may be more useful to set via the command line.
 # Note, before 0.21.0 this is ignored with explicit resize.
 input-scale = 1.0
 # experimental feature (0.21.0): set window title
 title = "Satty"
-# experimental feature (0.21.0): set app_id, note this has to match D-Bus well-known name format, otherwise GTK does not accept it.
+# experimental feature (0.21.0): set app_id, note this has to match D-Bus well-known name format, otherwise GTK does not
+# accept it.
 app-id = "org.satty.satty"
 
 # Tool selection keyboard shortcuts (since 0.20.0)

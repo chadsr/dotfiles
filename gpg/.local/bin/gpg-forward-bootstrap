@@ -8,7 +8,8 @@ FORWARD_HOME=$HOME/.gnupg-forward
 usage() {
   cat <<EOF
 Usage: ${0##*/} <gpg-fp> <host>
-        gpg --export -a <gpg-fp> | ssh -o ClearAllForwardings=yes -o ControlMaster=no -o ControlPath=none <host> ${0##*/}
+        gpg --export -a <gpg-fp> | ssh -o ClearAllForwardings=yes -o ControlMaster=no \\
+        -o ControlPath=none <host> ${0##*/}
 
 Imports a public key from stdin into $FORWARD_HOME, the GNUPGHOME used for gpg-agent forwarding over ssh RemoteForward.
 EOF

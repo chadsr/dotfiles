@@ -23,11 +23,14 @@ stow <FOLDER_NAME>
 
 ### Scripts
 
-**Important:** *Don't run these scripts without modifications if your're not me, or haven't (yet) stolen my private keys.*
+**Important:**
+_Don't run these scripts without modifications if your're not me, or haven't (yet) stolen my private keys._
 
 #### Automated Setup
 
-`setup.sh` symlinks all stow directories to `$HOME`, sets up `gnupg` and installs system settings and other configurations. The script is designed to have a completely fresh Arch Linux system configured with minimal interaction.
+`setup.sh` symlinks all stow directories to `$HOME`,
+sets up `gnupg` and installs system settings and other configurations.
+The script is designed to have a completely fresh Arch Linux system configured with minimal interaction.
 
 ```bash
 ./setup.sh
@@ -35,7 +38,8 @@ stow <FOLDER_NAME>
 
 #### Backup
 
-`store-secrets.sh` encrypts various configs and stores them as ASCII-Armoured `gpg` file outputs. `setup.sh` handles the decryption and checks (such as interactive diffs) for these files.
+`store-secrets.sh` encrypts various configs and stores them as ASCII-Armoured `gpg` file outputs.
+`setup.sh` handles the decryption and checks (such as interactive diffs) for these files.
 
 ```bash
 ./store-secrets.sh

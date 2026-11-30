@@ -9,7 +9,8 @@ input type:keyboard {
     xkb_numlock enabled
 }
 
-exec "systemctl --user import-environment {,WAYLAND_}DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE; systemctl --user start sway-session.target"
+exec "systemctl --user import-environment {,WAYLAND_}DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE; \
+    systemctl --user start sway-session.target"
 exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
 
 exec_always "$HOME"/.local/bin/gsettings-gtk
