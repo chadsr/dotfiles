@@ -114,24 +114,32 @@ A session that is already open in a sandbox needs a restart.
   ```
 
 - **`ERROR: missing pass entry openshell/<VAR>`**: add it with `pass insert openshell/<VAR>`, then run `oc setup` again.
+
 - **MCP 403 in the sandbox** (`Version negotiation failed`):
   `openshell logs <sandbox> --source sandbox | grep DENIED` prints the denied protocol version or method.
   Allow it in `profiles/mcp-gateway.yaml` and run `oc setup`.
+
 - **`… holds unsynced work`**: the sandbox has work that is not on the host yet.
   `oc pull <dir>` brings it back; delete the state file it names to discard it.
+
 - **`ERROR: the work is still in sandbox …`**: nothing is lost.
   Fix the cause, then run `oc pull <dir>`.
+
 - **`ERROR: … is gone`**: the checkout is no longer in the sandbox, or the sandbox itself is gone.
   What changed there since the last sync cannot be pulled;
   `oc` drops the state file and the next `oc` sends a full copy.
+
 - **`ERROR: sandbox … does not start`**: `oc` prints the gateway's message.
   A sandbox that stays in an error state needs `openshell sandbox stop <sandbox>`, then `oc` again.
   With unsynced work inside, `oc` keeps the sandbox and names the state file.
+
 - **`sandbox create` fails naming a label of `docker-mcp-downloads`**:
   a Docker MCP server created the volume without it.
   Run `docker volume rm docker-mcp-downloads` while no MCP server or sandbox holds it; the next `oc` creates it again.
+
 - **`*.rej` files**: the agent changed lines you had changed too.
   Merge them by hand; the whole patch is kept as `~/.local/state/oc-sync/<sandbox>.rejected-<time>.patch`.
+
 - **`ERROR: nothing was applied: git apply drops a file …`**:
   you deleted or renamed on the host a file the agent edited,
   or you created a file with the name of one the agent added.

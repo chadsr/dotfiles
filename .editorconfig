@@ -21,7 +21,3 @@ max_line_length = off
 
 [{**/mpv.conf,git/.config/git/config}]
 max_line_length = off
-
-# shortcut: their long lines are refactored away on feature/openshell-setup, drop once merged
-[{setup.sh,setup-lib.sh,setup-macos.sh,store-secrets.sh}]
-max_line_length = off
