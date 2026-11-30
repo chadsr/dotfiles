@@ -2,12 +2,12 @@
 Description=Rotate display when device enters tablet mode
 PartOf=graphical-session.target
 After=graphical-session.target
+ConditionPathExists=/usr/bin/acpi_listen
 
 [Service]
 Type=simple
 Restart=always
 RestartSec=1
-ConditionPathExists=/usr/bin/acpi_listen
 ExecStart=%h/.local/bin/tablet-rotate
 
 [Install]
