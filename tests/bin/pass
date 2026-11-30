@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Mock pass, only what docker-mcp-token calls: show prints $MOCK_PASS_TOKEN and exits $MOCK_PASS_RC;
+# every call is a line in $MOCK_LOG.
+set -euo pipefail
+
+printf 'pass %s\n' "$*" >>"$MOCK_LOG"
+case "$1" in
+show)
+  printf '%s\n' "${MOCK_PASS_TOKEN-}"
+  exit "${MOCK_PASS_RC:-0}"
+  ;;
+*)
+  echo "mock pass: unsupported: $*" >&2
+  exit 2
+  ;;
+esac

@@ -20,6 +20,7 @@ oc
 ```
 
 The first `oc` builds the image `openshell-opencode` and creates the sandbox.
+So does the first one after a change in `images/opencode/`.
 OpenCode works on a copy of the repository; when you quit,
 the agent's commits land on your branch and its uncommitted edits on your working tree.
 
@@ -31,7 +32,7 @@ the agent's commits land on your branch and its uncommitted edits on your workin
 | `oc pull [dir]`    | Bring the sandbox's commits and edits back.           |
 | `oc push [dir]`    | Send your branch and uncommitted files.               |
 | `oc stop [dir]`    | Sync out, then stop the sandbox.                      |
-| `oc rebuild [dir]` | Rebuild the image; a new image replaces the sandbox.  |
+| `oc rebuild [dir]` | Rebuild the image even when its files did not change. |
 | `oc setup`         | Import or update the profiles and providers.         |
 
 `[dir]` defaults to the current directory.
@@ -61,7 +62,7 @@ The code is `.local/bin/oc` and its sandbox side, `.local/lib/oc/sandbox.sh`.
 | ---------------------- | --------------------------- | ------------ |
 | The MCP tool allowlist | `profiles/mcp-gateway.yaml` | `oc setup`   |
 | Allowed network access | `policies/opencode.yaml`    | `oc`         |
-| The sandbox image      | `images/opencode/`          | `oc rebuild` |
+| The sandbox image      | `images/opencode/`          | `oc`         |
 | The downloads mount    | `oc` (`DOWNLOADS_MOUNT`)    | `oc`         |
 
 The downloads path is also in `policies/opencode.yaml`.

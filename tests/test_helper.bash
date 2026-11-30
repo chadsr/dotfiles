@@ -1,0 +1,39 @@
+# Shared by every test file: `load '../test_helper'` and `setup() { common_setup; }`.
+# CI's bats-action sets its own path.
+export BATS_LIB_PATH="${BATS_LIB_PATH:-/usr/lib/bats}"
+bats_load_library bats-support
+bats_load_library bats-assert
+bats_load_library bats-file
+
+TESTS_DIR="$(cd -- "${BASH_SOURCE[0]%/*}" && pwd)"
+# shellcheck disable=SC2034
+OC="${TESTS_DIR%/*}/openshell/.local/bin/oc"
+
+common_setup() {
+  export HOME="$BATS_TEST_TMPDIR/home"
+  export XDG_CONFIG_HOME="$HOME/.config" XDG_STATE_HOME="$HOME/.local/state" TMPDIR="$BATS_TEST_TMPDIR/tmp"
+  # docker-mcp-token writes under the runtime directory: never the live one.
+  export XDG_RUNTIME_DIR="$BATS_TEST_TMPDIR/run"
+  mkdir -p -- "$HOME" "$XDG_CONFIG_HOME" "$XDG_STATE_HOME" "$XDG_RUNTIME_DIR" "$TMPDIR"
+  # shellcheck disable=SC2034
+  OC_STATE_DIR="$XDG_STATE_HOME/oc-sync"
+  # The mock openshell's filesystem and its sandbox and provider markers.
+  export OC_TEST_ROOT="$BATS_TEST_TMPDIR/sandbox" OC_TEST_SBOX="$BATS_TEST_TMPDIR/sandboxes"
+  mkdir -p -- "$OC_TEST_ROOT" "$OC_TEST_SBOX"
+  export MOCK_LOG="$BATS_TEST_TMPDIR/calls.log"
+  : >"$MOCK_LOG"
+  export PATH="$TESTS_DIR/bin:$PATH"
+  # Never the developer's real tools.
+  local mock
+  for mock in openshell docker pass; do
+    [[ "$(command -v "$mock")" == "$TESTS_DIR/bin/$mock" ]] || fail "mock $mock is not first in PATH"
+  done
+  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
+  export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@test GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@test
+}
+
+# No logged call starts with $1.
+assert_not_called() {
+  run grep "^$1" "$MOCK_LOG"
+  assert_failure
+}

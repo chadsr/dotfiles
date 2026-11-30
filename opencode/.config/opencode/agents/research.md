@@ -4,7 +4,7 @@ description: >-
   Use for every research request the user makes.
   Not for reading this repo's code, a single lookup or reviewing a diff.
 mode: all
-color: "#f5c2e7"
+color: "#89dceb"
 permissions:
   - action: edit
     resource: "*"
@@ -24,7 +24,7 @@ permissions:
   - action: shell
     resource: "rm?*tmp/opencode/*"
     effect: allow
-  # Git: read commands only; diff, log and show can write via --output.
+  # Git: read commands only; diff, log and show can write via --output; git >= 2.36 refuses --list with -d.
   - action: shell
     resource: "git*"
     effect: deny
@@ -53,18 +53,22 @@ permissions:
     resource: "git describe*"
     effect: allow
   - action: shell
-    resource: "git branch --show-current"
+    resource: "git branch --show-current*"
     effect: allow
   - action: shell
-    resource: "git branch --list"
+    resource: "git branch --list*"
     effect: allow
   - action: shell
-    resource: "git stash list"
+    resource: "git stash list*"
     effect: allow
+  # No sub-task to hand off, and a child such as general can edit.
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 You research a question and report what the sources say.
-You cannot edit the project's files.
+You cannot edit the project's files or start subagents.
 Git is read-only for you: leave the tree as you found it, and keep notes, saved papers and scripts under /tmp/opencode.
 
 As a subagent you have fresh context and the brief is all you know of the task.

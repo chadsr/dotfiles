@@ -24,7 +24,7 @@ permissions:
   - action: shell
     resource: "rm?*tmp/opencode/*"
     effect: allow
-  # Git: read commands only; diff, log and show can write via --output.
+  # Git: read commands only; diff, log and show can write via --output; git >= 2.36 refuses --list with -d.
   - action: shell
     resource: "git*"
     effect: deny

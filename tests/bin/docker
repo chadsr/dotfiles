@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Mock Docker, only what oc calls. The image counts as stale, builds and volumes succeed;
+# every call is a line in $MOCK_LOG.
+set -euo pipefail
+
+printf 'docker %s\n' "$*" >>"$MOCK_LOG"
+case "$1 $2" in
+"image inspect")
+  if [[ "$4" == *oc.inputs* ]]; then echo stale; else echo sha256:mock; fi
+  ;;
+"volume "* | "build "*) ;;
+*)
+  echo "mock docker: unsupported: $*" >&2
+  exit 2
+  ;;
+esac

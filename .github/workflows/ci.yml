@@ -34,3 +34,21 @@ jobs:
         # libxml2 for xmllint
       - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
       - run: hk check --all
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  test:
+    name: Test
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: bats-core/bats-action@3566550e0f594451ac0f58fcbfdeca93aa29a45e # 4.1.0
+        id: bats
+        with:
+          detik-install: false
+      - run: bats --recursive --print-output-on-failure tests
+        env:
+          BATS_LIB_PATH: ${{ steps.bats.outputs.lib-path }}

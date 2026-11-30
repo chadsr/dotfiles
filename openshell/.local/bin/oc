@@ -6,11 +6,11 @@
 #   oc push [dir]       make the sandbox a copy of the host's branch and uncommitted files
 #   oc pull [dir]       apply the sandbox's changes to the host
 #   oc stop [dir]       sync back, then stop the sandbox
-#   oc rebuild [dir]    rebuild the image; a changed image recreates the sandbox
+#   oc rebuild [dir]    rebuild the image from unchanged files too; a changed image recreates the sandbox
 #   oc setup            import or update every profile; sync its providers and the gateway token with pass
 #
-# A project that declares an openspec store (store: in openspec/config.yaml) gets that store's
-# checkout beside its own: synced the same way, registered with openspec in the sandbox.
+# A project that declares an openspec store (store: in openspec/config.yaml)
+# gets that store uploaded and registered with openspec in the sandbox.
 
 set -euo pipefail
 
@@ -33,6 +33,8 @@ WORK=""
 # Commit the sandbox is based on; empty: the next push sends a full bundle.
 TIP=""
 REBUILD=0
+# Hash of the image directory; build_image stores it in the image as a label.
+INPUTS=""
 # The openspec store the project declares; all empty without one.
 STORE_ID=""
 STORE_DIR=""
@@ -119,7 +121,7 @@ build_image() {
   # A dereferenced copy: the stowed image directory is made of symlinks.
   cp -rL -- "$IMAGE_DIR/." "$stage/"
   log "image build: ${IMAGE}"
-  docker build -t "$IMAGE" "$stage"
+  docker build --label "oc.inputs=$INPUTS" -t "$IMAGE" "$stage"
 }
 
 # docker-mcp-gateway-run gives the volume its owner.
@@ -195,17 +197,23 @@ start_sandbox() {
   fi
 }
 
-# Build the image when missing, start the sandbox when stopped, recreate it when its layout, image, mount or config
-# changed.
+# Build the image when a file of it changed or it is missing, start the sandbox when stopped, recreate it when its
+# layout, image, mount or config changed.
 reconcile() {
-  local marker
+  local marker built
   profiles
   # The sandbox gets the stored copy of a profile.
   sha256sum --check --status "$STATE_DIR/profiles.sha256" 2>/dev/null ||
     die "run 'oc setup': a profile in ${PROFILES_DIR} changed since the last one, or there was none"
+  # --check misses an added profile, which would make the marker recreate the sandbox.
+  (($(wc -l <"$STATE_DIR/profiles.sha256") == ${#PROFILE_FILES[@]})) ||
+    die "run 'oc setup': a profile in ${PROFILES_DIR} was added since the last one"
   work_dir
   command -v docker >/dev/null || die "docker not found"
-  if ((REBUILD)) || ! docker image inspect "$IMAGE" >/dev/null 2>&1; then build_image; fi
+  # The image stores the hash of the files it was built from: an edited file, an older image or none builds it.
+  INPUTS="$(cd -- "$IMAGE_DIR" && find -L . -type f -exec sha256sum {} + | sort | sha256sum | cut -c1-12)"
+  built="$(docker image inspect -f '{{ index .Config.Labels "oc.inputs" }}' "$IMAGE" 2>/dev/null)" || true
+  if ((REBUILD)) || [[ "$built" != "$INPUTS" ]]; then build_image; fi
   MARKER="$LAYOUT $(docker image inspect -f '{{.Id}}' "$IMAGE") $({
     printf '%s\n' "$DOWNLOADS_MOUNT"
     cat "$POLICY_FILE" "${PROFILE_FILES[@]}"

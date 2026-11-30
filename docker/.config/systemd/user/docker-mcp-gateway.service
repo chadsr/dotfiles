@@ -7,8 +7,8 @@ BindsTo=docker-mcp-gateway-proxy.service
 
 [Service]
 ExecStart=%h/.local/bin/docker-mcp-gateway-run
-# The start counts as complete once :18811 listens.
-ExecStartPost=%h/.local/bin/docker-mcp-gateway-wait
+# The start completes once :18811 listens, or after 20s.
+ExecStartPost=-/usr/bin/timeout --verbose 20 %h/.local/bin/docker-mcp-gateway-wait
 Restart=on-failure
 RestartSec=3
 # Exit 1 is both a clean stop and a crash: keep a stop clean, keep a crash restarting.

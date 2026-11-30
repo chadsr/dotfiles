@@ -2,34 +2,29 @@
 
 - Use the most specialized tool: find it with `search` in `execute`
   (MCP tools mostly under `MCP_GATEWAY`), querying nouns, not verbs.
-- Web search (even via MCP) and `webfetch` are fallbacks for when no tool fits.
-- Never guess URLs.
+- Web search (even via MCP) and `webfetch` are fallbacks for when no tool fits; never guess URLs.
 - On an auth failure or a clearly down service, stop and report the failing tool and its error; don't retry,
   switch tools, or work around it.
-- Other tool errors (e.g. wrong usage) can be retried with a corrected call.
+- Other tool errors can be retried with a corrected call, but a permission denial is never retried under another name.
 
 ## Delegation
 
-- Delegate only for a reason: a fresh pair of eyes on finished work, or a job that needs its own context.
-  Otherwise do it here: a fix you can already write, a single lookup, one known file.
-- Delegate every requested code review to `review`, every security review to `security-review`,
-  every research request to `research`.
-- Run `review` once per change, when the work is done and before it is committed.
-  A review skill that runs in this conversation does not replace it.
-- Run one writer at a time.
-  The main agent implements unless I ask for a subagent.
+- Delegate only for fresh eyes on finished work or a job needing its own context, not for a fix, a lookup or one file.
+- Send every requested code review to `review`, security review to `security-review`, research request to `research`.
+- Make `review` a judgement call: run it before committing when the change adds logic or spans several files;
+  skip it for small, mechanical or config-only changes.
+  A skill does not stand in for it.
+- Run `security-review` only when the change has security implications.
+- Run one writer at a time; read-only agents may run in parallel.
+- The main agent implements unless I ask for a subagent.
 - After three failed fix rounds on one finding, stop and bring me the plan.
 - Tick a task only after you accept the work.
-- Read-only agents may run in parallel.
 
 ### Brief
 
 - The goal, in one sentence.
-- Files in scope.
-- What may change.
-- The acceptance criteria, by name.
-  When the project wrote them down, a spec or a task list, copy them word for word.
+- Files in scope, and what may change.
+- The acceptance criteria by name, copied word for word from the spec or task list when there is one.
 - The verification command, or its output for agents that cannot run it.
 - The output format and a length cap.
-- What is already known.
-  For a reviewer: the acceptance criteria, the diff range and the verification command, not the author's reasoning.
+- What is already known; for a reviewer, the diff range, not the author's reasoning.
