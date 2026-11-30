@@ -585,7 +585,7 @@ fi
 
 # Graphical-only: themes, cursors, submodules
 if [[ "$is_graphical" == true ]]; then
-  # Check if certain submodules get updated, so we don't build them uneccessarily
+  # Check if certain submodules get updated, so we don't build them unnecessarily
   hackneyed_updated=false
   init_submodules
   hackneyed_hash_old=$(git -C "$git_submodule_path"/hackneyed-cursor rev-parse --short HEAD)

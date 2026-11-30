@@ -1,0 +1,18 @@
+[files]
+extend-exclude = [
+  "data/**/*.asc*",                                  # encrypted
+  "espanso/.config/espanso/match/packages/**",       # third-party
+  "herdr/.config/herdr-app/installed.json",          # generated
+  "ranger/.config/ranger/rc.conf",                   # key chords
+  "sway/.config/swaylock/config",                    # hex colors
+  "system/common/etc/udev/rules.d/60-openocd.rules", # upstream: USB IDs
+  "zed/.local/share/zed/extensions/index.json",      # generated
+  "zsh/.p10k.zsh",                                   # generated
+]
+
+[default.extend-words]
+edn = "edn" # Clojure
+hda = "hda" # snd_hda_intel module
+wrk = "wrk" # opencode workspace ID
+cna = "cna" # Alibaba cookie
+mis = "mis" # ISO 639-2

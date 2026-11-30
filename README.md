@@ -24,7 +24,7 @@ stow <FOLDER_NAME>
 ### Scripts
 
 **Important:**
-_Don't run these scripts without modifications if your're not me, or haven't (yet) stolen my private keys._
+_Don't run these scripts without modifications if you're not me, or haven't (yet) stolen my private keys._
 
 #### Automated Setup
 
