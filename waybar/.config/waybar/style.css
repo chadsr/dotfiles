@@ -1,4 +1,4 @@
-@import "theme.css";
+@import url("theme.css");
 
 @define-color focused @mauve;
 @define-color urgent @mauve;
@@ -23,7 +23,7 @@
 }
 
 * {
-  font-family: "Hack Nerd Font Mono";
+  font-family: "Hack Nerd Font Mono", monospace;
   font-size: 1rem;
   border: none;
   border-radius: 0;
@@ -44,7 +44,9 @@ window#waybar {
 }
 
 tooltip {
+  /* stylelint-disable-next-line value-no-invalid -- GTK CSS color syntax */
   background-color: shade(@base, 0.9);
+  /* stylelint-disable-next-line value-no-invalid -- GTK CSS color syntax */
   border: 1px solid @crust;
 }
 
@@ -55,6 +57,7 @@ tooltip label {
 #workspaces button {
   color: @mauve;
   padding: 0 8px;
+  background: @section-one;
 }
 
 #workspaces button.focused,
@@ -79,18 +82,16 @@ tooltip label {
   background: @section-one;
 }
 
+/* stylelint-disable-next-line selector-id-pattern -- Waybar module name */
 #idle_inhibitor {
   font-size: 20px;
   min-width: 16px;
+  background: @section-one;
 }
 
+/* stylelint-disable-next-line selector-id-pattern -- Waybar module name */
 #idle_inhibitor.activated {
   color: @focused;
-}
-
-#workspaces button,
-#idle_inhibitor {
-  background: @section-one;
 }
 
 #custom-left-spacer-workspaces,
@@ -160,7 +161,7 @@ tooltip label {
 }
 
 #privacy {
-  padding: 0px;
+  padding: 0;
   animation: urgent-animation 2s steps(50) infinite;
 }
 
@@ -175,8 +176,7 @@ tooltip label {
 #custom-todo,
 #cava,
 #tray,
-#mpris,
-#cava {
+#mpris {
   color: @mauve;
   background: @section-two;
 }
@@ -248,17 +248,8 @@ tooltip label {
 #battery,
 #battery.bat1,
 #custom-swaync,
-#network,
 #custom-logout {
   background: @section-four;
-}
-
-#custom-swaync {
-}
-
-#bluetooth.off,
-#network.disconnected,
-#network.vpn.disconnected {
 }
 
 #network.vpn {
