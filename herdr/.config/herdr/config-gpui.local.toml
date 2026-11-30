@@ -15,7 +15,7 @@ contrast = "high"
 moonframe_window = false
 
 [backdrop]
-opacity = 0.75
+opacity = 0.9
 blur = false
 
 [terminal]
