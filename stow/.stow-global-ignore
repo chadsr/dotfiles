@@ -1,5 +1,4 @@
 .*.example
-\.md$
 .*\/tests\/.*
 .DS_Store
 .git

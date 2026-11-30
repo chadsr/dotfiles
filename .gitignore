@@ -55,6 +55,7 @@ herdr/.config/herdr/session.json
 herdr/.local/state/herdr/client/*
 hyprland/.config/hypr/themes/*
 hyprland/.config/sunsetr/geo.toml
+jellyfin/.config/jellyfin-mpv-shim/*
 khal/.config/khal/*
 nextcloud/.config/Nextcloud/nextcloud.cfg
 node_modules/
@@ -77,6 +78,7 @@ ssh/.ssh/*
 system/*/boot/loader/entries/*
 tidal-hifi/.config/tidal-hifi/*
 vdirsyncer/.config/vdirsyncer/*
+vscodium/.vscode-oss/extensions
 waybar/.config/ai-usagebar/*
 waybar/.config/waybar-crypto/config.ini
 waybar/.config/waybar/theme.css
@@ -132,6 +134,9 @@ zed/.local/share/zed/extensions/*
 !herdr/.local/state/herdr/client/.gitkeep
 !hyprland/.config/hypr/themes/common.lua
 !hyprland/.config/hypr/themes/theme.lua
+!jellyfin/.config/jellyfin-mpv-shim/conf.json
+!jellyfin/.config/jellyfin-mpv-shim/input.conf
+!jellyfin/.config/jellyfin-mpv-shim/mpv.conf
 !khal/.config/khal/.gitkeep
 !opencode/.config/opencode/AGENTS.md
 !opencode/.config/opencode/cli.json
