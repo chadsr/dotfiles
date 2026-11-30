@@ -1,0 +1,25 @@
+@define-color background-color #1e1e2e;
+@define-color border-color #cba6f7;
+@define-color label #cdd6f4;
+@define-color image #cdd6f4;
+@define-color progress #a6e3a1;
+
+window:not(:backdrop),
+window:backdrop {
+  border: none;
+  border-width: 0;
+  background-color: transparent;
+  box-shadow: none;
+  padding: 12px;
+}
+
+window:not(:backdrop) #container,
+window:backdrop #container {
+  /* stylelint-disable-next-line value-no-invalid -- GTK CSS color syntax */
+  border: 2px solid alpha(@border-color, 0.5);
+  /* stylelint-disable-next-line value-no-invalid -- GTK CSS color syntax */
+  background-color: alpha(@background-color, 0.92);
+  padding: 12px;
+  background-clip: padding-box;
+  box-shadow: 0 8px 18px 0 rgba(0, 0, 0, 0.56);
+}
