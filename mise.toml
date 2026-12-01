@@ -20,3 +20,6 @@ taplo = "latest"
 yamlfmt = "latest"
 zizmor = "latest"
 typos = "latest"
+
+[settings]
+lockfile = true

@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "stylelint-config-standard": "41.1.0"
+  },
+  "name": "mise-npm-install",
+  "private": true
+}

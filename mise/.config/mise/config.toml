@@ -1,7 +1,8 @@
 [tools]
-go = "1.26"
+go = "1.27"
 hk = "latest"
 node = "lts"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
+lockfile = true
