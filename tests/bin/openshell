@@ -69,6 +69,9 @@ case "$cmd $sub" in
   [[ -e "$sbox/$name" ]] || not_found
   ((${#wd[@]})) && cd -- "${wd[0]}"
   run "$@"
+  # With MOCK_SYNC_LINK set, a sandbox that snapped hands over a link to that file instead of its changes.
+  [[ -z "${MOCK_SYNC_LINK:-}" || "${5:-}" != snap ]] ||
+    ln -sfn -- "$MOCK_SYNC_LINK" "${6//\/sandbox\//$root/}/.oc-sync-out/changes"
   ;;
 "sandbox upload")
   local_=$(readlink -f -- "$2")

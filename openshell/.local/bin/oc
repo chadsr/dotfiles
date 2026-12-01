@@ -39,6 +39,8 @@ die() {
   echo "ERROR: $*" >&2
   exit 1
 }
+# The sandbox and the project write the text this filters: control characters cannot reach the terminal.
+clean() { sed -e $'s/\t/ /g' -e 's/[[:cntrl:]]/?/g'; }
 usage() {
   echo "usage: oc [dir] | oc push|pull|stop|rebuild [dir] | oc setup" >&2
   exit 1
@@ -111,13 +113,16 @@ mcp_token() {
 
 build_image() {
   local stage
+  local -a cache=()
   work_dir
   stage="$WORK/imgctx"
   mkdir -- "$stage"
   # A dereferenced copy: the stowed image directory is made of symlinks.
   cp -rL -- "$IMAGE_DIR/." "$stage/"
   log "image build: ${IMAGE}"
-  docker build --label "oc.inputs=$INPUTS" -t "$IMAGE" "$stage"
+  # No layer cache on a rebuild: with it, the same inputs give the same image and nothing is rebuilt.
+  ((REBUILD)) && cache=(--no-cache)
+  docker build "${cache[@]}" --label "oc.inputs=$INPUTS" -t "$IMAGE" "$stage"
 }
 
 # docker-mcp-gateway-run gives the volume its owner.
@@ -233,7 +238,8 @@ reconcile() {
   marker="$(rsh marker-read)" || die "cannot read the layout marker of ${SANDBOX_NAME} (is it running?)"
   owner="${marker#* * * }"
   [[ "$owner" == "$TOP" || "$owner" == "$marker" ]] ||
-    die "${SANDBOX_NAME} is the sandbox of ${owner} (a hash clash): rename ${TOP} or delete that sandbox"
+    die "${SANDBOX_NAME} is the sandbox of $(clean <<<"$owner") (a hash clash): rename ${TOP}" \
+      "or delete that sandbox"
   [[ "$marker" == "$MARKER" ]] || recreate_sandbox "sandbox layout, image, mount or config changed"
 }
 
@@ -306,6 +312,9 @@ pull() {
   down "$TARGET/.oc-sync-out" "$WORK/out" || pull_fail download || return
   sx -- rm -rf -- "$TARGET/.oc-sync-out" || pull_fail cleanup || return
   out="$WORK/out"
+  # The sandbox fills this directory: through a link, the host would read a file of its choosing.
+  [[ -z "$(find "$out" ! -type d ! -type f -print -quit)" ]] || pull_fail "not plain files in .oc-sync-out" ||
+    return
   { read -r now c && read -r ff || true; } <"$out/.oc-sync-head" || pull_fail read || return
   if [[ "$now" == "$base" && "$c" == "$head0" ]]; then
     TIP="$head0"
@@ -313,8 +322,7 @@ pull() {
     return
   fi
   log "pull from ${SANDBOX_NAME}:${TARGET}"
-  # The sandbox writes the file: control characters cannot reach the terminal.
-  sed -e $'s/\t/ /g' -e 's/[[:cntrl:]]/?/g' -e 's/^/  /' "$out/changes"
+  clean <"$out/changes" | sed 's/^/  /'
   tip="$c"
   ref=""
   if [[ -f "$out/repo.bundle" ]]; then
@@ -363,7 +371,7 @@ pull() {
       keep=0
     fi
   elif [[ "$(git rev-parse HEAD)" != "$tip" ]]; then
-    echo "  no commits to bring over: $branch0 keeps its commit, the sandbox is at $tip"
+    echo "  no commits to bring over: $branch0 keeps its commit, the sandbox is at $(clean <<<"$tip")"
     keep=0
   fi
   TIP="$tip"
@@ -498,7 +506,7 @@ find_store() {
   cfg="$d/openspec/config.yaml"
   [[ -f "$cfg" ]] || cfg="$d/openspec/config.yml"
   # A project with specs of its own declares no store.
-  STORE_ID="$(awk '/^store:/{gsub(/[" ]/, "", $2); print $2; exit}' "$cfg")"
+  STORE_ID="$(awk '/^store:/{gsub(/[" ]/, "", $2); print $2; exit}' "$cfg" | clean)"
   [[ -n "$STORE_ID" ]] || return 0
   if ! command -v openspec >/dev/null; then
     echo "WARNING: openspec is not installed on the host; store ${STORE_ID} (${cfg}) is not synced" >&2
@@ -510,7 +518,7 @@ find_store() {
   json="$(cd -- "$d" && openspec context --json 2>"$WORK/stderr" 9>&-)" || true
   if [[ -z "$json" ]]; then
     echo "WARNING: openspec printed nothing for ${cfg}; store ${STORE_ID} is not synced:" \
-      "$(head -n 1 "$WORK/stderr")" >&2
+      "$(head -n 1 "$WORK/stderr" | clean)" >&2
     STORE_ID=""
     return
   fi
@@ -522,8 +530,8 @@ find_store() {
     msg="$(jq -r '[.. | objects | .message? | strings][0] // empty' <<<"$json")"
     STORE_ID=""
     if [[ -n "$msg" ]]; then
-      echo "WARNING: the store declared in ${cfg} is not synced: ${msg}" >&2
-      jq -r '[.. | objects | .fix? | strings][0] | select(.) | "  fix: " + .' <<<"$json" >&2
+      echo "WARNING: the store declared in ${cfg} is not synced: $(clean <<<"$msg")" >&2
+      jq -r '[.. | objects | .fix? | strings][0] | select(.) | "  fix: " + .' <<<"$json" | clean >&2
     else
       echo "WARNING: cannot read the store that ${cfg} declares; it is not synced" >&2
     fi
@@ -535,7 +543,8 @@ find_store() {
   STORE_STATE="$STATE_DIR/$SANDBOX_NAME.store-$STORE_ID.env"
   if [[ ! "$STORE_ID" =~ ^[A-Za-z0-9][A-Za-z0-9-]*$ || ! -e "$STORE_DIR/.git" ]] ||
     ! top="$(git -C "$STORE_DIR" rev-parse --show-toplevel 2>/dev/null)" || [[ -z "$top" ]]; then
-    echo "WARNING: store ${STORE_ID:-?} is not a git checkout at ${STORE_DIR}; it is not synced" >&2
+    echo "WARNING: store $(clean <<<"${STORE_ID:-?}") is not a git checkout at ${STORE_DIR};" \
+      "it is not synced" >&2
     STORE_ID=""
     return
   fi
@@ -556,7 +565,7 @@ register_store() {
     log "openspec store: ${STORE_ID} at ${STORE_TARGET}"
   else
     echo "WARNING: openspec in the sandbox did not register store ${STORE_ID}" \
-      "(an image from before openspec was added?): ${out}" >&2
+      "(an image from before openspec was added?): $(clean <<<"$out")" >&2
   fi
 }
 

@@ -118,6 +118,21 @@ project() {
   assert_file_not_exists "$OC_STATE_DIR/$(sb_name "$d").env"
 }
 
+@test "pull refuses a link in .oc-sync-out and reads nothing through it" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  echo agent >>"$(sb "$d")/a"
+  printf 'host only\n' >"$BATS_TEST_TMPDIR/host-file"
+  MOCK_SYNC_LINK="$BATS_TEST_TMPDIR/host-file" run oc "$d" pull
+  assert_failure
+  assert_output --partial 'step: not plain files in .oc-sync-out'
+  run grep -q 'host only' <<<"$output"
+  assert_failure
+  run grep -q agent "$d/a"
+  assert_failure
+  assert_file_exists "$OC_STATE_DIR/$(sb_name "$d").env"
+}
+
 @test "push makes the sandbox a copy of the host's working tree, deleted files included" {
   local d="$BATS_TEST_TMPDIR/proj"
   project proj a a2
@@ -159,6 +174,8 @@ configured() {
   run oc "$d" rebuild
   assert_success
   run grep '^openshell sandbox create' "$MOCK_LOG"
+  assert_success
+  run grep -q -- '^docker build --no-cache ' "$MOCK_LOG"
   assert_success
 }
 

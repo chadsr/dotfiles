@@ -454,7 +454,6 @@ docker_mcp_profile_file() {
   printf '%s/docker/.docker/mcp/profiles/%s.yaml' "$base_path" "${1}"
 }
 
-# Whether the Docker MCP CLI plugin is installed.
 docker_mcp_ok() {
   docker mcp version >/dev/null 2>&1
 }
