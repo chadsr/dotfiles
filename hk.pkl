@@ -64,6 +64,9 @@ steps = new Mapping {
     apply_check_diff = false
     fix = "shellharden --check {{files}}"
   }
-  ["xmllint"] = Builtins.xmllint
+  ["xmllint"] = (Builtins.xmllint) {
+    // xfconfd emits XML 1.1; libxml2 warns on it.
+    exclude = List("**/xfce-perchannel-xml/**")
+  }
   ["zizmor"] = Builtins.zizmor
 }
