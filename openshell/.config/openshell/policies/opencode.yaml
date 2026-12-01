@@ -26,8 +26,7 @@ network_policies:
         allow_encoded_slash: true
     binaries:
       - path: /usr/local/bin/opencode
-  # mise downloads tools from GitHub releases, which redirect to *.githubusercontent.com; go, node and rust come
-  # from their own hosts.
+  # mise downloads tools from GitHub releases, which redirect to *.githubusercontent.com.
   mise:
     name: Sandbox mise tool downloads
     endpoints:
@@ -100,8 +99,7 @@ network_policies:
         enforcement: enforce
     binaries:
       - path: /usr/bin/mise
-  # npm, npx, pnpm and yarn run on node: the registry with the audit npm posts after an install, the tarballs of
-  # `owner/repo` and `gitlab:` dependencies, and the GitHub releases postinstall scripts download binaries from.
+  # npm, npx, pnpm and yarn run on node.
   npm:
     name: Sandbox npm, pnpm and yarn installs
     endpoints:
@@ -145,6 +143,7 @@ network_policies:
         protocol: rest
         access: read-only
         enforcement: enforce
+      # The GitHub releases postinstall scripts download binaries from.
       - host: '*.githubusercontent.com'
         port: 443
         protocol: rest
@@ -179,7 +178,6 @@ network_policies:
       - path: /sandbox/.local/share/mise/installs/uv/*/*/uv
       # A Python that a repository's mise.toml installs instead.
       - path: /sandbox/.local/share/mise/installs/python/*/bin/python*
-  # cargo reads the sparse index on index.crates.io and downloads crates from static.crates.io.
   cargo:
     name: Sandbox cargo downloads
     endpoints:

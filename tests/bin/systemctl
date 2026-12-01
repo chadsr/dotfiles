@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Mock systemctl: is-active succeeds only when MOCK_SYSTEMCTL_ACTIVE is 1.
+set -euo pipefail
+
+printf 'systemctl %s\n' "$*" >>"$MOCK_LOG"
+[[ "$*" != *is-active* || "${MOCK_SYSTEMCTL_ACTIVE:-0}" == 1 ]]

@@ -1,0 +1,21 @@
+# One-shot utility containers of the Docker MCP gateway.
+name: docker-mcp-gateway
+services:
+  chown-downloads:
+    image: busybox:stable-musl@sha256:3c6ae8008e2c2eedd141725c30b20d9c36b026eb796688f88205845ef17aa213
+    # A new volume is root's; the servers write as uid 1000.
+    user: 0:0
+    command: chown 1000:1000 /mnt/mcp-downloads
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+    network_mode: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - docker-mcp-downloads:/mnt/mcp-downloads
+volumes:
+  docker-mcp-downloads:
+    external: true # docker-mcp-gateway-run creates it, with the labels OpenShell needs

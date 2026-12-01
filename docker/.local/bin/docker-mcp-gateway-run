@@ -2,7 +2,7 @@
 # Provides the bearer token, then runs the docker MCP gateway.
 set -euo pipefail
 
-TOKEN_FILE="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/docker-mcp-gateway/token"
+TOKEN_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/docker-mcp-gateway/token"
 
 # Exit 78 (RestartPreventExitStatus): no token.
 if [[ ! -s "$TOKEN_FILE" ]]; then
@@ -14,8 +14,9 @@ export MCP_GATEWAY_AUTH_TOKEN
 /usr/bin/docker volume inspect docker-mcp-downloads >/dev/null 2>&1 ||
   /usr/bin/docker volume create --label openshell.ai/sandbox-attachable=true \
     --label openshell.ai/sandbox-attachable-workspace=default docker-mcp-downloads >/dev/null
-# Its root belongs to uid 1000, the user the servers write as; a new volume is root's.
-/usr/bin/docker run --rm --network none --cap-drop ALL --cap-add CHOWN --user 0:0 \
-  --volume docker-mcp-downloads:/mnt/mcp-downloads busybox:stable-musl chown 1000:1000 /mnt/mcp-downloads ||
+compose=(/usr/bin/docker compose -f "${XDG_CONFIG_HOME:-$HOME/.config}/docker-mcp/compose.yaml")
+# A container of an interrupted start would stay under this name: remove it first.
+/usr/bin/docker rm -f docker-mcp-chown-downloads >/dev/null 2>&1 || true
+"${compose[@]}" run --rm --no-deps --name docker-mcp-chown-downloads chown-downloads ||
   echo "warning: docker-mcp-downloads is not uid 1000's: servers running as uid 1000 cannot write to it" >&2
 exec /usr/bin/docker mcp gateway run --transport streaming --host 172.17.0.1 --port 18811 --profile dev-tools

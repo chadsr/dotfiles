@@ -161,3 +161,82 @@ configured() {
   run grep '^openshell sandbox create' "$MOCK_LOG"
   assert_success
 }
+
+@test "a stale layout marker recreates the sandbox; a matching one keeps it" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  configured proj
+  echo stale >"$OC_TEST_ROOT/.oc-layout"
+  run oc "$d" rebuild
+  assert_success
+  run grep -c '^openshell sandbox delete' "$MOCK_LOG"
+  assert_output 1
+  run oc "$d" rebuild
+  assert_success
+  run grep -c '^openshell sandbox delete' "$MOCK_LOG"
+  assert_output 1
+}
+
+@test "a sandbox with unsynced work is not recreated" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  configured proj
+  printf 'a\n' >"$d/a"
+  git -C "$d" add a
+  git -C "$d" commit -qm a
+  oc "$d" push
+  echo agent >>"$(sb "$d")/a"
+  run oc "$d" rebuild
+  assert_failure
+  assert_output --partial 'unsynced work'
+  assert_not_called 'openshell sandbox delete'
+}
+
+@test "push names the reason when the sandbox cannot be read" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  MOCK_SANDBOX_GET_FAIL=boom run oc "$d" push
+  assert_failure
+  assert_output --partial 'cannot read sandbox'
+  assert_output --partial boom
+}
+
+@test "a store openspec prints nothing for is skipped with a warning; the project is pushed" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  mkdir "$d/openspec"
+  printf 'store: foo\n' >"$d/openspec/config.yaml"
+  MOCK_OPENSPEC_RC=2 run oc "$d" push
+  assert_success
+  assert_output --partial 'printed nothing'
+  assert_file_not_exists "$OC_STATE_DIR/$(sb_name "$d").store-foo.env"
+}
+
+@test "a store's checkout that is gone is a warning; the other store is still pulled" {
+  local d="$BATS_TEST_TMPDIR/proj" n="$BATS_TEST_TMPDIR"
+  project proj a
+  git init -q -b main "$n/b"
+  printf 'dir=%s/a\n' "$n" >"$OC_STATE_DIR/$(sb_name "$d").store-a.env"
+  printf 'dir=%s/b\n' "$n" >"$OC_STATE_DIR/$(sb_name "$d").store-b.env"
+  run oc "$d" pull
+  assert_failure
+  assert_output --partial "its host checkout $n/a is gone"
+  assert_file_not_exists "$OC_STATE_DIR/$(sb_name "$d").store-b.env"
+}
+
+@test "stop pulls first, then stops" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  run oc "$d" stop
+  assert_success
+  run grep '^openshell sandbox stop' "$MOCK_LOG"
+  assert_success
+}
+
+@test "a failed pull keeps the sandbox running" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  printf 'dir=%s/gone\n' "$BATS_TEST_TMPDIR" >"$OC_STATE_DIR/$(sb_name "$d").store-a.env"
+  run oc "$d" stop
+  assert_failure
+  assert_output --partial 'not stopping'
+  assert_not_called 'openshell sandbox stop'
+}

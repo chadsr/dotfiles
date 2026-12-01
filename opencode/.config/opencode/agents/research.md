@@ -25,6 +25,7 @@ permissions:
     resource: "rm?*tmp/opencode/*"
     effect: allow
   # Git: read commands only; diff, log and show can write via --output; git >= 2.36 refuses --list with -d.
+  # shortcut: matches text that starts with "git" only; wrappers, paths and sh -c pass, upgrade to a shell allowlist
   - action: shell
     resource: "git*"
     effect: deny

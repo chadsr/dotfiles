@@ -837,7 +837,9 @@ fi
 # Docker MCP: bring the profiles up to date from the repo files
 if docker_mcp_ok; then
   load_docker_mcp_profiles
-
+  systemctl --user cat docker-secrets-engine-shim.service >/dev/null 2>&1 ||
+    echo "WARNING: no docker-secrets-engine-shim.service: docker-mcp-gateway.service cannot start without it"
+  docker compose version >/dev/null 2>&1 || echo "WARNING: no docker compose plugin: docker-mcp-gateway-run needs it"
   # the servers and what the profile selects on them (tool selection, config)
   docker_mcp_pick() {
     jq -cS '[.servers[] | {key: .snapshot.server.name, value: {tools: .tools, config: .config}}] |
@@ -903,7 +905,10 @@ if docker_mcp_ok; then
       docker_mcp_tmp="$tmp_path/$docker_mcp_profile.json"
       docker mcp profile show "$docker_mcp_profile" --format json |
         jq --argjson overrides "$docker_mcp_overrides" '.servers[] |= (.snapshot.server.name as $name |
-          if $overrides[$name] then . + $overrides[$name] else . end)' >"$docker_mcp_tmp" || exit 1
+          if $overrides[$name] then . + $overrides[$name] else . end)' >"$docker_mcp_tmp" || {
+        echo "failed to read mcp profile ${docker_mcp_profile} for its tool selections"
+        exit 1
+      }
       docker mcp profile import "$docker_mcp_tmp" || {
         echo "failed to restore mcp tool selections of profile ${docker_mcp_profile}"
         exit 1

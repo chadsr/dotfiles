@@ -30,7 +30,13 @@ command:
       --chromeArg=--no-sandbox \
       --chromeArg=--disable-dev-shm-usage \
       --userDataDir=/home/ubuntu/chrome-prof \
-      --no-usage-statistics
+      --no-usage-statistics \
+      --fileNavigations=false \
+      --blockedUrlPattern='*://172.17.0.1:*/*' \
+      --blockedUrlPattern='*://host.docker.internal:*/*' \
+      --blockedUrlPattern='*://host.openshell.internal:*/*' \
+      --blockedUrlPattern='*://localhost:*/*' \
+      --blockedUrlPattern='*://127.0.0.1:*/*'
 # npm cache and browser profile
 volumes:
   - docker-mcp-chrome-devtools-home:/home/ubuntu

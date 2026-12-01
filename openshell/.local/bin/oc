@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
 # OpenCode in an OpenShell sandbox for a git repository.
-#
-# Usage:
-#   oc [dir]            start a session in dir (default: $PWD)
-#   oc push [dir]       make the sandbox a copy of the host's branch and uncommitted files
-#   oc pull [dir]       apply the sandbox's changes to the host
-#   oc stop [dir]       sync back, then stop the sandbox
-#   oc rebuild [dir]    rebuild the image from unchanged files too; a changed image recreates the sandbox
-#   oc setup            import or update every profile; sync its providers and the gateway token with pass
-#
-# A project that declares an openspec store (store: in openspec/config.yaml)
-# gets that store uploaded and registered with openspec in the sandbox.
 
 set -euo pipefail
 
@@ -19,7 +8,7 @@ IMAGE="openshell-opencode"
 IMAGE_DIR="$CFG/images/opencode"
 PROFILES_DIR="$CFG/profiles"
 POLICY_FILE="$CFG/policies/opencode.yaml"
-# The host's Docker MCP downloads, mounted read-only; gateway.toml must allow driver config.
+# The host's Docker MCP downloads, read-only by the driver's default; gateway.toml must allow driver config.
 DOWNLOADS_VOLUME="docker-mcp-downloads"
 DOWNLOADS_MOUNT="$(printf '{"docker":{"mounts":[{"type":"volume","source":"%s","target":"/mnt/mcp-downloads"}]}}' \
   "$DOWNLOADS_VOLUME")"
@@ -28,6 +17,8 @@ SANDBOX_LIB="$(dirname "$(readlink -f "$0")")/../lib/oc/sandbox.sh"
 # Bump to recreate existing sandboxes at their next start.
 LAYOUT="zero-mount-4"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/oc-sync"
+# The gateway token docker-mcp-token generates: the one provider value that comes from a file, not pass.
+TOKEN_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/docker-mcp-gateway/token"
 # Scratch directory, removed on exit.
 WORK=""
 # Commit the sandbox is based on; empty: the next push sends a full bundle.
@@ -59,6 +50,8 @@ work_dir() {
   if [[ -z "$WORK" ]]; then
     # shellcheck disable=SC2174  # the mode applies to the leaf only
     mkdir -p -m 700 -- "${TMPDIR:-/tmp}/opencode"
+    # mktemp protects the leaf only, not a parent directory another user owns.
+    [[ -O "${TMPDIR:-/tmp}/opencode" ]] || die "${TMPDIR:-/tmp}/opencode belongs to another user"
     WORK="$(mktemp -d "${TMPDIR:-/tmp}/opencode/work.XXXXXX")"
   fi
 }
@@ -98,18 +91,20 @@ rsh() {
 up() { openshell sandbox upload "$SANDBOX_NAME" "$@" </dev/null 8>&- 9>&-; }
 down() { openshell sandbox download "$SANDBOX_NAME" "$@" </dev/null 8>&- 9>&-; }
 
-# Makes sure the gateway token file exists, else MCP is refused. --refresh syncs it with pass; the gateway reads
-# the file at start only, so a new token restarts a running gateway.
+# Makes sure the gateway token file exists, else MCP is refused; the gateway reads the file at start only.
 mcp_token() {
   local out
   if ! command -v docker-mcp-token >/dev/null; then
     echo "WARNING: docker-mcp-token not found (stow the docker package); MCP servers will be refused" >&2
     return 0
   fi
-  out="$(docker-mcp-token "$@" 9>&-)" || echo "WARNING: no gateway token; MCP servers will be refused" >&2
-  if [[ "$out" == changed ]] && systemctl --user is-active --quiet docker-mcp-gateway.service; then
-    log "gateway token changed: restarting docker-mcp-gateway.service"
-    systemctl --user restart docker-mcp-gateway.service
+  out="$(docker-mcp-token 9>&-)" || echo "WARNING: no gateway token; MCP servers will be refused" >&2
+  if [[ "$out" == changed ]]; then
+    log "gateway token changed: run oc setup to pass it to the OpenShell provider"
+    if systemctl --user is-active --quiet docker-mcp-gateway.service; then
+      log "restarting docker-mcp-gateway.service"
+      systemctl --user restart docker-mcp-gateway.service
+    fi
   fi
 }
 
@@ -136,14 +131,14 @@ create_sandbox() {
   local profile id
   for profile in "${PROFILE_FILES[@]}"; do
     id="$(profile_id "$profile")"
-    openshell provider get "$id" >/dev/null 2>&1 || die "provider ${id} not found: run 'oc setup'"
+    openshell provider get "$id" >/dev/null 2>&1 9>&- || die "provider ${id} not found: run 'oc setup'"
     providers+=(--provider "$id")
   done
   log "sandbox create: ${SANDBOX_NAME} (repo ${TOP} -> ${TARGET})"
   downloads_volume
   # --detach: return once the sandbox exists.
   openshell sandbox create --detach --from "$IMAGE" "${providers[@]}" --policy "$POLICY_FILE" \
-    --driver-config-json "$DOWNLOADS_MOUNT" --name "$SANDBOX_NAME" || return 1
+    --driver-config-json "$DOWNLOADS_MOUNT" --name "$SANDBOX_NAME" 9>&- || return 1
   rsh marker "$MARKER"
 }
 
@@ -174,23 +169,30 @@ recreate_sandbox() {
       "brought back; nothing was deleted. Pull it with 'oc pull ${TOP}', or delete ${st} to discard it"
   done
   log "$1: recreating ${SANDBOX_NAME}"
-  openshell sandbox delete "$SANDBOX_NAME" >/dev/null || return 1
+  openshell sandbox delete "$SANDBOX_NAME" >/dev/null 9>&- || return 1
   rm -f -- "$STATE" "$STATE_DIR/$SANDBOX_NAME.store-"*.env
   create_sandbox
 }
 
-# Start the sandbox unless it is Ready; shows why a start fails. Exit 2: there is no such sandbox.
-start_sandbox() {
-  local info out
-  if ! info="$(openshell sandbox get "$SANDBOX_NAME" 2>"$WORK/stderr")"; then
+# Prints `sandbox get`: exit 2 when there is no such sandbox, exit 1 when it cannot be read.
+sandbox_info() {
+  local info
+  if ! info="$(openshell sandbox get "$SANDBOX_NAME" 2>"$WORK/stderr" 9>&-)"; then
     if grep -q 'sandbox not found' "$WORK/stderr"; then return 2; fi
     cat "$WORK/stderr" >&2
     echo "ERROR: cannot read sandbox ${SANDBOX_NAME}" >&2
     return 1
   fi
+  printf '%s\n' "$info"
+}
+
+# Start the sandbox unless it is Ready; shows why a start fails. Exit 2: there is no such sandbox.
+start_sandbox() {
+  local info out
+  info="$(sandbox_info)" || return $?
   [[ "$(awk '/Phase:/{print $NF; exit}' <<<"$info")" == Ready ]] && return 0
   log "sandbox start: ${SANDBOX_NAME}"
-  if ! out="$(openshell sandbox start "$SANDBOX_NAME" 2>&1)"; then
+  if ! out="$(openshell sandbox start "$SANDBOX_NAME" 2>&1 9>&-)"; then
     echo "ERROR: sandbox ${SANDBOX_NAME} does not start" >&2
     [[ -n "$out" ]] && echo "$out" >&2
     return 1
@@ -200,7 +202,7 @@ start_sandbox() {
 # Build the image when a file of it changed or it is missing, start the sandbox when stopped, recreate it when its
 # layout, image, mount or config changed.
 reconcile() {
-  local marker built
+  local marker built rc
   profiles
   # The sandbox gets the stored copy of a profile.
   sha256sum --check --status "$STATE_DIR/profiles.sha256" 2>/dev/null ||
@@ -210,7 +212,6 @@ reconcile() {
     die "run 'oc setup': a profile in ${PROFILES_DIR} was added since the last one"
   work_dir
   command -v docker >/dev/null || die "docker not found"
-  # The image stores the hash of the files it was built from: an edited file, an older image or none builds it.
   INPUTS="$(cd -- "$IMAGE_DIR" && find -L . -type f -exec sha256sum {} + | sort | sha256sum | cut -c1-12)"
   built="$(docker image inspect -f '{{ index .Config.Labels "oc.inputs" }}' "$IMAGE" 2>/dev/null)" || true
   if ((REBUILD)) || [[ "$built" != "$INPUTS" ]]; then build_image; fi
@@ -218,14 +219,13 @@ reconcile() {
     printf '%s\n' "$DOWNLOADS_MOUNT"
     cat "$POLICY_FILE" "${PROFILE_FILES[@]}"
   } | sha256sum | cut -c1-12)"
-  if ! openshell sandbox get "$SANDBOX_NAME" >/dev/null 2>"$WORK/stderr"; then
-    if grep -q 'sandbox not found' "$WORK/stderr"; then
-      create_sandbox
-      return
-    fi
-    cat "$WORK/stderr" >&2
-    die "cannot read sandbox ${SANDBOX_NAME}"
+  rc=0
+  sandbox_info >/dev/null || rc=$?
+  if ((rc == 2)); then
+    create_sandbox
+    return
   fi
+  ((rc == 0)) || return 1
   log "sandbox exists: ${SANDBOX_NAME}"
   start_sandbox || recreate_sandbox "sandbox does not start"
   marker="$(rsh marker-read)" || die "cannot read the layout marker of ${SANDBOX_NAME} (is it running?)"
@@ -254,6 +254,13 @@ dropped_files() {
     END { if (skip) print "  (the output of git apply ends inside a clash: not read)" }' <<<"$1"
 }
 
+# Keep the patch git apply could not apply in full: the .rej files hold only the rejected hunks. Prints its path.
+keep_patch() {
+  local kept
+  kept="${STATE%.env}.rejected-$(date +%Y%m%d-%H%M%S).patch"
+  cp -- "$WORK/out/worktree.patch" "$kept" && printf '%s\n' "$kept"
+}
+
 # Bring the sandbox's edits back as one patch and its commits as a fast-forward.
 pull() {
   local base head0 branch0 have now c ff="" out tip keep=1 rej="" err rejected ref parked dropped rc=0
@@ -263,7 +270,6 @@ pull() {
     return
   fi
   work_dir
-  # A stopped sandbox, after a reboot or an oc stop, is started first.
   start_sandbox || rc=$?
   if ((rc == 2)); then
     gone sandbox
@@ -302,7 +308,8 @@ pull() {
     return
   fi
   log "pull from ${SANDBOX_NAME}:${TARGET}"
-  tr '\t' ' ' <"$out/changes" | sed 's/^/  /'
+  # The sandbox writes the file: control characters cannot reach the terminal.
+  sed -e $'s/\t/ /g' -e 's/[[:cntrl:]]/?/g' -e 's/^/  /' "$out/changes"
   tip="$c"
   ref=""
   if [[ -f "$out/repo.bundle" ]]; then
@@ -323,8 +330,7 @@ pull() {
     err="$(git apply --check --reject --whitespace=nowarn "$out/worktree.patch" 2>&1)"
     dropped="$(dropped_files "$err")"
     if [[ -n "$dropped" ]]; then
-      rejected="${STATE%.env}.rejected-$(date +%Y%m%d-%H%M%S).patch"
-      cp -- "$out/worktree.patch" "$rejected"
+      rejected="$(keep_patch)"
       {
         echo "ERROR: nothing was applied: git apply drops a file of the sandbox's changes" \
           "(missing on the host, or you created one with that name)"
@@ -335,18 +341,17 @@ pull() {
       return 1
     fi
     if ! err="$(git apply --reject --whitespace=nowarn "$out/worktree.patch" 2>&1)"; then
-      # Keep the whole patch: the .rej files hold only the rejected hunks.
-      rejected="${STATE%.env}.rejected-$(date +%Y%m%d-%H%M%S).patch"
-      cp -- "$out/worktree.patch" "$rejected"
+      rejected="$(keep_patch)"
       rej="the whole patch is kept in ${rejected}; "
       grep -q '^Rejected hunk' <<<"$err" && rej="rejected hunks are in *.rej files, ${rej}"
       grep -E '^(Rejected hunk|error:)' <<<"$err" | grep -v '^error: while searching for:' | sed 's/^/  /' || true
     fi
   fi
   if [[ -f "$out/repo.bundle" ]]; then
-    # A reset that fails leaves the branch alone: the commits stay reachable in refs/oc-sync.
+    # A reset that fails leaves the branch alone: the commits stay reachable in refs/oc-sync. "ff" is checked here.
     if [[ -n "$ff" && "$(git rev-parse HEAD)" == "$head0" &&
-    "$(git rev-parse --abbrev-ref HEAD)" == "$branch0" ]] && git reset -q "$tip"; then
+    "$(git rev-parse --abbrev-ref HEAD)" == "$branch0" ]] && git merge-base --is-ancestor "$head0" "$tip" &&
+      git reset -q "$tip"; then
       echo "  fast-forward $branch0 to $tip"
     else
       echo "  $branch0 is not fast-forwarded (it moved on the host since launch, or the sandbox's commits no longer" \
@@ -375,8 +380,7 @@ pull() {
 home_files() {
   local stage="$WORK/opencode" name skills_src os_cfg
   local oc_cfg="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
-  # The opencode files the sandbox gets.
-  local -a oc_files=(AGENTS.md agents cli.json commands dcp.jsonc opencode.jsonc plugins)
+  local -a oc_files=(AGENTS.md agents cli.json commands dcp.jsonc opencode.jsonc)
   local -a stale=()
   for name in "${oc_files[@]}"; do stale+=("/sandbox/.config/opencode/$name"); done
   sx -- rm -rf -- /sandbox/.agents/skills "${stale[@]}" /sandbox/.config/openspec
@@ -388,7 +392,6 @@ home_files() {
   else
     echo "WARNING: no skills directory at $HOME/.agents/skills; the sandbox runs without skills" >&2
   fi
-  # Resolved as well; a host without openspec has nothing to upload.
   os_cfg="$(readlink -f "${XDG_CONFIG_HOME:-$HOME/.config}/openspec" || true)"
   if [[ -d "$os_cfg" ]]; then up "$os_cfg" /sandbox/.config --no-git-ignore; fi
   mkdir -p -- "$stage"
@@ -452,10 +455,9 @@ push() {
 
 # Run a sync command for a store's checkout: in the host directory $1, against the sandbox directory its state
 # file $2 names.
-# $2 is <sandbox>.store-<store id>.env. Exit 2: the host directory is no git checkout. Exit 3: another session
-# syncs the store. Exit 4: the sandbox is gone.
+# $2 is <sandbox>.store-<store id>.env; the id names the lock and the sandbox directory. Exit 2: the host
+# directory is no git checkout. Exit 3: another session syncs the store. Exit 4: the sandbox is gone.
 in_store() {
-  # $2 ends in .store-<store id>.env: the id names the lock and the sandbox directory.
   local id="${2##*.store-}" rc
   (
     # One sync per store at a time: two sandboxes may declare the same store.
@@ -497,6 +499,7 @@ find_store() {
   [[ -n "$STORE_ID" ]] || return 0
   if ! command -v openspec >/dev/null; then
     echo "WARNING: openspec is not installed on the host; store ${STORE_ID} (${cfg}) is not synced" >&2
+    STORE_ID=""
     return
   fi
   work_dir
@@ -505,6 +508,7 @@ find_store() {
   if [[ -z "$json" ]]; then
     echo "WARNING: openspec printed nothing for ${cfg}; store ${STORE_ID} is not synced:" \
       "$(head -n 1 "$WORK/stderr")" >&2
+    STORE_ID=""
     return
   fi
   # Not JSON: a context oc cannot read.
@@ -564,14 +568,15 @@ push_all() {
 # Bring back every checkout the sandbox holds: the project's, then each store's. One that fails does not stop the
 # others.
 pull_all() {
-  local st rc status=0
+  local st dir rc status=0
   pull || status=1
   for st in "$STATE_DIR/$SANDBOX_NAME.store-"*.env; do
     [[ -f "$st" ]] || continue
+    dir="$(sed -n 's/^dir=//p' "$st")"
     rc=0
-    in_store "$(sed -n 's/^dir=//p' "$st")" "$st" pull || rc=$?
+    in_store "$dir" "$st" pull || rc=$?
     if ((rc == 2)); then
-      echo "WARNING: cannot pull the store of ${st}: its host checkout $(sed -n 's/^dir=//p' "$st") is gone;" \
+      echo "WARNING: cannot pull the store of ${st}: its host checkout ${dir} is gone;" \
         "the work stays in ${SANDBOX_NAME}" >&2
     fi
     if ((rc == 4)); then GONE=sandbox; fi
@@ -600,6 +605,8 @@ setup() {
   local profile id rv var val
   local -a vars=() create_env=() create_args=()
   work_dir
+  # Before the providers: they read the token file.
+  mcp_token
   for profile in "${PROFILE_FILES[@]}"; do
     id="$(profile_id "$profile")"
     [[ -n "$id" ]] || die "no 'id:' line in ${profile}"
@@ -619,10 +626,15 @@ setup() {
     create_env=()
     create_args=()
     for var in "${vars[@]}"; do
-      if ! pass_has "$var"; then
-        die "missing pass entry openshell/${var} (profile ${id}); add it with: pass insert openshell/${var}"
+      if [[ "$var" == MCP_GATEWAY_AUTH_TOKEN ]]; then
+        [[ -s "$TOKEN_FILE" ]] || die "no gateway token file $TOKEN_FILE: stow the docker package"
+        val="$(<"$TOKEN_FILE")"
+      else
+        if ! pass_has "$var"; then
+          die "missing pass entry openshell/${var} (profile ${id}); add it with: pass insert openshell/${var}"
+        fi
+        val="$(pass show "openshell/${var}")"
       fi
-      val="$(pass show "openshell/${var}")"
       create_env+=("$var=${val}")
       create_args+=(--credential "$var")
     done
@@ -642,7 +654,6 @@ setup() {
       )
     fi
   done
-  mcp_token --refresh
   mkdir -p -- "$STATE_DIR"
   sha256sum "${PROFILE_FILES[@]}" >"$STATE_DIR/profiles.sha256"
   log "setup done. A changed profile or policy reaches existing sandboxes when oc recreates them"
@@ -687,7 +698,7 @@ push | pull)
   ;;
 stop)
   pull_all || die "not stopping ${SANDBOX_NAME}: the pull failed and its work would stay inside"
-  [[ "$GONE" == sandbox ]] || openshell sandbox stop "$SANDBOX_NAME"
+  [[ "$GONE" == sandbox ]] || openshell sandbox stop "$SANDBOX_NAME" 9>&-
   ;;
 rebuild)
   REBUILD=1

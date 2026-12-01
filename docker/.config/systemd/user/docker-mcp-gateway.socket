@@ -1,4 +1,3 @@
-# Socket-activation listener for the docker MCP gateway.
 [Unit]
 Description=docker mcp gateway listener (docker0-bound)
 

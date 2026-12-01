@@ -143,10 +143,8 @@ zed/.local/share/zed/extensions/*
 !opencode/.config/opencode/cli.json
 !opencode/.config/opencode/dcp.jsonc
 !opencode/.config/opencode/opencode.jsonc
-!opencode/.config/opencode/plugins/
 !opencode/.config/opencode/sandbox
 !opencode/.config/opencode/sandbox/**
-!opencode/.config/opencode/tui.jsonc
 !openspec/.local/share/openspec/shared/.gitkeep
 !pass/.password-store/.gpg-id
 !pass/.password-store/*.gpg

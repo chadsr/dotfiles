@@ -27,7 +27,7 @@
     "servers": {
       "MCP_GATEWAY": {
         "headers": {
-          "Authorization": "Bearer {file:/run/user/1000/docker-mcp-gateway/token}"
+          "Authorization": "Bearer {file:/home/marvin/.local/state/docker-mcp-gateway/token}"
         },
         "oauth": false,
         "type": "remote",
@@ -95,7 +95,7 @@
       "effect": "deny",
       "resource": "shell:gh*"
     },
-    // keep agents off the local credentials (ai-openshell/openshell#5832)
+    // Keep placeholders out of the conversation: OpenShell 403s every later request (ai-openshell/openshell#5832).
     {
       "action": "tool.use",
       "effect": "deny",
@@ -105,6 +105,17 @@
       "action": "tool.use",
       "effect": "deny",
       "resource": "read:*/opencode/service.json"
+    },
+    // The gateway token: a file, so it stays out of the conversation too.
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*docker-mcp-gateway/token*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "read:*/docker-mcp-gateway/token"
     },
     {
       "action": "tool.use",
@@ -137,30 +148,6 @@
       "resource": "shell:*/environ*"
     }
   ],
-  "providers": {
-    "zai-coding-plan": {
-      "models": {
-        "glm-5.3": {
-          "settings": {
-            "reasoningEffort": "max",
-            "thinking": {
-              "clear_thinking": false,
-              "type": "enabled"
-            }
-          }
-        },
-        "glm-5.4": {
-          "settings": {
-            "reasoningEffort": "high",
-            "thinking": {
-              "clear_thinking": false,
-              "type": "enabled"
-            }
-          }
-        }
-      }
-    }
-  },
   "update": "disable",
   "websearch": false
 }

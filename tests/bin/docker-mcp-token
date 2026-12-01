@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Mock docker-mcp-token: prints ${MOCK_TOKEN_OUT:-}; the real one prints changed when it wrote.
+set -euo pipefail
+
+printf 'docker-mcp-token %s\n' "$*" >>"$MOCK_LOG"
+printf '%s\n' "${MOCK_TOKEN_OUT:-}"
+exit "${MOCK_TOKEN_RC:-0}"

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Mock pass, only what docker-mcp-token calls: show prints $MOCK_PASS_TOKEN and exits $MOCK_PASS_RC;
-# every call is a line in $MOCK_LOG.
+# Mock pass, only what oc setup calls: show prints $MOCK_PASS_TOKEN and exits $MOCK_PASS_RC.
 set -euo pipefail
 
 printf 'pass %s\n' "$*" >>"$MOCK_LOG"

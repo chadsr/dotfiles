@@ -1,19 +1,11 @@
-# Writes the docker MCP gateway bearer token file at graphical login.
 [Unit]
 Description=docker mcp gateway bearer token file
 PartOf=graphical-session.target
 After=graphical-session.target
-StartLimitIntervalSec=600
-StartLimitBurst=5
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-RuntimeDirectory=docker-mcp-gateway
-RuntimeDirectoryMode=0700
-# A failed pass call: retry, at most five times in ten minutes.
-Restart=on-failure
-RestartSec=30
 ExecStart=%h/.local/bin/docker-mcp-token
 
 [Install]

@@ -1,13 +1,14 @@
-# docker MCP gateway backend, started through docker-mcp-gateway-proxy.service.
 [Unit]
 Description=docker mcp gateway (docker0-bound)
 Requires=docker-secrets-engine-shim.service
 After=docker-secrets-engine-shim.service
 BindsTo=docker-mcp-gateway-proxy.service
+# Each start runs the chown container: five starts in ten minutes at most.
+StartLimitIntervalSec=600
+StartLimitBurst=5
 
 [Service]
 ExecStart=%h/.local/bin/docker-mcp-gateway-run
-# The start completes once :18811 listens, or after 20s.
 ExecStartPost=-/usr/bin/timeout --verbose 20 %h/.local/bin/docker-mcp-gateway-wait
 Restart=on-failure
 RestartSec=3

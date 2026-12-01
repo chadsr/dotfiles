@@ -1,4 +1,3 @@
-# Socket-activation proxy for docker-mcp-gateway.service; exits once idle.
 [Unit]
 Description=Socket-activation proxy for the docker mcp gateway
 Requires=docker-mcp-gateway.socket

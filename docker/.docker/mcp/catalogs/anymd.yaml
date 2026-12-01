@@ -4,8 +4,7 @@ type: server
 description: 'Any file to Markdown for AI agents (PDF, Word, PowerPoint, Excel, EPUB, HTML, images, audio, video). Local Rust MCP server, no API key.'
 image: ghcr.io/sylphxai/anymd:8.5.19@sha256:9928810850b66b417af6e5f835a20db9adcfdaf6cc618c962c842085e656b523
 longLived: true
-# anymd resolves a relative path against its working directory, /data,
-# so the shared folder is mounted there as well.
+# anymd resolves a relative path against its working directory, /data, so the shared folder is mounted there as well.
 command:
   - mcp
   - --allow-dir=/data

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Mock openssl, only what docker-mcp-token calls: rand prints $MOCK_OPENSSL_TOKEN and exits $MOCK_OPENSSL_RC.
+set -euo pipefail
+
+printf 'openssl %s\n' "$*" >>"$MOCK_LOG"
+case "$1" in
+rand)
+  printf '%s\n' "${MOCK_OPENSSL_TOKEN-}"
+  exit "${MOCK_OPENSSL_RC:-0}"
+  ;;
+*)
+  echo "mock openssl: unsupported: $*" >&2
+  exit 2
+  ;;
+esac

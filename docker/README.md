@@ -2,7 +2,15 @@
 
 > The Docker MCP gateway: one per host, shared by every client and stopped when idle.
 
-## Disabled tools
+## Requirements and troubleshooting
+
+- `docker-secrets-engine-shim.service` comes from another package: the gateway unit requires it,
+  and without it every start fails with "Unit not found".
+  `setup.sh` warns when it is missing.
+- Exit 78 means the gateway found no token and could not generate the file (`docker-mcp-token` says why).
+  Fix the cause, then: `systemctl --user restart docker-mcp-gateway.service`.
+- Every container server failing with `initialize: EOF` at once: the gateway's log names no cause;
+  `journalctl --user -u docker-secrets-engine-shim.service` shows the secret lookups of that start.
 
 A server's `tools:` list in `docker/.docker/mcp/profiles/dev-tools.yaml` names the tools the gateway serves;
 its other tools are disabled.

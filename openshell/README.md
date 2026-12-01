@@ -10,8 +10,7 @@ The MCP servers also need the `docker` package.
 `setup.sh` stows this package and links `gateway.toml` for the gateway.
 
 ```sh
-# 1. the two secrets (once)
-openssl rand -hex 32 | pass insert -e openshell/MCP_GATEWAY_AUTH_TOKEN
+# 1. the secret (once)
 pass insert openshell/ZAI_CODING_PLAN_API_KEY
 # 2. the profiles and providers (once)
 oc setup
@@ -43,6 +42,7 @@ One session per repository at a time: a second `oc` there stops at a lock.
 1. **In:** the commits of your branch as a git bundle, then the tracked and not-ignored files,
    uncommitted edits included.
    Your `~/.agents/skills` and OpenCode config are copied in too, and `mise install` runs for the repository's tools.
+   A declared openspec store (`store:` in `openspec/config.yaml`) goes in the same way, registered in the sandbox.
 2. **Run:** OpenCode in the sandbox, with nothing of yours mounted and placeholders instead of secrets.
    The one mount is the host's Docker MCP downloads, read-only at `/mnt/mcp-downloads`.
    MCP servers stay on the host, behind the allowlist of the `mcp-gateway` profile.
@@ -88,13 +88,16 @@ and gives its root to uid 1000, the user of the servers that write to it, at eve
 
 ## Secrets
 
-`pass` is the only place a secret is stored.
-`oc setup` creates each provider from the `pass` entry `openshell/<ENV_VAR>` named in its profile and, on every run,
-stores that entry's current value again.
+`pass` is where every secret comes from, except the gateway token:
+`docker-mcp-token` generates that once and keeps it in `$XDG_STATE_HOME/docker-mcp-gateway/token`
+(mode 600), on disk because the OpenShell gateway holds a copy of it.
+`oc setup` creates each provider from the `pass` entry `openshell/<ENV_VAR>` named in its profile,
+stores that entry's current value again on every run, and stores the token file's value.
 
-To rotate a value, update the `pass` entry, then run `oc setup`.
-It updates the providers and the gateway's token file, and restarts a running gateway when the token changed.
-A session that is already open in a sandbox needs a restart.
+To rotate a value, update the `pass` entry, then run `oc setup`: it updates the providers.
+To rotate the token, delete the token file and run `oc setup`: the token comes back,
+a running gateway restarts and the provider follows.
+A session that is already open, in a sandbox or on the host, needs a restart.
 
 ## Troubleshooting
 
@@ -105,13 +108,7 @@ A session that is already open in a sandbox needs a restart.
   systemctl --user enable --now docker-mcp-gateway.socket
   ```
 
-  A gateway start that fails (exit status 78) stays failed until the socket proxy stops,
-  5 minutes after the last connection.
-  Fix the cause, then:
-
-  ```sh
-  systemctl --user restart docker-mcp-gateway.service
-  ```
+  A start that fails (exit status 78) could not write the token file: see `docker/README.md`.
 
 - **`ERROR: missing pass entry openshell/<VAR>`**: add it with `pass insert openshell/<VAR>`, then run `oc setup` again.
 
@@ -159,3 +156,9 @@ A session that is already open in a sandbox needs a restart.
 - The agent cannot push to GitHub from inside the sandbox.
   Commits leave through a pull.
 - `basedpyright-langserver` is not in the image; a repository that needs it must provide it through mise.
+- Nothing removes `refs/oc-sync/<sandbox>` or the `*.rejected-*.patch` and `*.lock` files under the state directory.
+- The MCP tools are deliberate egress: navigation, `browser_evaluate`, `evaluate_script`, and anymd's `read`,
+  `outline` and `search`, which take a URL.
+  What an injected agent can send out is what it has read, never a credential: the sandbox holds placeholders.
+  The browser catalogs block the docker0 address and the host aliases as a guardrail
+  (a redirect bypasses it); the LAN stays reachable.

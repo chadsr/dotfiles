@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Mock OpenShell CLI, only what oc calls. The sandbox filesystem is $OC_TEST_ROOT; a sandbox exists while
-# $OC_TEST_SBOX/<name> does, a provider while $OC_TEST_SBOX/provider-<id> does; every call is a line in $MOCK_LOG.
+# $OC_TEST_SBOX/<name> does, a provider while $OC_TEST_SBOX/provider-<id> does.
 set -euo pipefail
 root="${OC_TEST_ROOT:?}"
 sbox="${OC_TEST_SBOX:?}"
@@ -27,6 +27,10 @@ printf 'openshell %s %s %s\n' "$cmd" "$sub" "${1:-}" >>"$MOCK_LOG"
 
 case "$cmd $sub" in
 "sandbox get")
+  [[ -n "${MOCK_SANDBOX_GET_FAIL:-}" ]] && {
+    echo "$MOCK_SANDBOX_GET_FAIL" >&2
+    exit 1
+  }
   [[ -e "$sbox/$1" ]] || not_found
   echo "Name: $1"
   echo "Phase: Ready"

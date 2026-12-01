@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@dietrichgebert/ponytail": "^5.3.3",
     "@tarquinen/opencode-dcp": "^3.2.1"
   },
   "devDependencies": {
