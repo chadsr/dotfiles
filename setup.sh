@@ -732,6 +732,7 @@ if [[ "$is_graphical" == true ]]; then
     gammastep
     ghostty
     gpu-screen-recorder
+    grayjay
     gtk
     hyprland
     input-remapper

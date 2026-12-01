@@ -1,0 +1,47 @@
+{
+  "Browser": { "DisableSandbox": false },
+  "Casting": { "Enabled": true },
+  "Channel": { "ProgressBar": true },
+  "Downloads": { "PreferredAudioQuality": 1, "PreferredVideoQuality": 1 },
+  "FileName": "settings.json",
+  "Home": { "ProgressBar": true },
+  "Info": {
+    "mode": "UI",
+    "updaterVersion": "Unknown",
+    "versionCode": "10",
+    "versionName": "Desktop",
+    "versionType": "stable"
+  },
+  "Language": { "AppLanguage": 0 },
+  "Logging": { "LogLevel": 2 },
+  "Notifications": { "AppUpdates": false, "PluginUpdates": true },
+  "Playback": {
+    "DefaultPlaybackSpeed": 3,
+    "NativeUmp": true,
+    "PreferOriginalAudio": true,
+    "PreferredQuality": 2,
+    "PrimaryLanguage": 0,
+    "UseLiveChatWindow": true,
+    "WarmupWidevineOnStartup": false
+  },
+  "Search": { "ProgressBar": true, "SearchHistory": true },
+  "Subscriptions": {
+    "PeekChannelContents": true,
+    "ProgressBar": true,
+    "ShowSubscriptionGroups": true,
+    "ShowWatchMetrics": true,
+    "UseSubscriptionExchange": false
+  },
+  "Synchronization": {
+    "Broadcast": true,
+    "ConnectDiscovered": true,
+    "ConnectLast": true,
+    "ConnectLocalDirectThroughRelay": true,
+    "ConnectThroughRelay": true,
+    "DiscoverThroughRelay": false,
+    "Enabled": false,
+    "LocalConnections": true,
+    "PairThroughRelay": true
+  },
+  "Updater": { "UpdaterAsAdmin": false }
+}
