@@ -50,8 +50,9 @@ work_dir() {
   if [[ -z "$WORK" ]]; then
     # shellcheck disable=SC2174  # the mode applies to the leaf only
     mkdir -p -m 700 -- "${TMPDIR:-/tmp}/opencode"
-    # mktemp protects the leaf only, not a parent directory another user owns.
-    [[ -O "${TMPDIR:-/tmp}/opencode" ]] || die "${TMPDIR:-/tmp}/opencode belongs to another user"
+    # mktemp protects the leaf only: the parent must be ours and not writable by others.
+    [[ -O "${TMPDIR:-/tmp}/opencode" && "$(stat -c %a -- "${TMPDIR:-/tmp}/opencode")" =~ ^[0-7][0145][0145]$ ]] ||
+      die "${TMPDIR:-/tmp}/opencode belongs to another user or is writable by others"
     WORK="$(mktemp -d "${TMPDIR:-/tmp}/opencode/work.XXXXXX")"
   fi
 }
@@ -215,10 +216,11 @@ reconcile() {
   INPUTS="$(cd -- "$IMAGE_DIR" && find -L . -type f -exec sha256sum {} + | sort | sha256sum | cut -c1-12)"
   built="$(docker image inspect -f '{{ index .Config.Labels "oc.inputs" }}' "$IMAGE" 2>/dev/null)" || true
   if ((REBUILD)) || [[ "$built" != "$INPUTS" ]]; then build_image; fi
+  # The directory is the last field: a sandbox built for another one is never recreated.
   MARKER="$LAYOUT $(docker image inspect -f '{{.Id}}' "$IMAGE") $({
     printf '%s\n' "$DOWNLOADS_MOUNT"
     cat "$POLICY_FILE" "${PROFILE_FILES[@]}"
-  } | sha256sum | cut -c1-12)"
+  } | sha256sum | cut -c1-12) $TOP"
   rc=0
   sandbox_info >/dev/null || rc=$?
   if ((rc == 2)); then
@@ -229,6 +231,9 @@ reconcile() {
   log "sandbox exists: ${SANDBOX_NAME}"
   start_sandbox || recreate_sandbox "sandbox does not start"
   marker="$(rsh marker-read)" || die "cannot read the layout marker of ${SANDBOX_NAME} (is it running?)"
+  owner="${marker#* * * }"
+  [[ "$owner" == "$TOP" || "$owner" == "$marker" ]] ||
+    die "${SANDBOX_NAME} is the sandbox of ${owner} (a hash clash): rename ${TOP} or delete that sandbox"
   [[ "$marker" == "$MARKER" ]] || recreate_sandbox "sandbox layout, image, mount or config changed"
 }
 
@@ -315,12 +320,10 @@ pull() {
   if [[ -f "$out/repo.bundle" ]]; then
     tip="$(git bundle list-heads "$out/repo.bundle")"
     tip="${tip%% *}"
-    # An earlier pull may have parked commits under the plain name: they stay when neither the branch nor the new tip
-    # contains them.
+    # An earlier pull may have parked commits under the plain name: they stay when the branch does not contain them.
     ref="refs/oc-sync/$SANDBOX_NAME"
     if parked="$(git rev-parse -q --verify "$ref" 2>/dev/null)" &&
-      ! git merge-base --is-ancestor "$parked" HEAD 2>/dev/null &&
-      ! git merge-base --is-ancestor "$parked" "$tip" 2>/dev/null; then
+      ! git merge-base --is-ancestor "$parked" HEAD 2>/dev/null; then
       ref+="-${tip:0:7}"
     fi
     git fetch -q "$out/repo.bundle" "+HEAD:$ref" || pull_fail fetch || return
@@ -683,9 +686,16 @@ REPO_BASE="$(printf '%s' "$REPO_BASE" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z
 # Cuts the name to 9: the sandbox name stays under OpenShell's limit of 19 characters.
 REPO_BASE="$(printf '%s' "${REPO_BASE:0:9}" | sed -E 's/^-+//; s/-+$//')"
 [[ -n "$REPO_BASE" ]] || REPO_BASE="repo"
-SANDBOX_NAME="oc-${REPO_BASE}-$(printf '%s' "$TOP" | sha1sum | cut -c1-5)"
+# A slice whose state file names another directory is a clash: take the next.
+hash="$(printf '%s' "$TOP" | sha1sum)"
+for ((i = 0; i < 40; i += 5)); do
+  SANDBOX_NAME="oc-${REPO_BASE}-${hash:i:5}"
+  STATE="$STATE_DIR/$SANDBOX_NAME.env"
+  [[ ! -f "$STATE" || "$(state dir)" == "$TOP" ]] && break
+done
+[[ ! -f "$STATE" || "$(state dir)" == "$TOP" ]] ||
+  die "every slice of the hash is taken for ${REPO_BASE}: rename the directory"
 TARGET="/sandbox/${REPO_BASE}"
-STATE="$STATE_DIR/$SANDBOX_NAME.env"
 PREFIX="$(git -C "$REPO_DIR" rev-parse --show-prefix)"
 cd -- "$TOP"
 # First, before anything that prompts or takes time.

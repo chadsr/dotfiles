@@ -1,11 +1,12 @@
 #!/bin/sh
-# Installs the OpenCode plugins at the versions package-lock.json pins; the Dockerfile copies them into place.
+# Installs the plugins at the versions package-lock.json pins; the Dockerfile copies them into place.
 set -eu
-locked() { node -p "require('/package-lock.json').packages['node_modules/$1'].version"; }
 
-npm install --prefix /out --omit=dev --ignore-scripts --no-audit --no-fund \
-  "@tarquinen/opencode-dcp@$(locked @tarquinen/opencode-dcp)"
-npm install --prefix /out-ponytail --omit=dev --ignore-scripts --no-audit --no-fund \
-  "@dietrichgebert/ponytail@$(locked @dietrichgebert/ponytail)"
-npm install --global --prefix /stage --ignore-scripts --no-audit --no-fund \
-  "@fission-ai/openspec@$(locked @fission-ai/openspec)"
+npm ci --ignore-scripts --no-audit --no-fund
+# One tree: both plugin caches link to it.
+mkdir -p /stage/lib /stage/bin /out /out-ponytail
+cp -R /node_modules /stage/lib/
+ln -s /usr/local/lib/node_modules /out/node_modules
+ln -s /usr/local/lib/node_modules /out-ponytail/node_modules
+bin="$(node -p "require('/node_modules/@fission-ai/openspec/package.json').bin.openspec")"
+ln -s "../lib/node_modules/@fission-ai/openspec/$bin" /stage/bin/openspec

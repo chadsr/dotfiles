@@ -23,7 +23,7 @@ command:
     rm -rf /mnt/mcp-downloads/.chrome-devtools-tmp
     mkdir -p /mnt/mcp-downloads/.chrome-devtools-tmp
     cd /mnt/mcp-downloads
-    exec npx --yes chrome-devtools-mcp@1.14.0 \
+    exec /opt/mcp/node_modules/.bin/chrome-devtools-mcp \
       --workspace=/mnt/mcp-downloads \
       --executablePath=$(find /ms-playwright -type f -name chrome | head -1) \
       --headless \
@@ -37,7 +37,8 @@ command:
       --blockedUrlPattern='*://host.openshell.internal:*/*' \
       --blockedUrlPattern='*://localhost:*/*' \
       --blockedUrlPattern='*://127.0.0.1:*/*'
-# npm cache and browser profile
+# Browser profile
 volumes:
   - docker-mcp-chrome-devtools-home:/home/ubuntu
   - docker-mcp-downloads:/mnt/mcp-downloads
+  - docker-mcp-npm-chrome-devtools:/opt/mcp:ro

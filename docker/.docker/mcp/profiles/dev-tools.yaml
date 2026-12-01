@@ -1745,16 +1745,12 @@ servers:
             env: PENPOT_HOST
           - name: penpot.user_token
             env: PENPOT_USER_TOKEN
-        env:
-          - name: UV_PYTHON_DOWNLOADS
-            value: '0'
         command:
           - sh
           - -c
-          - exec uvx mcp-proxy@0.15.0 --transport streamablehttp -H Authorization "Bearer $(printenv PENPOT_USER_TOKEN)" "$(printenv PENPOT_HOST)/mcp/stream?userToken=$(printenv PENPOT_USER_TOKEN)"
+          - exec /opt/penpot/.venv/bin/mcp-proxy --transport streamablehttp -H Authorization "Bearer $(printenv PENPOT_USER_TOKEN)" "$(printenv PENPOT_HOST)/mcp/stream?userToken=$(printenv PENPOT_USER_TOKEN)"
         volumes:
-          - docker-mcp-uv-cache-penpot:/root/.cache/uv
-          - docker-mcp-uv-tools-penpot:/root/.local/share/uv
+          - docker-mcp-venv-penpot:/opt/penpot:ro
         extraHosts:
           - host.docker.internal:host-gateway
   - type: image
@@ -1830,10 +1826,11 @@ servers:
             rm -rf /mnt/mcp-downloads/.chrome-devtools-tmp
             mkdir -p /mnt/mcp-downloads/.chrome-devtools-tmp
             cd /mnt/mcp-downloads
-            exec npx --yes chrome-devtools-mcp@1.14.0 --workspace=/mnt/mcp-downloads --executablePath=$(find /ms-playwright -type f -name chrome | head -1) --headless --chromeArg=--no-sandbox --chromeArg=--disable-dev-shm-usage --userDataDir=/home/ubuntu/chrome-prof --no-usage-statistics --fileNavigations=false --blockedUrlPattern='*://172.17.0.1:*/*' --blockedUrlPattern='*://host.docker.internal:*/*' --blockedUrlPattern='*://host.openshell.internal:*/*' --blockedUrlPattern='*://localhost:*/*' --blockedUrlPattern='*://127.0.0.1:*/*'
+            exec /opt/mcp/node_modules/.bin/chrome-devtools-mcp --workspace=/mnt/mcp-downloads --executablePath=$(find /ms-playwright -type f -name chrome | head -1) --headless --chromeArg=--no-sandbox --chromeArg=--disable-dev-shm-usage --userDataDir=/home/ubuntu/chrome-prof --no-usage-statistics --fileNavigations=false --blockedUrlPattern='*://172.17.0.1:*/*' --blockedUrlPattern='*://host.docker.internal:*/*' --blockedUrlPattern='*://host.openshell.internal:*/*' --blockedUrlPattern='*://localhost:*/*' --blockedUrlPattern='*://127.0.0.1:*/*'
         volumes:
           - docker-mcp-chrome-devtools-home:/home/ubuntu
           - docker-mcp-downloads:/mnt/mcp-downloads
+          - docker-mcp-npm-chrome-devtools:/opt/mcp:ro
         user: 1000:1000
 secrets:
   default:

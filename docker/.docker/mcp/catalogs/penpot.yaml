@@ -10,12 +10,9 @@ command:
   - sh
   - -c
   - |
-    exec uvx mcp-proxy@0.15.0 --transport streamablehttp \
+    exec /opt/penpot/.venv/bin/mcp-proxy --transport streamablehttp \
       -H Authorization "Bearer $(printenv PENPOT_USER_TOKEN)" \
       "$(printenv PENPOT_HOST)/mcp/stream?userToken=$(printenv PENPOT_USER_TOKEN)"
-env:
-  - name: UV_PYTHON_DOWNLOADS
-    value: '0'
 secrets:
   - name: penpot.host
     env: PENPOT_HOST
@@ -24,5 +21,4 @@ secrets:
     env: PENPOT_USER_TOKEN
     example: your_penpot_user_token
 volumes:
-  - docker-mcp-uv-cache-penpot:/root/.cache/uv
-  - docker-mcp-uv-tools-penpot:/root/.local/share/uv
+  - docker-mcp-venv-penpot:/opt/penpot:ro

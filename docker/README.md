@@ -11,6 +11,8 @@
   Fix the cause, then: `systemctl --user restart docker-mcp-gateway.service`.
 - Every container server failing with `initialize: EOF` at once: the gateway's log names no cause;
   `journalctl --user -u docker-secrets-engine-shim.service` shows the secret lookups of that start.
+- `chrome-devtools` and `penpot` run from the volumes `setup.sh` fills:
+  after a Renovate bump of `docker/.config/docker-mcp/`, run `setup.sh` again.
 
 A server's `tools:` list in `docker/.docker/mcp/profiles/dev-tools.yaml` names the tools the gateway serves;
 its other tools are disabled.

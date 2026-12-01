@@ -22,9 +22,20 @@ setup() { common_setup; }
   grep -qF 'docker mcp gateway run --transport streaming --host 172.17.0.1 --port 18811 --profile dev-tools' "$MOCK_LOG"
 }
 
-@test "compose reads the file; the volume is external, the image pinned by digest" {
-  docker compose version >/dev/null 2>&1 || skip "no docker compose"
-  docker compose -f "$DOCKER_DIR/.config/docker-mcp/compose.yaml" config --quiet
-  grep -qE '^\s+external: true' "$DOCKER_DIR/.config/docker-mcp/compose.yaml"
-  grep -qE '^\s+image: \S+@sha256:[a-f0-9]{64}$' "$DOCKER_DIR/.config/docker-mcp/compose.yaml"
+@test "compose reads the file; the volume is external, every image pinned by digest" {
+  local f="$DOCKER_DIR/.config/docker-mcp/compose.yaml"
+  # The mock exits 2 on compose: the real binary, as the script calls it.
+  /usr/bin/docker compose version >/dev/null 2>&1 || skip "no docker compose"
+  /usr/bin/docker compose -f "$f" config --quiet
+  grep -qE '^\s+external: true' "$f"
+  ! grep -E '^\s+image:' "$f" | grep -vE '@sha256:[a-f0-9]{64}$'
+}
+
+@test "every volume compose installs into is what the catalogs and the profile mount read-only" {
+  local -a volumes=()
+  mapfile -t volumes < <(grep -oE 'docker-mcp-(npm|venv)-[a-z-]+' "$DOCKER_DIR/.config/docker-mcp/compose.yaml" |
+    sort -u)
+  for v in "${volumes[@]}"; do
+    grep -rqE "^\s+- ${v}:/opt/[a-z-]+:ro$" "$DOCKER_DIR/.docker/mcp/catalogs" "$DOCKER_DIR/.docker/mcp/profiles"
+  done
 }

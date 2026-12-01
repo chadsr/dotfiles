@@ -715,7 +715,8 @@ fi
 echo "Stowing general configs"
 for stow_dir in "${stow_dirs_general[@]}"; do
   echo "Stowing ${stow_dir}"
-  stow_config "$stow_dir"
+  # --no-folding: a real ~/.config/openshell, so the ignore list applies to gateway.toml
+  case "$stow_dir" in openshell) stow_config --no-folding "$stow_dir" ;; *) stow_config "$stow_dir" ;; esac
 done
 
 # Files excluded from stow by a package's .stow-local-ignore; deployed as hardlinks instead
@@ -839,7 +840,15 @@ if docker_mcp_ok; then
   load_docker_mcp_profiles
   systemctl --user cat docker-secrets-engine-shim.service >/dev/null 2>&1 ||
     echo "WARNING: no docker-secrets-engine-shim.service: docker-mcp-gateway.service cannot start without it"
-  docker compose version >/dev/null 2>&1 || echo "WARNING: no docker compose plugin: docker-mcp-gateway-run needs it"
+  if docker compose version >/dev/null 2>&1; then
+    # The chrome-devtools and penpot servers run what their lockfiles pin: install after a bump.
+    for docker_mcp_service in install-chrome-devtools install-penpot; do
+      docker compose -f "$base_path/docker/.config/docker-mcp/compose.yaml" run --rm --no-deps "$docker_mcp_service" ||
+        echo "WARNING: ${docker_mcp_service} failed: its MCP server cannot start"
+    done
+  else
+    echo "WARNING: no docker compose plugin: docker-mcp-gateway-run needs it"
+  fi
   # the servers and what the profile selects on them (tool selection, config)
   docker_mcp_pick() {
     jq -cS '[.servers[] | {key: .snapshot.server.name, value: {tools: .tools, config: .config}}] |

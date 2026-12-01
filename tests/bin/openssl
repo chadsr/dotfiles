@@ -5,6 +5,12 @@ set -euo pipefail
 printf 'openssl %s\n' "$*" >>"$MOCK_LOG"
 case "$1" in
 rand)
+  # $MOCK_OPENSSL_RACE: another generator writes the token file before this one can.
+  [[ -z "${MOCK_OPENSSL_RACE:-}" ]] || {
+    dir="${XDG_STATE_HOME:-$HOME/.local/state}/docker-mcp-gateway"
+    mkdir -p -- "$dir"
+    printf other >"$dir/token"
+  }
   printf '%s\n' "${MOCK_OPENSSL_TOKEN-}"
   exit "${MOCK_OPENSSL_RC:-0}"
   ;;

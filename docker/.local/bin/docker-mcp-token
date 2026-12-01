@@ -23,10 +23,14 @@ install -d -m 700 -- "$TOKEN_DIR"
 if ! (
   umask 077
   # No trailing newline: opencode's {file:} reference may not trim one.
-  printf '%s' "$TOKEN" >"$TOKEN_TMP" && mv -f -- "$TOKEN_TMP" "$TOKEN_FILE"
+  printf '%s' "$TOKEN" >"$TOKEN_TMP" && ln -- "$TOKEN_TMP" "$TOKEN_FILE" 2>/dev/null && rm -f -- "$TOKEN_TMP"
 ); then
   rm -f -- "$TOKEN_TMP"
-  echo "ERROR: could not write $TOKEN_FILE" >&2
-  exit 1
+  # ln refuses an existing file: another run was first.
+  [[ -s "$TOKEN_FILE" ]] || {
+    echo "ERROR: could not write $TOKEN_FILE" >&2
+    exit 1
+  }
+  exit 0
 fi
 echo changed

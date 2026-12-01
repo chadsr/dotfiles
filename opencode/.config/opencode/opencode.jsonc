@@ -27,7 +27,7 @@
     "servers": {
       "MCP_GATEWAY": {
         "headers": {
-          "Authorization": "Bearer {file:/home/marvin/.local/state/docker-mcp-gateway/token}"
+          "Authorization": "Bearer {file:~/.local/state/docker-mcp-gateway/token}"
         },
         "oauth": false,
         "type": "remote",

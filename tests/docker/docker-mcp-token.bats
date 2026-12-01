@@ -20,6 +20,7 @@ token() { bash "${TESTS_DIR%/*}/docker/.local/bin/docker-mcp-token" "$@"; }
   assert_success
   assert_output changed
   assert_equal "$NEW_TOKEN" "$(cat "$TOKEN_FILE")"
+  assert_equal token "$(ls -A "${TOKEN_FILE%/*}")"
 }
 
 @test "the token file has mode 600 in a 700 directory and no trailing newline" {
@@ -36,6 +37,14 @@ token() { bash "${TESTS_DIR%/*}/docker/.local/bin/docker-mcp-token" "$@"; }
   assert_success
   assert_output ''
   assert_equal old "$(cat "$TOKEN_FILE")"
+}
+
+@test "a token another run wrote meanwhile is kept, nothing is printed, no temp file is left" {
+  MOCK_OPENSSL_RACE=1 MOCK_OPENSSL_TOKEN="$NEW_TOKEN" run token
+  assert_success
+  assert_output ''
+  assert_equal other "$(cat "$TOKEN_FILE")"
+  assert_equal token "$(ls -A "${TOKEN_FILE%/*}")"
 }
 
 @test "an argument is refused" {

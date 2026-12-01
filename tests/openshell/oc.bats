@@ -162,6 +162,16 @@ configured() {
   assert_success
 }
 
+@test "a sandbox built for another directory is refused, not recreated" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  configured proj
+  printf 'zero-mount-4 sha256:x 0123456789ab /elsewhere/proj\n' >"$OC_TEST_ROOT/.oc-layout"
+  run oc "$d" rebuild
+  assert_failure
+  assert_output --partial 'is the sandbox of /elsewhere/proj'
+  assert_not_called 'openshell sandbox delete'
+}
+
 @test "a stale layout marker recreates the sandbox; a matching one keeps it" {
   local d="$BATS_TEST_TMPDIR/proj"
   configured proj
@@ -239,4 +249,28 @@ configured() {
   assert_failure
   assert_output --partial 'not stopping'
   assert_not_called 'openshell sandbox stop'
+}
+
+@test "a sandbox name whose state file names another directory is skipped for the next slice of the hash" {
+  local d="$BATS_TEST_TMPDIR/proj" top taken
+  project proj a
+  top="$(readlink -f -- "$d")"
+  taken="$(sb_name "$d")"
+  assert_equal "dir=$top" "$(sed -n 1p "$OC_STATE_DIR/$taken.env")"
+  printf 'dir=%s/other\n' "$BATS_TEST_TMPDIR" >"$OC_STATE_DIR/$taken.env"
+  free="oc-proj-$(printf '%s' "$top" | sha1sum | cut -c6-10)"
+  touch "$OC_TEST_SBOX/$free"
+  run oc "$d" push
+  assert_success
+  assert_equal "dir=$top" "$(sed -n 1p "$OC_STATE_DIR/$free.env")"
+  assert_equal "dir=$BATS_TEST_TMPDIR/other" "$(cat "$OC_STATE_DIR/$taken.env")"
+}
+
+@test "a work directory others can write to is refused" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  chmod 777 "$TMPDIR/opencode"
+  run oc "$d" pull
+  assert_failure
+  assert_output --partial 'writable by others'
 }

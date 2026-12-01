@@ -98,6 +98,8 @@ hardlink() {
     return 1
   fi
 
+  # Same inode: the rm -f below would delete the source through a stowed directory.
+  [[ ! "${1}" -ef "${2}" ]] || return 0
   # a hardlink cannot follow a repo file that was rewritten, so the old link is always replaced
   [[ ! -e "${2}" && ! -L "${2}" ]] || rm -f "${2}"
   ln "${1}" "${2}" || {
@@ -375,8 +377,8 @@ rsync_system_config() {
 }
 
 stow_config() {
-  stow -R -v "$1" || {
-    echo "Failed to stow ${1} config"
+  stow -R -v "$@" || {
+    echo "Failed to stow config: stow -R -v $*"
     exit 1
   }
 }
