@@ -31,4 +31,6 @@ jobs:
           path: ~/.local/share/mise
           key: ${{ steps.mise-versions.outputs.key }}
       - run: mise install
+        # libxml2 for xmllint
+      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
       - run: hk check --all
