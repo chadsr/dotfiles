@@ -20,17 +20,6 @@ jobs:
           submodules: true
           persist-credentials: false
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
-        with:
-          install: false
-          cache: false
-      - name: Compute tool versions cache key
-        id: mise-versions
-        run: echo "key=mise-$(mise current | sort | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ~/.local/share/mise
-          key: ${{ steps.mise-versions.outputs.key }}
-      - run: mise install --locked
         # libxml2 for xmllint
       - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
       - run: hk check --all
