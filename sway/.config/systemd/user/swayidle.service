@@ -3,6 +3,7 @@ Description=Idle manager for Wayland
 Documentation=man:swayidle(1)
 PartOf=graphical-session.target
 After=graphical-session.target
+ConditionEnvironment=SWAYSOCK
 
 [Service]
 Type=simple
