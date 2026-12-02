@@ -91,9 +91,9 @@ set_limit() {
 
   output=$(gdbus call --system --dest "$dest" --object-path "$path" \
     --method org.freedesktop.UPower.Device.EnableChargeThreshold "$enabled" 2>&1) || {
-    log "$supply" "WARNING: UPower could not set the charge limit to $enabled: ${output#GDBus.Error:}"
-    return 1
-  }
+      log "$supply" "WARNING: UPower could not set the charge limit to $enabled: ${output#GDBus.Error:}"
+      return 1
+    }
 }
 
 # Lifts the charge limit and checks sysfs; UPower ignores write failures.

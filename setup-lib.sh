@@ -200,9 +200,9 @@ gpg_decrypt_file() {
 
   gpg --quiet --no-verbose --local-user "$gpg_encryption_subkey" --armor --decrypt --yes \
     --output "$tmp_output_file_path" "$input_file_path" >/dev/null || {
-    echo "failed to decrypt file ${input_file_path} to ${tmp_output_file_path}"
-    return 1
-  }
+      echo "failed to decrypt file ${input_file_path} to ${tmp_output_file_path}"
+      return 1
+    }
 
   # if the file to replace already exists, perform a diff to check for changes
   if [[ -f "$output_file_path" ]]; then
@@ -235,9 +235,9 @@ gpg_encrypt_file() {
     tmp_output_file_path_current="$tmp_output_file_path".current
     gpg --quiet --no-verbose --local-user "$gpg_encryption_subkey" --armor --decrypt --yes \
       --output "$tmp_output_file_path_current" "$output_file_path" >/dev/null || {
-      echo "failed to decrypt file ${output_file_path} to ${tmp_output_file_path_current}"
-      return 1
-    }
+        echo "failed to decrypt file ${output_file_path} to ${tmp_output_file_path_current}"
+        return 1
+      }
 
     if (cmp -s "$tmp_output_file_path_current" "$input_file_path"); then
       input_file_existing_equal=true
@@ -251,9 +251,9 @@ gpg_encrypt_file() {
   else
     gpg --quiet --no-verbose --local-user "$gpg_encryption_subkey" --recipient "$gpg_encryption_subkey" \
       --armor --sign --yes --output "$tmp_output_file_path" --encrypt "$input_file_path" >/dev/null || {
-      echo "failed to encrypt file ${input_file_path} to ${tmp_output_file_path}"
-      return 1
-    }
+        echo "failed to encrypt file ${input_file_path} to ${tmp_output_file_path}"
+        return 1
+      }
 
     cp -f "$tmp_output_file_path" "$output_file_path" || {
       echo "failed to copy '${tmp_output_file_path}' to '${output_file_path}'"
@@ -371,9 +371,9 @@ rsync_system_config() {
 
   sudo "$rsync_bin" --chown="$rsync_chown" --open-noatime --exclude='.gitkeep' --progress -ruacvLKO \
     -- "$system_config_full_path"/* / || {
-    echo "failed to rsync system config from ${system_config_full_path} to root filesystem"
-    return 1
-  }
+      echo "failed to rsync system config from ${system_config_full_path} to root filesystem"
+      return 1
+    }
 }
 
 stow_config() {
@@ -419,9 +419,9 @@ fix_catppuccin_bat_theme() {
   # Fix for spacing breaking the space delimited tuples
   mv "$git_submodule_path"/catppuccin-bat/themes/Catppuccin\ Mocha.tmTheme \
     "$git_submodule_path"/catppuccin-bat/themes/Catppuccin-Mocha.tmTheme || {
-    echo "failed to move catppuccin-bat theme"
-    exit 1
-  }
+      echo "failed to move catppuccin-bat theme"
+      exit 1
+    }
 }
 
 declare -a ollama_models=(

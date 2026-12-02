@@ -358,7 +358,7 @@ pull() {
     # "ff" is checked here: a reset that fails leaves the branch alone, the commits stay reachable in refs/oc-sync.
     # A merge, cherry-pick or revert in progress on the host is left alone too: the reset would end it.
     if [[ -n "$ff" && "$(git rev-parse HEAD)" == "$head0" &&
-    "$(git rev-parse --abbrev-ref HEAD)" == "$branch0" ]] && ! git rev-parse -q --verify MERGE_HEAD >/dev/null &&
+      "$(git rev-parse --abbrev-ref HEAD)" == "$branch0" ]] && ! git rev-parse -q --verify MERGE_HEAD >/dev/null &&
       ! git rev-parse -q --verify CHERRY_PICK_HEAD >/dev/null && ! git rev-parse -q --verify REVERT_HEAD >/dev/null &&
       git merge-base --is-ancestor "$head0" "$tip" && git reset -q "$tip"; then
       echo "  fast-forward $branch0 to $tip"

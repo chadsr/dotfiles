@@ -185,9 +185,9 @@ mkdir -p "$HOME"/.config
 echo "Removing broken symlinks in ${HOME}/.config"
 find ~/.config/ -xtype l ! -name "SingletonCookie" ! -name "SingletonLock" ! -name "SingletonSocket" \
   ! -name "lock" -print -delete || {
-  echo "Failed to remove broken symlinks"
-  exit 1
-}
+    echo "Failed to remove broken symlinks"
+    exit 1
+  }
 
 echo "Setting up stow"
 stow -t ~/ stow || {
@@ -609,9 +609,9 @@ if [ "$latest_android_config_dir" != "" ]; then
   # copy the contents of the latest android studio config to dotfiles
   find -L "$latest_android_config_dir"/options -maxdepth 3 -type f -iname \*.xml \
     -exec cp -r --parents --update=none {} ./android/ \; || {
-    echo "failed to copy latest android studio configuration files from ${latest_android_config_dir}"
-    exit 1
-  }
+      echo "failed to copy latest android studio configuration files from ${latest_android_config_dir}"
+      exit 1
+    }
 
   if [ -d "./android/home" ]; then
     # copy the absolute path-ed files to the stow directory, and remove abs dir
@@ -916,9 +916,9 @@ if docker_mcp_ok; then
       docker mcp profile show "$docker_mcp_profile" --format json |
         jq --argjson overrides "$docker_mcp_overrides" '.servers[] |= (.snapshot.server.name as $name |
           if $overrides[$name] then . + $overrides[$name] else . end)' >"$docker_mcp_tmp" || {
-        echo "failed to read mcp profile ${docker_mcp_profile} for its tool selections"
-        exit 1
-      }
+          echo "failed to read mcp profile ${docker_mcp_profile} for its tool selections"
+          exit 1
+        }
       docker mcp profile import "$docker_mcp_tmp" || {
         echo "failed to restore mcp tool selections of profile ${docker_mcp_profile}"
         exit 1
