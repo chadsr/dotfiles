@@ -7,7 +7,7 @@ RUN apk add --no-cache nodejs npm
 COPY install-plugins.sh package*.json /
 RUN sh /install-plugins.sh
 
-FROM ghcr.io/anomalyco/opencode:2.4.1@sha256:10e340e3e86d7b23e95cd9960f5a934beae8a87593d7398b5629b6112ed1fc63
+FROM ghcr.io/anomalyco/opencode:2.4.3@sha256:e16d98088cf804b7a8f363458b668e9a2c9b9f2a5916750e92fe597b5fda8c01
 
 # hadolint ignore=DL3018
 RUN apk add --no-cache \
