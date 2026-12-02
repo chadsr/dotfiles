@@ -3,7 +3,7 @@ Description=Hyprland's idle daemon
 Documentation=https://wiki.hyprland.org/Hypr-Ecosystem/hypridle
 PartOf=graphical-session.target
 After=graphical-session.target
-ConditionEnvironment=WAYLAND_DISPLAY
+ConditionEnvironment=HYPRLAND_INSTANCE_SIGNATURE
 
 [Service]
 Type=simple
