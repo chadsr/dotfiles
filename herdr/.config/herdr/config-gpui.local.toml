@@ -12,7 +12,7 @@ edge_rail = true
 contrast = "high"
 
 [features]
-moonframe_window = false
+# moonframe_window = false
 
 [backdrop]
 opacity = 0.9
@@ -41,3 +41,7 @@ layout = "opencode"
 
 [tab_labels]
 agent_title = true
+
+[edge_light]
+trail = 25
+width = 2
