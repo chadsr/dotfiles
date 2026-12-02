@@ -2,10 +2,14 @@
 version = 2
 
 [openshell.gateway]
-# Pinned: the gateway otherwise auto-detects Kubernetes, Podman, then Docker.
+bind_address = "127.0.0.1:17670"
+log_level = "info"
 compute_driver = "docker"
 
 [openshell.drivers.docker]
+default_image = "nvcr.io/nvidia/base/ubuntu:24.04"
+# image_pull_policy = "if_not_present"
+
 # docker0 address, not loopback: the gateway rejects the host.openshell.internal Host header on loopback.
 host_gateway_ip = "172.17.0.1"
 
