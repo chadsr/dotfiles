@@ -1,5 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "build": { "model": "zai-coding-plan/glm-5.4#high" },
+    "plan": { "model": "zai-coding-plan/glm-5.4#high" },
+    "research": { "model": "zai-coding-plan/glm-5.4#max" },
+    "review": { "model": "zai-coding-plan/glm-5.4#max" },
+    "security-review": { "model": "zai-coding-plan/glm-5.4#max" }
+  },
   "lsp": {
     // "basedpyright": {
     //   "command": [
@@ -18,16 +25,13 @@
   },
   "mcp": {
     "servers": {
-      "MCP_DOCKER": {
-        "command": [
-          "docker",
-          "mcp",
-          "gateway",
-          "run",
-          "--profile",
-          "dev-tools"
-        ],
-        "type": "local"
+      "MCP_GATEWAY": {
+        "headers": {
+          "Authorization": "Bearer {file:~/.local/state/docker-mcp-gateway/token}"
+        },
+        "oauth": false,
+        "type": "remote",
+        "url": "http://172.17.0.1:8811/mcp"
       }
       // "debugmcp": {
       //   "type": "remote",
@@ -46,33 +50,104 @@
       "action": "external_directory",
       "effect": "allow",
       "resource": "/tmp/opencode/**"
+    },
+    {
+      "action": "external_directory",
+      "effect": "allow",
+      // The openspec stores oc syncs into the sandbox.
+      "resource": "/sandbox/openspec/stores/**"
+    },
+    {
+      "action": "external_directory",
+      "effect": "allow",
+      "resource": "~/.agents/skills/**"
+    },
+    {
+      "action": "edit",
+      "effect": "deny",
+      "resource": "~/.agents/skills/**"
     }
   ],
-  "plugins": ["@tarquinen/opencode-dcp@latest"],
-  "providers": {
-    "zai-coding-plan": {
-      "models": {
-        "glm-5.3": {
-          "settings": {
-            "reasoningEffort": "max",
-            "thinking": {
-              "clear_thinking": false,
-              "type": "enabled"
-            }
-          }
-        },
-        "glm-5.4": {
-          "settings": {
-            "reasoningEffort": "high",
-            "thinking": {
-              "clear_thinking": false,
-              "type": "enabled"
-            }
-          }
-        }
-      }
+  "plugins": [
+    "@tarquinen/opencode-dcp@latest",
+    "@dietrichgebert/ponytail@latest"
+  ],
+  // Deny wildcard and root for every agent. `?` matches one char.
+  "policies": [
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "external_directory:?"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "external_directory:/"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "external_directory:/?"
+    },
+    // The GitHub CLI is off limits for every agent.
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:gh*"
+    },
+    // Keep placeholders out of the conversation: OpenShell 403s every later request (ai-openshell/openshell#5832).
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*service.json*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "read:*/opencode/service.json"
+    },
+    // The gateway token: a file, so it stays out of the conversation too.
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*docker-mcp-gateway/token*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "read:*/docker-mcp-gateway/token"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:opencode api *"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*ZAI_CODING_PLAN_API_KEY*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*MCP_GATEWAY_AUTH_TOKEN*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:env *"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:printenv*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*/environ*"
     }
-  },
+  ],
   "update": "disable",
   "websearch": false
 }

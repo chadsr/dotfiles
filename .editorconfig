@@ -16,12 +16,8 @@ max_line_length = 120
 max_line_length = off
 
 # No formatter can wrap these
-[{*.pub,*-flags.conf,btop.conf,.p10k.zsh,*.xml}]
+[{*.pub,*-flags.conf,btop.conf,.p10k.zsh,*.xml,mise.lock}]
 max_line_length = off
 
 [{**/mpv.conf,git/.config/git/config}]
-max_line_length = off
-
-# shortcut: their long lines are refactored away on feature/openshell-setup, drop once merged
-[{setup.sh,setup-lib.sh,setup-macos.sh,store-secrets.sh}]
 max_line_length = off

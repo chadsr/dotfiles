@@ -1,0 +1,39 @@
+# OpenCode sandbox image for OpenShell
+
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS plugins
+
+# hadolint ignore=DL3018
+RUN apk add --no-cache nodejs npm
+COPY install-plugins.sh package*.json /
+RUN sh /install-plugins.sh
+
+FROM ghcr.io/anomalyco/opencode:2.4.1@sha256:10e340e3e86d7b23e95cd9960f5a934beae8a87593d7398b5629b6112ed1fc63
+
+# hadolint ignore=DL3018
+RUN apk add --no-cache \
+  bash patch xz tzdata \
+  ca-certificates curl jq wget \
+  git \
+  just make pkgconf \
+  cargo go nodejs npm pnpm yarn python3 uv \
+  mise
+
+# OpenShell needs a passwd entry for USER 1000; its shell runs OpenCode's commands.
+RUN addgroup -g 1000 opencode \
+  && adduser -D -H -u 1000 -G opencode -h /sandbox -s /bin/bash opencode \
+  && install -d -o opencode -g opencode /sandbox /sandbox/.config /sandbox/.cache \
+      /sandbox/.config/opencode /sandbox/.cache/opencode \
+  && install -d -o opencode -g opencode -m 700 /tmp/opencode
+
+COPY --chown=1000:1000 sandbox.jsonc /sandbox/opencode.jsonc
+COPY --chown=1000:1000 --from=plugins /out /sandbox/.cache/opencode/npm/@tarquinen/opencode-dcp@latest/1
+COPY --chown=1000:1000 --from=plugins /out-ponytail /sandbox/.cache/opencode/npm/@dietrichgebert/ponytail@latest/1
+COPY --from=plugins /stage/ /usr/local/
+COPY mise.sh /etc/profile.d/mise.sh
+COPY mise-system.toml /etc/mise/config.toml
+
+ENV HOME=/sandbox
+# cargo's libcurl ignores the SSL_CERT_FILE of OpenShell's supervisor: give it the same bundle.
+ENV CARGO_HTTP_CAINFO=/run/openshell-supervisor-ca/material/ca-bundle.crt
+
+USER 1000

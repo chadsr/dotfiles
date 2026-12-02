@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Ensures the docker MCP gateway bearer token file exists; prints changed when it wrote it.
+# To rotate: delete the file, then run `oc setup`.
+set -euo pipefail
+
+# On disk, not under the runtime directory: the OpenShell gateway holds a copy, so the token must outlive a login.
+TOKEN_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/docker-mcp-gateway"
+TOKEN_FILE="$TOKEN_DIR/token"
+TOKEN_TMP="$TOKEN_DIR/.token.$$"
+
+[[ "${1:-}" == "" ]] || {
+  echo "ERROR: usage: docker-mcp-token" >&2
+  exit 1
+}
+# An existing token is kept: the gateway reads the file at start only.
+[[ ! -s "$TOKEN_FILE" ]] || exit 0
+
+if ! TOKEN="$(openssl rand -hex 32)" || [[ ! "$TOKEN" =~ ^[0-9a-f]{64}$ ]]; then
+  echo "ERROR: could not generate a token" >&2
+  exit 1
+fi
+install -d -m 700 -- "$TOKEN_DIR"
+if ! (
+  umask 077
+  # No trailing newline: opencode's {file:} reference may not trim one.
+  printf '%s' "$TOKEN" >"$TOKEN_TMP" && ln -- "$TOKEN_TMP" "$TOKEN_FILE" 2>/dev/null && rm -f -- "$TOKEN_TMP"
+); then
+  rm -f -- "$TOKEN_TMP"
+  # ln refuses an existing file: another run was first.
+  [[ -s "$TOKEN_FILE" ]] || {
+    echo "ERROR: could not write $TOKEN_FILE" >&2
+    exit 1
+  }
+  exit 0
+fi
+echo changed

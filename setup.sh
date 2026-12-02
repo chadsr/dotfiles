@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
 
-gpg_primary_key=0x2B7340DB13C85766
-gpg_encryption_subkey=0x79C70BBE4865D828
-
 laptop_hostname="thinky"
 desktop_hostname="shifty"
 declare -a server_hostnames=(herdr)
 
-current_hostname=${HOSTNAME}
+current_hostname=${HOSTNAME%%.*}
 
 tmp_path=/tmp/setup-"$current_hostname"
 
@@ -27,7 +24,8 @@ declare -a script_pkgs=(
 )
 
 set -euo pipefail
-trap 'exit_setup' ERR INT
+trap 'exit_setup' ERR
+trap 'exit_setup 130' INT
 
 source "$(dirname "${BASH_SOURCE[0]}")/setup-lib.sh" || {
   echo "failed to source setup-lib.sh"
@@ -35,11 +33,6 @@ source "$(dirname "${BASH_SOURCE[0]}")/setup-lib.sh" || {
 }
 
 trap 'cleanup_tmp_dir' EXIT
-
-command -v "$package_manager" >/dev/null 2>&1 || {
-  echo "prerequisite missing: ${package_manager} — install it first"
-  exit 1
-}
 
 script_name=$(basename "$0")
 
@@ -52,6 +45,19 @@ help() {
   printf "Sets up system packages and configurations.\n\nUsage: %s <%s>\n" "$script_name" "$hostnames"
 }
 
+# The usage, before anything is checked or changed.
+case "${1:-}" in
+-h | --help)
+  help
+  exit 0
+  ;;
+esac
+
+command -v "$package_manager" >/dev/null 2>&1 || {
+  echo "prerequisite missing: ${package_manager} — install it first"
+  exit 1
+}
+
 is_server_hostname() {
   local server_hostname
   for server_hostname in "${server_hostnames[@]}"; do
@@ -60,17 +66,10 @@ is_server_hostname() {
   return 1
 }
 
-update_paths() {
-  base_path=$PWD
-  data_path="$base_path"/data
-  system_config_path="$base_path"/system
-  git_submodule_path="$base_path"/.git_submodules
-}
-
-update_paths
-
-if [[ "$current_hostname" != "$laptop_hostname" ]] && [[ "$current_hostname" != "$desktop_hostname" ]] && ! is_server_hostname "$current_hostname"; then
-  if [[ "$1" != "$laptop_hostname" ]] && [[ "$1" != "$desktop_hostname" ]] && ! is_server_hostname "${1:-}"; then
+if [[ "$current_hostname" != "$laptop_hostname" ]] && [[ "$current_hostname" != "$desktop_hostname" ]] &&
+  ! is_server_hostname "$current_hostname"; then
+  if [[ "${1:-}" != "$laptop_hostname" ]] && [[ "${1:-}" != "$desktop_hostname" ]] &&
+    ! is_server_hostname "${1:-}"; then
     echo "Unrecognised hostname! Please provide a valid one."
     help
     exit 1
@@ -89,9 +88,6 @@ else
 fi
 
 prompt_exit "This script will remove/change existing system settings."
-
-cd_dotfiles
-update_paths
 
 # Remove superseded config files from previous deployments
 remove_legacy_files() {
@@ -187,7 +183,8 @@ systemd_enable_start /usr/lib/systemd/system/pcscd.socket
 
 mkdir -p "$HOME"/.config
 echo "Removing broken symlinks in ${HOME}/.config"
-find ~/.config/ -xtype l ! -name "SingletonCookie" ! -name "SingletonLock" ! -name "SingletonSocket" ! -name "lock" -print -delete || {
+find ~/.config/ -xtype l ! -name "SingletonCookie" ! -name "SingletonLock" ! -name "SingletonSocket" \
+  ! -name "lock" -print -delete || {
   echo "Failed to remove broken symlinks"
   exit 1
 }
@@ -211,12 +208,14 @@ declare -a mk_dirs=(
   ~/.config/Google/
   ~/.config/goose/
   ~/.config/gpu-screen-recorder
+  ~/.config/herdr-automate/automations/
   ~/.config/herdr-core
   ~/.config/khal/
   ~/.config/Kvantum/
   ~/.config/Logseq/
   ~/.config/Nextcloud/
   ~/.config/nvim/
+  ~/.config/openshell/
   ~/.config/pulse/
   ~/.config/pulseaudio-ctl/
   ~/.config/systemd/user/
@@ -228,6 +227,7 @@ declare -a mk_dirs=(
   ~/.gnupg-forward/
   ~/.icons/
   ~/.local/bin/
+  ~/.local/lib/
   ~/.local/share/applications/
   ~/.local/share/fonts/OTF/
   ~/.local/share/fonts/TTF/
@@ -299,12 +299,6 @@ for stow_dir in "${stow_dirs_setup[@]}"; do
   stow_config "$stow_dir"
 done
 
-# shellcheck disable=SC1090
-source ~/.bashrc || {
-  echo "failed to source .bashrc"
-  exit 1
-}
-
 systemd_user_enable_start "$base_path"/gpg/.config/systemd/user/gnupg-forward-socketdir.service
 systemd_user_enable_start /usr/lib/systemd/user/gpg-agent.service
 systemd_user_enable_start "$base_path"/gpg/.config/systemd/user/ssh-auth-sock.service
@@ -320,44 +314,13 @@ pass init "$gpg_primary_key" || {
 
 pkglist_remove_path="$data_path"/pkgs/remove.txt
 
-declare -a decrypt_data_paths_tuples=(
-  "${data_path}/docker/mcp/config.yaml.asc.gpg ${base_path}/docker/.docker/mcp/config.yaml"
-  "${data_path}/android/keystores/keystore.asc.gpg ${base_path}/android/.android/keystores/keystore"
-  "${data_path}/gallery-dl/config.json.asc.gpg ${base_path}/gallery-dl/.config/gallery-dl/config.json"
-  "${data_path}/herdr/${current_hostname}/endpoints.json.asc.gpg ${base_path}/herdr/.local/state/herdr/client/endpoints.json"
-  "${data_path}/pkgs/remove.txt.asc.gpg ${pkglist_remove_path}"
-  "${data_path}/ssh/config.asc.gpg ${base_path}/ssh/.ssh/config"
-  "${data_path}/qbittorrent/categories.json.asc ${base_path}/qbittorrent/.config/qBittorrent/categories.json"
-  "${data_path}/qbittorrent/qBittorrent.conf.asc ${base_path}/qbittorrent/.config/qBittorrent/qBittorrent.conf"
-)
-
-# Graphical-only data
-if [[ "$is_graphical" == true ]]; then
-  decrypt_data_paths_tuples+=(
-    "${data_path}/cura/cura.cfg.asc.gpg ${base_path}/cura/.config/cura/5.11/cura.cfg"
-    "${data_path}/gtk/bookmarks.asc.gpg ${base_path}/gtk/.config/gtk-3.0/bookmarks"
-    "${data_path}/khal/config.asc.gpg ${base_path}/khal/.config/khal/config"
-    "${data_path}/nextcloud/nextcloud.cfg.asc.gpg ${base_path}/nextcloud/.config/Nextcloud/nextcloud.cfg"
-    "${data_path}/prusaslicer/PrusaSlicer.ini.asc.gpg ${base_path}/prusaslicer/.config/PrusaSlicer/PrusaSlicer.ini"
-    "${data_path}/radicle/keys/radicle.asc.gpg ${base_path}/radicle/.radicle/keys/radicle"
-    "${data_path}/system/${current_hostname}/boot/loader/entries/arch-cachyos.asc.conf ${base_path}/system/${current_hostname}/boot/loader/entries/arch-cachyos.conf"
-    "${data_path}/system/${current_hostname}/boot/loader/entries/arch-zen.asc.conf ${base_path}/system/${current_hostname}/boot/loader/entries/arch-zen.conf"
-    "${data_path}/tidal-hifi/config.json.asc.gpg ${base_path}/tidal-hifi/.config/tidal-hifi/config.json"
-    "${data_path}/vdirsyncer/config.asc.gpg ${base_path}/vdirsyncer/.config/vdirsyncer/config"
-    "${data_path}/waybar/ai-usagebar/config.toml.asc.gpg ${base_path}/waybar/.config/ai-usagebar/config.toml"
-    "${data_path}/waybar/waybar-crypto/config.ini.asc.gpg ${base_path}/waybar/.config/waybar-crypto/config.ini"
-    "${data_path}/xdg/mimeapps.list.asc.gpg ${base_path}/xdg/.config/mimeapps.list"
-  )
-fi
-
 echo "Decrypting data"
-for decrypt_data_paths_tuple in "${decrypt_data_paths_tuples[@]}"; do
-  read -ra decrypt_data_paths <<<"$decrypt_data_paths_tuple"
-
-  if [[ -f "${decrypt_data_paths[0]}" ]]; then
-    gpg_decrypt_file "${decrypt_data_paths[0]}" "${decrypt_data_paths[1]}"
-  fi
-done
+load_secret_files
+if [[ "$is_graphical" == true ]]; then
+  decrypt_secret_files c g m
+else
+  decrypt_secret_files c m
+fi
 
 # check for packages to be removed
 if [[ -f "$pkglist_remove_path" ]]; then
@@ -460,27 +423,6 @@ rustup component add clippy rustfmt || {
 
 sudo update-smart-drivedb
 
-# if [[ "$is_graphical" == true ]]; then
-#   hyprpm update || {
-#     echo "failed to update hyprpm"
-#     exit 1
-#   }
-
-#   hyprpm add https://github.com/hyprwm/hyprland-plugins || {
-#     echo "hyprland plugins already installed"
-#   }
-
-#   # hyprpm enable hyprexpo || {
-#   #   echo "failed to enable hyprexpo"
-#   #   exit 1
-#   # }
-
-#   hyprpm enable hyprfocus || {
-#     echo "failed to enable hyprfocus"
-#     exit 1
-#   }
-# fi
-
 echo "Copying common system configuration"
 rsync_system_config common/
 
@@ -490,13 +432,10 @@ if [[ "$current_hostname" == "$laptop_hostname" ]]; then
   echo "Copying laptop system configuration"
   rsync_system_config "$laptop_hostname"/
 
-  # declare -a stow_dirs_laptop=(
-  # )
-
-  # echo "Stowing ${laptop_hostname} configs"
-  # for stow_dir in "${stow_dirs_laptop[@]}"; do
-  #     stow_config "$stow_dir"
-  # done
+  sudo systemd-tmpfiles --create /etc/tmpfiles.d/battery-charge-thresholds.conf || {
+    echo "failed to create the battery charge thresholds state directory"
+    exit 1
+  }
 
   pam_rule="auth      sufficient      pam_fprintd.so max_tries=5 timeout=10"
   read -p "Add PAM fprintd rules? (${pam_rule}) (y/N)?" -n 1 -r
@@ -531,13 +470,22 @@ elif [[ "$current_hostname" == "$desktop_hostname" ]]; then
   # https://wiki.archlinux.org/title/AMDGPU#Boot_parameter
   amdgpu_key="amdgpu.ppfeaturemask"
   cmd_line_file_path=${base_path}/system/${desktop_hostname}/etc/cmdline.d/amdgpu_ppfeaturemask.conf
-  amdgpu_boot_parameter=$(printf '%s=0x%x\n' "$amdgpu_key" "$(($(cat /sys/module/amdgpu/parameters/ppfeaturemask) | 0x4000))")
-  if sudo test -f "$cmd_line_file_path"; then
-    if ! string_exists "$amdgpu_boot_parameter" "$cmd_line_file_path"; then
-      echo "Appending boot parameter '$amdgpu_boot_parameter' to $cmd_line_file_path"
-      echo " $amdgpu_boot_parameter" | sudo tee "$cmd_line_file_path" >/dev/null
-    else
+  amdgpu_boot_parameter=$(
+    printf '%s=0x%x\n' "$amdgpu_key" "$(($(cat /sys/module/amdgpu/parameters/ppfeaturemask) | 0x4000))"
+  )
+  if [[ -f "$cmd_line_file_path" ]]; then
+    # 0 = present, 1 = absent, anything else = not read
+    amdgpu_exists=0
+    grep -Fq "$amdgpu_boot_parameter" "$cmd_line_file_path" || amdgpu_exists=$?
+    if ((amdgpu_exists > 1)); then
+      echo "failed to read ${cmd_line_file_path}"
+      exit 1
+    fi
+    if ((amdgpu_exists == 0)); then
       echo "${amdgpu_key} already exists in ${cmd_line_file_path}. skipping."
+    else
+      echo "Writing boot parameter '$amdgpu_boot_parameter' to $cmd_line_file_path"
+      echo "$amdgpu_boot_parameter" >"$cmd_line_file_path"
     fi
   else
     echo "${cmd_line_file_path} does not exist!"
@@ -587,8 +535,8 @@ fi
 if [[ "$is_graphical" == true ]]; then
   # Check if certain submodules get updated, so we don't build them unnecessarily
   hackneyed_updated=false
-  init_submodules
-  hackneyed_hash_old=$(git -C "$git_submodule_path"/hackneyed-cursor rev-parse --short HEAD)
+  # a fresh clone has no checkout yet: that counts as an update
+  hackneyed_hash_old=$(git -C "$git_submodule_path"/hackneyed-cursor rev-parse --short HEAD 2>/dev/null || echo none)
 
   update_submodules
 
@@ -620,7 +568,8 @@ if [[ "$is_graphical" == true ]]; then
     }
 
     rmrf "$base_path"/gtk/.icons/hackneyed-dark
-    cp -rv "$git_submodule_path"/hackneyed-cursor/Hackneyed-Dark "$base_path"/gtk/.icons/hackneyed-dark # cp instead of ln because the build dir will get reset by git
+    # cp instead of ln because the build dir will get reset by git
+    cp -rv "$git_submodule_path"/hackneyed-cursor/Hackneyed-Dark "$base_path"/gtk/.icons/hackneyed-dark
 
     make clean || {
       echo "failed to clean hackneyed make files"
@@ -637,34 +586,29 @@ if [[ "$is_graphical" == true ]]; then
 
   fix_catppuccin_bat_theme
 
-  declare -a symlink_paths_tuples=(
-    "${base_path}/steam/.steam/steam/steam_dev.cfg ${HOME}/.steam/steam/steam_dev.cfg"
-    "${git_submodule_path}/alacritty-theme/themes/catppuccin_mocha.toml ${base_path}/alacritty/.config/alacritty/themes/catppuccin_mocha.toml"
-    "${git_submodule_path}/candy-icons ${base_path}/gtk/.icons/candy-icons"
-    "${git_submodule_path}/catppuccin-bat/themes/Catppuccin-Mocha.tmTheme ${base_path}/bat/.config/bat/themes/Catppuccin-Mocha.tmTheme"
-    "${git_submodule_path}/catppuccin-btop/themes/catppuccin_mocha.theme ${base_path}/btop/.config/btop/themes/catppuccin_mocha.theme"
-    "${git_submodule_path}/catppuccin-helix/themes/default/catppuccin_mocha.toml ${base_path}/helix/.config/helix/themes/catppuccin_mocha.toml"
-    "${git_submodule_path}/catppuccin-hyprland/themes/catppuccin-mocha.lua ${base_path}/hyprland/.config/hypr/themes/catppuccin-mocha.lua"
-    "${git_submodule_path}/catppuccin-kvantum/themes/catppuccin-mocha-mauve ${base_path}/qt/.config/Kvantum/catppuccin-mocha-mauve"
-    "${git_submodule_path}/catppuccin-waybar/themes/mocha.css ${base_path}/waybar/.config/waybar/theme.css"
-    "${git_submodule_path}/cryptofont/fonts/cryptofont.ttf ${base_path}/fonts/.local/share/fonts/TTF/cryptofont.ttf"
-    "${git_submodule_path}/sweet-theme/assets ${base_path}/gtk/.themes/Sweet/assets"
-    "${git_submodule_path}/sweet-theme/gtk-2.0 ${base_path}/gtk/.themes/Sweet/gtk-2.0"
-    "${git_submodule_path}/sweet-theme/gtk-3.0 ${base_path}/gtk/.themes/Sweet/gtk-3.0"
-    "${git_submodule_path}/sweet-theme/gtk-4.0 ${base_path}/gtk/.themes/Sweet/gtk-4.0"
-    "${git_submodule_path}/sweet-theme/index.theme ${base_path}/gtk/.themes/Sweet/index.theme"
-    "${git_submodule_path}/sweet-theme/kde/Kvantum/Sweet ${base_path}/qt/.config/Kvantum/Sweet"
-  )
-  for symlink_paths_tuple in "${symlink_paths_tuples[@]}"; do
-    read -ra symlink_paths <<<"$symlink_paths_tuple"
-    symlink "${symlink_paths[0]}" "${symlink_paths[1]}"
-  done
+  submodule_link alacritty-theme/themes/catppuccin_mocha.toml alacritty/.config/alacritty/themes/catppuccin_mocha.toml
+  submodule_link candy-icons gtk/.icons/candy-icons
+  submodule_link catppuccin-bat/themes/Catppuccin-Mocha.tmTheme bat/.config/bat/themes/Catppuccin-Mocha.tmTheme
+  submodule_link catppuccin-btop/themes/catppuccin_mocha.theme btop/.config/btop/themes/catppuccin_mocha.theme
+  submodule_link catppuccin-helix/themes/default/catppuccin_mocha.toml helix/.config/helix/themes/catppuccin_mocha.toml
+  submodule_link catppuccin-hyprland/themes/catppuccin-mocha.lua hyprland/.config/hypr/themes/catppuccin-mocha.lua
+  submodule_link catppuccin-kvantum/themes/catppuccin-mocha-mauve qt/.config/Kvantum/catppuccin-mocha-mauve
+  submodule_link catppuccin-waybar/themes/mocha.css waybar/.config/waybar/theme.css
+  submodule_link cryptofont/fonts/cryptofont.ttf fonts/.local/share/fonts/TTF/cryptofont.ttf
+  submodule_link sweet-theme/assets gtk/.themes/Sweet/assets
+  submodule_link sweet-theme/gtk-2.0 gtk/.themes/Sweet/gtk-2.0
+  submodule_link sweet-theme/gtk-3.0 gtk/.themes/Sweet/gtk-3.0
+  submodule_link sweet-theme/gtk-4.0 gtk/.themes/Sweet/gtk-4.0
+  submodule_link sweet-theme/index.theme gtk/.themes/Sweet/index.theme
+  submodule_link sweet-theme/kde/Kvantum/Sweet qt/.config/Kvantum/Sweet
 fi
 
-latest_android_config_dir=$(find ~/.config/Google -mindepth 1 -maxdepth 1 -type d -exec stat -c "%Y %n" {} \; | sort -nr | head -n 1 | cut -d' ' -f2-)
+latest_android_config_dir=$(find ~/.config/Google -mindepth 1 -maxdepth 1 -type d -exec stat -c "%Y %n" {} \; |
+  sort -nr | head -n 1 | cut -d' ' -f2-)
 if [ "$latest_android_config_dir" != "" ]; then
   # copy the contents of the latest android studio config to dotfiles
-  find -L "$latest_android_config_dir"/options -maxdepth 3 -type f -iname \*.xml -exec cp -r --parents --update=none {} ./android/ \; || {
+  find -L "$latest_android_config_dir"/options -maxdepth 3 -type f -iname \*.xml \
+    -exec cp -r --parents --update=none {} ./android/ \; || {
     echo "failed to copy latest android studio configuration files from ${latest_android_config_dir}"
     exit 1
   }
@@ -772,7 +716,20 @@ fi
 echo "Stowing general configs"
 for stow_dir in "${stow_dirs_general[@]}"; do
   echo "Stowing ${stow_dir}"
-  stow_config "$stow_dir"
+  # --no-folding: a real ~/.config/openshell, so the ignore list applies to gateway.toml
+  case "$stow_dir" in openshell) stow_config --no-folding "$stow_dir" ;; *) stow_config "$stow_dir" ;; esac
+done
+
+# Files excluded from stow by a package's .stow-local-ignore; deployed as hardlinks instead
+declare -a hardlink_files=(
+  openshell/.config/openshell/gateway.toml
+)
+for hardlink_file in "${hardlink_files[@]}"; do
+  echo "Hardlinking ${hardlink_file}"
+  hardlink "$base_path/$hardlink_file" "$HOME/${hardlink_file#*/}" || {
+    echo "failed to hardlink ${hardlink_file}"
+    exit 1
+  }
 done
 
 for luau in "$base_path"/herdr/.config/herdr-automate/automations/*.luau; do
@@ -826,6 +783,12 @@ for systemd_user_target in "${systemd_user_targets[@]}"; do
 done
 
 declare -a systemd_user_units=()
+if docker_mcp_ok; then
+  systemd_user_units+=(
+    "$base_path"/docker/.config/systemd/user/docker-mcp-gateway.socket
+    "$base_path"/docker/.config/systemd/user/docker-mcp-gateway-token.service
+  )
+fi
 if [[ "$is_graphical" == true ]]; then
   systemd_user_units+=(
     "$base_path"/awww/.config/systemd/user/awww-daemon.service
@@ -849,13 +812,6 @@ if [[ "$is_graphical" == true ]]; then
     /usr/lib/systemd/user/swaync.service
     /usr/lib/systemd/user/wireplumber.service
     /usr/lib/systemd/user/yubikey-touch-detector.socket
-    # "$base_path"/dunst/.config/systemd/user/dunst-wl.service
-    # "$base_path"/espanso/.config/systemd/user/espanso.service
-    # "$base_path"/gammastep/.config/systemd/user/gammastep-wayland.service
-    # "$base_path"/gammastep/.config/systemd/user/geoclue-agent.service
-    # "$base_path"/solaar/.config/systemd/user/solaar.service
-    # /usr/lib/systemd/user/batsignal.service
-    # /usr/lib/systemd/user/gpu-screen-recorder-ui.service
   )
 fi
 for systemd_user_unit in "${systemd_user_units[@]}"; do
@@ -877,21 +833,111 @@ sudo udevadm trigger || {
 }
 
 if [[ "$is_graphical" == true ]]; then
-  declare -a ollama_models=(
-    qwen2.5-coder:1.5b
-    nomic-embed-text:latest
-  )
-
-  pull_ollama_models "${ollama_models[@]}"
+  pull_ollama_models
 fi
 
-declare -a docker_mcp_profiles=(
-  dev-tools
-)
-
-for docker_mcp_profile in "${docker_mcp_profiles[@]}"; do
-  docker mcp profile import "${base_path}/docker/.docker/mcp/profiles/${docker_mcp_profile}.yaml" || {
-    echo "failed to import mcp profile ${docker_mcp_profile}"
-    exit 1
+# Docker MCP: bring the profiles up to date from the repo files
+if docker_mcp_ok; then
+  load_docker_mcp_profiles
+  systemctl --user cat docker-secrets-engine-shim.service >/dev/null 2>&1 ||
+    echo "WARNING: no docker-secrets-engine-shim.service: docker-mcp-gateway.service cannot start without it"
+  if docker compose version >/dev/null 2>&1; then
+    # The chrome-devtools and penpot servers run what their lockfiles pin: install after a bump.
+    for docker_mcp_service in install-chrome-devtools install-penpot; do
+      docker compose -f "$base_path/docker/.config/docker-mcp/compose.yaml" run --rm --no-deps "$docker_mcp_service" ||
+        echo "WARNING: ${docker_mcp_service} failed: its MCP server cannot start"
+    done
+  else
+    echo "WARNING: no docker compose plugin: docker-mcp-gateway-run needs it"
+  fi
+  # the servers and what the profile selects on them (tool selection, config)
+  docker_mcp_pick() {
+    jq -cS '[.servers[] | {key: .snapshot.server.name, value: {tools: .tools, config: .config}}] |
+      sort_by(.key) | from_entries' <<<"$1"
   }
-done
+
+  # a profile being updated is restored from its file on any exit, an interrupt included
+  docker_mcp_open=""
+  exit_mcp_restored() {
+    [[ -z "$docker_mcp_open" ]] || docker mcp profile import "$docker_mcp_open" >/dev/null ||
+      echo "warning: could not restore the live mcp profile from $docker_mcp_open"
+    cleanup_tmp_dir
+  }
+  trap 'exit_mcp_restored' EXIT
+
+  # the file owns the server list and each server's tools and config; every other field comes from the catalogs
+  for docker_mcp_profile in "${docker_mcp_profiles[@]}"; do
+    docker_mcp_file="$(docker_mcp_profile_file "$docker_mcp_profile")"
+
+    docker_mcp_import_profile "$docker_mcp_profile" || {
+      echo "failed to compare the live mcp profile ${docker_mcp_profile} with its file"
+      exit 1
+    }
+
+    docker mcp profile import "$docker_mcp_file" || {
+      echo "failed to import mcp profile ${docker_mcp_profile}"
+      exit 1
+    }
+
+    docker_mcp_json="$(docker mcp profile show "$docker_mcp_profile" --format json)" || {
+      echo "failed to read mcp profile ${docker_mcp_profile}"
+      exit 1
+    }
+
+    # keep every catalog the profile uses up to date (a pull never touches profiles)
+    while IFS= read -r docker_mcp_catalog; do
+      docker mcp catalog pull "$docker_mcp_catalog" || {
+        echo "warning: failed to pull mcp catalog ${docker_mcp_catalog}"
+      }
+    done < <(jq -r '[.servers[] | select(.catalogRef) | .catalogRef] | unique[]' <<<"$docker_mcp_json")
+
+    # Re-add every server: a catalog file wins over the catalog entry.
+    declare -a docker_mcp_servers=()
+    while IFS=$'\t' read -r docker_mcp_ref docker_mcp_name; do
+      if [[ "$docker_mcp_ref" == "-" || -f "${base_path}/docker/.docker/mcp/catalogs/${docker_mcp_name}.yaml" ]]; then
+        docker_mcp_servers+=(--server "file://${docker_mcp_name}.yaml")
+      else
+        docker_mcp_servers+=(--server "catalog://${docker_mcp_ref}/${docker_mcp_name}")
+      fi
+    done < <(jq -r '.servers[] | "\(.catalogRef // "-")\t\(.snapshot.server.name)"' <<<"$docker_mcp_json")
+
+    docker_mcp_open="$docker_mcp_file"
+    docker mcp profile server add "$docker_mcp_profile" "${docker_mcp_servers[@]}" || {
+      echo "failed to update mcp profile ${docker_mcp_profile}"
+      exit 1
+    }
+
+    # re-adding a server replaces its entry, which drops its tool selection and config:
+    # put back what the profile had before the update
+    docker_mcp_overrides="$(jq -c '[.servers[] | select(.tools != null or .config != null) |
+      {key: .snapshot.server.name, value: {tools: .tools, config: .config}}] | from_entries' <<<"$docker_mcp_json")"
+    if [[ "$(jq length <<<"$docker_mcp_overrides")" -gt 0 ]]; then
+      docker_mcp_tmp="$tmp_path/$docker_mcp_profile.json"
+      docker mcp profile show "$docker_mcp_profile" --format json |
+        jq --argjson overrides "$docker_mcp_overrides" '.servers[] |= (.snapshot.server.name as $name |
+          if $overrides[$name] then . + $overrides[$name] else . end)' >"$docker_mcp_tmp" || {
+        echo "failed to read mcp profile ${docker_mcp_profile} for its tool selections"
+        exit 1
+      }
+      docker mcp profile import "$docker_mcp_tmp" || {
+        echo "failed to restore mcp tool selections of profile ${docker_mcp_profile}"
+        exit 1
+      }
+    fi
+
+    docker_mcp_after="$(docker mcp profile show "$docker_mcp_profile" --format json)" || {
+      echo "failed to read mcp profile ${docker_mcp_profile}"
+      exit 1
+    }
+
+    # Exporting a changed server list or tool selection would make it look intended.
+    if [[ "$(docker_mcp_pick "$docker_mcp_json")" != "$(docker_mcp_pick "$docker_mcp_after")" ]]; then
+      echo "mcp profile ${docker_mcp_profile}: the update changed the server list or a tool selection; not exported," \
+        "live left as the file has it"
+      exit 1
+    fi
+
+    docker_mcp_export_profile "$docker_mcp_profile" || exit 1
+    docker_mcp_open=""
+  done
+fi

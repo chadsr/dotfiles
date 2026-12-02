@@ -1,0 +1,12 @@
+[Unit]
+Description=docker mcp gateway bearer token file
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.local/bin/docker-mcp-token
+
+[Install]
+WantedBy=graphical-session.target

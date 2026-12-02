@@ -1,0 +1,59 @@
+# One-shot utility containers of the Docker MCP gateway.
+name: docker-mcp-gateway
+services:
+  chown-downloads:
+    image: busybox:stable-musl@sha256:3c6ae8008e2c2eedd141725c30b20d9c36b026eb796688f88205845ef17aa213
+    # A new volume is root's; the servers write as uid 1000.
+    user: 0:0
+    command: chown 1000:1000 /mnt/mcp-downloads
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+    network_mode: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - docker-mcp-downloads:/mnt/mcp-downloads
+  # The chrome-devtools and penpot servers run what these install into their volumes; setup.sh runs both.
+  install-chrome-devtools:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    command: sh /src/install-chrome-devtools.sh
+    environment:
+      npm_config_cache: /tmp/npm-cache
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - docker-mcp-npm-chrome-devtools:/opt/mcp
+      - ./install-chrome-devtools.sh:/src/install-chrome-devtools.sh:ro
+      - ./package.json:/src/package.json:ro
+      - ./package-lock.json:/src/package-lock.json:ro
+  install-penpot:
+    image: ghcr.io/astral-sh/uv:0.13.10-python3.14-trixie-slim@sha256:b093dbbd7963c765325ecdf866d42915f5327e135569f9dae9c77cac63559bf2
+    command: sh -c 'cp /src/pyproject.toml /src/uv.lock /opt/penpot/ && cd /opt/penpot && uv sync --locked --no-build'
+    environment:
+      UV_CACHE_DIR: /tmp/uv-cache
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - docker-mcp-venv-penpot:/opt/penpot
+      - ./pyproject.toml:/src/pyproject.toml:ro
+      - ./uv.lock:/src/uv.lock:ro
+volumes:
+  docker-mcp-downloads:
+    external: true # docker-mcp-gateway-run creates it, with the labels OpenShell needs
+  docker-mcp-npm-chrome-devtools:
+    name: docker-mcp-npm-chrome-devtools
+  docker-mcp-venv-penpot:
+    name: docker-mcp-venv-penpot

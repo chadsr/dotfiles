@@ -139,12 +139,12 @@ zed/.local/share/zed/extensions/*
 !jellyfin/.config/jellyfin-mpv-shim/mpv.conf
 !khal/.config/khal/.gitkeep
 !opencode/.config/opencode/AGENTS.md
+!opencode/.config/opencode/agents/
 !opencode/.config/opencode/cli.json
 !opencode/.config/opencode/dcp.jsonc
 !opencode/.config/opencode/opencode.jsonc
 !opencode/.config/opencode/sandbox
 !opencode/.config/opencode/sandbox/**
-!opencode/.config/opencode/tui.jsonc
 !openspec/.local/share/openspec/shared/.gitkeep
 !pass/.password-store/.gpg-id
 !pass/.password-store/*.gpg

@@ -1,19 +1,13 @@
 #!/usr/bin/env bash
 
-gpg_primary_key=0x2B7340DB13C85766
-gpg_encryption_subkey=0x79C70BBE4865D828
-
-base_path=$PWD
-data_path="$base_path"/data
-git_submodule_path="$base_path"/.git_submodules
-
 package_manager=/opt/homebrew/bin/brew
 declare -a diff_command=(nvim -d)
 tmp_path=/tmp/setup-"$HOSTNAME"
 current_hostname=$(hostname)
 
 set -Eeuo pipefail
-trap 'exit_setup' ERR INT
+trap 'exit_setup' ERR
+trap 'exit_setup 130' INT
 
 source "$(dirname "${BASH_SOURCE[0]}")/setup-lib.sh" || {
   echo "failed to source setup-lib.sh"
@@ -21,16 +15,6 @@ source "$(dirname "${BASH_SOURCE[0]}")/setup-lib.sh" || {
 }
 
 trap 'cleanup_tmp_dir' EXIT
-
-update_paths() {
-  base_path=$PWD
-  data_path="$base_path"/data
-  system_config_path="$base_path"/system
-  git_submodule_path="$base_path"/.git_submodules
-}
-
-cd_dotfiles
-update_paths
 
 init_tmp_dir
 
@@ -161,10 +145,13 @@ install_sshd_config() {
   sudo mkdir -p /etc/ssh/sshd_config.d
   if ! sudo grep -q '^Include /etc/ssh/sshd_config.d' /etc/ssh/sshd_config; then
     # sshd is first-obtained-wins, so the Include must precede stock directives
+    # the new file is written under $tmp_path first: reading and truncating the same file at once loses it
+    sshd_config_new="$tmp_path/sshd_config"
     {
       echo 'Include /etc/ssh/sshd_config.d/*'
       sudo cat /etc/ssh/sshd_config
-    } | sudo tee /etc/ssh/sshd_config >/dev/null
+    } >"$sshd_config_new"
+    sudo cp "$sshd_config_new" /etc/ssh/sshd_config
   fi
   rsync_system_config macos/
   sudo /usr/sbin/sshd -t
@@ -182,30 +169,13 @@ gpg-connect-agent reloadagent /bye || {
 import_gpg_pubkey
 
 echo "Decrypting data"
-declare -a decrypt_data_paths_tuples=(
-  "${data_path}/ssh/config.asc.gpg ${base_path}/ssh/.ssh/config"
-  "${data_path}/android/keystores/keystore.asc.gpg ${base_path}/android/.android/keystores/keystore"
-  "${data_path}/herdr/${current_hostname}/endpoints.json.asc.gpg ${base_path}/herdr/.local/state/herdr/client/endpoints.json"
-)
-
-for decrypt_data_paths_tuple in "${decrypt_data_paths_tuples[@]}"; do
-  read -ra decrypt_data_paths <<<"$decrypt_data_paths_tuple"
-
-  if [[ -f "${decrypt_data_paths[0]}" ]]; then
-    gpg_decrypt_file "${decrypt_data_paths[0]}" "${decrypt_data_paths[1]}"
-  fi
-done
+load_secret_files
+decrypt_secret_files m
 
 fix_catppuccin_bat_theme
 
-declare -a symlink_paths_tuples=(
-  "${git_submodule_path}/catppuccin-bat/themes/Catppuccin-Mocha.tmTheme ${base_path}/bat/.config/bat/themes/Catppuccin-Mocha.tmTheme"
-  "${git_submodule_path}/catppuccin-helix/themes/default/catppuccin_mocha.toml ${base_path}/helix/.config/helix/themes/catppuccin_mocha.toml"
-)
-for symlink_paths_tuple in "${symlink_paths_tuples[@]}"; do
-  read -ra symlink_paths <<<"$symlink_paths_tuple"
-  symlink "${symlink_paths[0]}" "${symlink_paths[1]}"
-done
+submodule_link catppuccin-bat/themes/Catppuccin-Mocha.tmTheme bat/.config/bat/themes/Catppuccin-Mocha.tmTheme
+submodule_link catppuccin-helix/themes/default/catppuccin_mocha.toml helix/.config/helix/themes/catppuccin_mocha.toml
 
 declare -a stow_dirs_general=(
   android
@@ -229,24 +199,18 @@ for stow_dir in "${stow_dirs_general[@]}"; do
   stow_config "$stow_dir"
 done
 
-defaults write com.apple.finder AppleShowAllFiles -boolean true || {
-  echo "failed to enable hidden files in Finder"
-  exit 1
-}
-
-defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true || {
-  echo "failed to disable network DS_Store"
-  exit 1
-}
-
-defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true || {
-  echo "failed to disable USB DS_Store"
-  exit 1
-}
-
-declare -a ollama_models=(
-  qwen2.5-coder:1.5b
-  nomic-embed-text:latest
+# Finder settings: "<domain> <key> <type> <value>"
+declare -a defaults_writes=(
+  "com.apple.finder AppleShowAllFiles -boolean true"
+  "com.apple.desktopservices DSDontWriteNetworkStores -bool true"
+  "com.apple.desktopservices DSDontWriteUSBStores -bool true"
 )
+for defaults_write in "${defaults_writes[@]}"; do
+  read -ra defaults_args <<<"$defaults_write"
+  defaults write "${defaults_args[@]}" || {
+    echo "failed to set: ${defaults_write}"
+    exit 1
+  }
+done
 
-pull_ollama_models "${ollama_models[@]}"
+pull_ollama_models

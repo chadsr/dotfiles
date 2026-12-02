@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Mock Docker, only what oc and docker-mcp-gateway-run call. The image counts as stale; builds, volumes,
+# the chown one-shot and the gateway succeed.
+set -euo pipefail
+
+printf 'docker %s\n' "$*" >>"$MOCK_LOG"
+case "$1 $2" in
+"image inspect")
+  if [[ "$4" == *oc.inputs* ]]; then echo stale; else echo sha256:mock; fi
+  ;;
+"volume "* | "build "* | "compose -f" | "mcp gateway" | "rm -f") ;;
+*)
+  echo "mock docker: unsupported: $*" >&2
+  exit 2
+  ;;
+esac

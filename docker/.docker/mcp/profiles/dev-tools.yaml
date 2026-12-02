@@ -4,17 +4,17 @@ name: Development Tools
 servers:
   - type: image
     secrets: default
-    image: mcp/brave-search@sha256:b8938122495f7857c4cb81b77662f4737367665350700856d61724ce61109fac
+    image: mcp/brave-search@sha256:f58a5c22c1196ec7bd1ca586ce216f2334fc298550ddcf652c0e8adb6d256d78
     catalog_ref: mcp/docker-mcp-catalog:latest
     snapshot:
       server:
         name: brave
         type: server
-        image: mcp/brave-search@sha256:b8938122495f7857c4cb81b77662f4737367665350700856d61724ce61109fac
+        image: mcp/brave-search@sha256:f58a5c22c1196ec7bd1ca586ce216f2334fc298550ddcf652c0e8adb6d256d78
         description: Search the Web for pages, images, news, videos, and more using the Brave Search API.
         title: Brave Search
         icon: https://avatars.githubusercontent.com/u/12301619?s=200&v=4
-        readme: http://desktop.docker.com/mcp/catalog/v3/readme/brave.md
+        readme: https://desktop.docker.com/mcp/catalog/v3/readme/brave.md
         remote: {}
         secrets:
           - name: brave.api_key
@@ -556,95 +556,86 @@ servers:
               title: Brave Web Search
               openWorldHint: true
         metadata:
-          pulls: 195906
-          stars: 24
-          githubStars: 1062
+          pulls: 309406
+          stars: 26
+          githubStars: 1604
           category: search
           tags:
             - brave
             - search
           license: MIT License
           owner: brave
-  - type: image
+  - type: remote
     secrets: default
-    image: mcp/context7@sha256:1174e6a29634a83b2be93ac1fefabf63265f498c02c72201fe3464e687dd8836
+    endpoint: https://mcp.context7.com/mcp
     catalog_ref: mcp/docker-mcp-catalog:latest
     snapshot:
       server:
         name: context7
-        type: server
-        image: mcp/context7@sha256:1174e6a29634a83b2be93ac1fefabf63265f498c02c72201fe3464e687dd8836
-        description: Context7 Platform -- Up-to-date code documentation for LLMs and AI code editors.
+        type: remote
+        image: ''
+        description: Pull up-to-date, version-specific documentation and code examples for any library or framework straight into your prompt.
         title: Context7
         icon: https://avatars.githubusercontent.com/u/74989412?s=200&v=4
-        readme: http://desktop.docker.com/mcp/catalog/v3/readme/context7.md
-        remote: {}
-        env:
-          - name: MCP_TRANSPORT
-            value: stdio
-        tools:
-          - name: get-library-docs
-            description: Fetches up-to-date documentation for a library. You must call 'resolve-library-id' first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.
-            arguments:
-              - name: context7CompatibleLibraryID
-                type: string
-                desc: Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase', '/vercel/next.js/v14.3.0-canary.87') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'.
-              - name: tokens
-                type: number
-                desc: 'Maximum number of tokens of documentation to retrieve (default: 10000). Higher values provide more context but consume more tokens.'
-                optional: true
-              - name: topic
-                type: string
-                desc: Topic to focus documentation on (e.g., 'hooks', 'routing').
-                optional: true
-          - name: resolve-library-id
-            description: |-
-              Resolves a package/product name to a Context7-compatible library ID and returns a list of matching libraries.
-
-              You MUST call this function before 'get-library-docs' to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.
-
-              Selection Process:
-              1. Analyze the query to understand what library/package the user is looking for
-              2. Return the most relevant match based on:
-              - Name similarity to the query (exact matches prioritized)
-              - Description relevance to the query's intent
-              - Documentation coverage (prioritize libraries with higher Code Snippet counts)
-              - Trust score (consider libraries with scores of 7-10 more authoritative)
-
-              Response Format:
-              - Return the selected library ID in a clearly marked section
-              - Provide a brief explanation for why this library was chosen
-              - If multiple good matches exist, acknowledge this but proceed with the most relevant one
-              - If no good matches exist, clearly state this and suggest query refinements
-
-              For ambiguous queries, request clarification before proceeding with a best-guess match.
-            arguments:
-              - name: libraryName
-                type: string
-                desc: Library name to search for and retrieve a Context7-compatible library ID.
+        readme: https://desktop.docker.com/mcp/catalog/v3/readme/context7.md
+        remote:
+          url: https://mcp.context7.com/mcp
+          transport_type: streamable-http
+          headers:
+            CONTEXT7_API_KEY: ${CONTEXT7_API_KEY}
+        secrets:
+          - name: context7.api_key
+            env: CONTEXT7_API_KEY
         metadata:
-          pulls: 442401
-          stars: 23
-          githubStars: 55846
-          category: devops
+          category: documentation
           tags:
-            - context7
-            - devops
-          license: MIT License
-          owner: upstash
+            - documentation
+            - developer-tools
+            - code-examples
+            - remote
+          license: Apache License 2.0
+          owner: docker
   - type: image
     secrets: default
-    image: ghcr.io/github/github-mcp-server@sha256:e3816a476a977cfb836e7d221510011436c654d11861db66ecfd826601aba6a4
+    tools:
+      - get_commit
+      - get_file_contents
+      - get_label
+      - get_latest_release
+      - get_me
+      - get_release_by_tag
+      - get_tag
+      - get_team_members
+      - get_teams
+      - issue_read
+      - list_branches
+      - list_commits
+      - list_issue_fields
+      - list_issues
+      - list_issue_types
+      - list_pull_requests
+      - list_releases
+      - list_repository_collaborators
+      - list_tags
+      - pull_request_read
+      - search_code
+      - search_commits
+      - search_issues
+      - search_pull_requests
+      - search_repositories
+      - search_users
+      - ui_get
+    image: ghcr.io/github/github-mcp-server@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6
     catalog_ref: mcp/docker-mcp-catalog:latest
     snapshot:
       server:
         name: github-official
         type: server
-        image: ghcr.io/github/github-mcp-server@sha256:e3816a476a977cfb836e7d221510011436c654d11861db66ecfd826601aba6a4
+        image: ghcr.io/github/github-mcp-server@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6
         description: Official GitHub MCP Server, by GitHub. Provides seamless integration with GitHub APIs, enabling advanced automation and interaction capabilities for developers and tools.
         title: GitHub Official
         icon: https://avatars.githubusercontent.com/u/9919?s=200&v=4
-        readme: http://desktop.docker.com/mcp/catalog/v3/readme/github-official.md
+        readme: https://desktop.docker.com/mcp/catalog/v3/readme/github-official.md
         remote: {}
         oauth:
           providers:
@@ -1647,7 +1638,7 @@ servers:
             annotations:
               title: Update pull request branch
         metadata:
-          githubStars: 30063
+          githubStars: 34910
           category: devops
           tags:
             - github
@@ -1656,1187 +1647,95 @@ servers:
           owner: github
   - type: image
     secrets: default
-    image: mcp/playwright@sha256:8771dc4666e7c11440bfc6a0c6b00480e9a15b8891b45f29a52d7d995f8d1492
-    catalog_ref: mcp/docker-mcp-catalog:latest
+    tools:
+      - browser_click
+      - browser_close
+      - browser_console_messages
+      - browser_drag
+      - browser_evaluate
+      - browser_fill_form
+      - browser_handle_dialog
+      - browser_hover
+      - browser_navigate
+      - browser_navigate_back
+      - browser_network_request
+      - browser_network_requests
+      - browser_press_key
+      - browser_resize
+      - browser_select_option
+      - browser_snapshot
+      - browser_tabs
+      - browser_take_screenshot
+      - browser_type
+      - browser_wait_for
+    image: mcr.microsoft.com/playwright/mcp:latest@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
     snapshot:
       server:
         name: playwright
         type: server
-        image: mcp/playwright@sha256:8771dc4666e7c11440bfc6a0c6b00480e9a15b8891b45f29a52d7d995f8d1492
+        image: mcr.microsoft.com/playwright/mcp:latest@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
         description: Playwright MCP server.
         title: Playwright
         icon: https://avatars.githubusercontent.com/u/6154722?v=4
         readme: https://desktop.docker.com/mcp/catalog/v3/readme/playwright.md
         longLived: true
         remote: {}
-        tools:
-          - name: browser_click
-            description: Perform click on a web page
-            arguments:
-              - name: target
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-              - name: button
-                type: string
-                desc: Button to click, defaults to left
-                optional: true
-              - name: doubleClick
-                type: boolean
-                desc: Whether to perform a double click instead of a single click
-                optional: true
-              - name: element
-                type: string
-                desc: Human-readable element description used to obtain permission to interact with the element
-                optional: true
-              - name: modifiers
-                type: array
-                items:
-                  type: string
-                desc: Modifier keys to press
-                optional: true
-            annotations:
-              title: Click
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_close
-            description: Close the page
-            arguments: []
-            annotations:
-              title: Close browser
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_console_messages
-            description: Returns all console messages
-            arguments:
-              - name: level
-                type: string
-                desc: Level of the console messages to return. Each level includes the messages of more severe levels. Defaults to "info".
-              - name: all
-                type: boolean
-                desc: Return all console messages since the beginning of the session, not just since the last navigation. Defaults to false.
-                optional: true
-              - name: filename
-                type: string
-                desc: Filename to save the console messages to. If not provided, messages are returned as text.
-                optional: true
-            annotations:
-              title: Get console messages
-              readOnlyHint: true
-              destructiveHint: false
-              openWorldHint: true
-          - name: browser_drag
-            description: Perform drag and drop between two elements
-            arguments:
-              - name: endTarget
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-              - name: startTarget
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-              - name: endElement
-                type: string
-                desc: Human-readable target element description used to obtain the permission to interact with the element
-                optional: true
-              - name: startElement
-                type: string
-                desc: Human-readable source element description used to obtain the permission to interact with the element
-                optional: true
-            annotations:
-              title: Drag mouse
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_drop
-            description: Drop files or MIME-typed data onto an element, as if dragged from outside the page. At least one of "paths" or "data" must be provided.
-            arguments:
-              - name: target
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-              - name: data
-                type: object
-                desc: 'Data to drop, as a map of MIME type to string value (e.g. {"text/plain": "hello", "text/uri-list": "https://example.com"}).'
-                optional: true
-              - name: element
-                type: string
-                desc: Human-readable element description used to obtain permission to interact with the element
-                optional: true
-              - name: paths
-                type: array
-                items:
-                  type: string
-                desc: Absolute paths to files to drop onto the element.
-                optional: true
-            annotations:
-              title: Drop files or data onto an element
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_evaluate
-            description: Evaluate JavaScript expression on page or element
-            arguments:
-              - name: function
-                type: string
-                desc: () => { /* code */ } or (element) => { /* code */ } when element is provided
-              - name: element
-                type: string
-                desc: Human-readable element description used to obtain permission to interact with the element
-                optional: true
-              - name: filename
-                type: string
-                desc: Filename to save the result to. If not provided, result is returned as text.
-                optional: true
-              - name: target
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-                optional: true
-            annotations:
-              title: Evaluate JavaScript
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_file_upload
-            description: Upload one or multiple files
-            arguments:
-              - name: paths
-                type: array
-                items:
-                  type: string
-                desc: The absolute paths to the files to upload. Can be single file or multiple files. If omitted, file chooser is cancelled.
-                optional: true
-            annotations:
-              title: Upload files
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_fill_form
-            description: Fill multiple form fields
-            arguments:
-              - name: fields
-                type: array
-                items:
-                  type: object
-                desc: Fields to fill in
-            annotations:
-              title: Fill form
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_handle_dialog
-            description: Handle a dialog
-            arguments:
-              - name: accept
-                type: boolean
-                desc: Whether to accept the dialog.
-              - name: promptText
-                type: string
-                desc: The text of the prompt in case of a prompt dialog.
-                optional: true
-            annotations:
-              title: Handle a dialog
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_hover
-            description: Hover over element on page
-            arguments:
-              - name: target
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-              - name: element
-                type: string
-                desc: Human-readable element description used to obtain permission to interact with the element
-                optional: true
-            annotations:
-              title: Hover mouse
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_navigate
-            description: Navigate to a URL
-            arguments:
-              - name: url
-                type: string
-                desc: The URL to navigate to
-            annotations:
-              title: Navigate to a URL
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_navigate_back
-            description: Go back to the previous page in the history
-            arguments: []
-            annotations:
-              title: Go back
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_network_request
-            description: Returns full details (headers and body) of a single network request, or a single part if `part` is set. Use the number from browser_network_requests.
-            arguments:
-              - name: index
-                type: integer
-                desc: 1-based index of the request, as printed by browser_network_requests.
-              - name: filename
-                type: string
-                desc: Filename to save the result to. If not provided, output is returned as text.
-                optional: true
-              - name: part
-                type: string
-                desc: Return only this part of the request. Omit to return full details.
-                optional: true
-            annotations:
-              title: Show network request details
-              readOnlyHint: true
-              destructiveHint: false
-              openWorldHint: true
-          - name: browser_network_requests
-            description: Returns a numbered list of network requests since loading the page. Use browser_network_request with the number to get full details.
-            arguments:
-              - name: static
-                type: boolean
-                desc: Whether to include successful static resources like images, fonts, scripts, etc. Defaults to false.
-              - name: filename
-                type: string
-                desc: Filename to save the network requests to. If not provided, requests are returned as text.
-                optional: true
-              - name: filter
-                type: string
-                desc: Only return requests whose URL matches this regexp (e.g. "/api/.*user").
-                optional: true
-            annotations:
-              title: List network requests
-              readOnlyHint: true
-              destructiveHint: false
-              openWorldHint: true
-          - name: browser_press_key
-            description: Press a key on the keyboard
-            arguments:
-              - name: key
-                type: string
-                desc: Name of the key to press or a character to generate, such as `ArrowLeft` or `a`
-            annotations:
-              title: Press a key
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_resize
-            description: Resize the browser window
-            arguments:
-              - name: height
-                type: number
-                desc: Height of the browser window
-              - name: width
-                type: number
-                desc: Width of the browser window
-            annotations:
-              title: Resize browser window
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_run_code_unsafe
-            description: 'Run a Playwright code snippet. Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent.'
-            arguments:
-              - name: code
-                type: string
-                desc: 'A JavaScript function containing Playwright code to execute. It will be invoked with a single argument, page, which you can use for any page interaction. For example: `async (page) => { await page.getByRole(''button'', { name: ''Submit'' }).click(); return await page.title(); }`'
-                optional: true
-              - name: filename
-                type: string
-                desc: Load code from the specified file. If both code and filename are provided, code will be ignored.
-                optional: true
-            annotations:
-              title: Run Playwright code (unsafe)
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_select_option
-            description: Select an option in a dropdown
-            arguments:
-              - name: target
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-              - name: values
-                type: array
-                items:
-                  type: string
-                desc: Array of values to select in the dropdown. This can be a single value or multiple values.
-              - name: element
-                type: string
-                desc: Human-readable element description used to obtain permission to interact with the element
-                optional: true
-            annotations:
-              title: Select option
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_snapshot
-            description: Capture accessibility snapshot of the current page, this is better than screenshot
-            arguments:
-              - name: boxes
-                type: boolean
-                desc: Include each element's bounding box as [box=x,y,width,height] in the snapshot. Coordinates are viewport-relative, in CSS pixels (Element.getBoundingClientRect)
-                optional: true
-              - name: depth
-                type: number
-                desc: Limit the depth of the snapshot tree
-                optional: true
-              - name: filename
-                type: string
-                desc: Save snapshot to markdown file instead of returning it in the response.
-                optional: true
-              - name: target
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-                optional: true
-            annotations:
-              title: Page snapshot
-              readOnlyHint: true
-              destructiveHint: false
-              openWorldHint: true
-          - name: browser_tabs
-            description: List, create, close, or select a browser tab.
-            arguments:
-              - name: action
-                type: string
-                desc: Operation to perform
-              - name: index
-                type: number
-                desc: Tab index, used for close/select. If omitted for close, current tab is closed.
-                optional: true
-              - name: url
-                type: string
-                desc: URL to navigate to in the new tab, used for new.
-                optional: true
-            annotations:
-              title: Manage tabs
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_take_screenshot
-            description: Take a screenshot of the current page. You can't perform actions based on the screenshot, use browser_snapshot for actions.
-            arguments:
-              - name: type
-                type: string
-                desc: Image format for the screenshot. Default is png.
-              - name: element
-                type: string
-                desc: Human-readable element description used to obtain permission to interact with the element
-                optional: true
-              - name: filename
-                type: string
-                desc: File name to save the screenshot to. Defaults to `page-{timestamp}.{png|jpeg}` if not specified. Prefer relative file names to stay within the output directory.
-                optional: true
-              - name: fullPage
-                type: boolean
-                desc: When true, takes a screenshot of the full scrollable page, instead of the currently visible viewport. Cannot be used with element screenshots.
-                optional: true
-              - name: target
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-                optional: true
-            annotations:
-              title: Take a screenshot
-              readOnlyHint: true
-              destructiveHint: false
-              openWorldHint: true
-          - name: browser_type
-            description: Type text into editable element
-            arguments:
-              - name: target
-                type: string
-                desc: Exact target element reference from the page snapshot, or a unique element selector
-              - name: text
-                type: string
-                desc: Text to type into the element
-              - name: element
-                type: string
-                desc: Human-readable element description used to obtain permission to interact with the element
-                optional: true
-              - name: slowly
-                type: boolean
-                desc: Whether to type one character at a time. Useful for triggering key handlers in the page. By default entire text is filled in at once.
-                optional: true
-              - name: submit
-                type: boolean
-                desc: Whether to submit entered text (press Enter after)
-                optional: true
-            annotations:
-              title: Type text
-              readOnlyHint: false
-              destructiveHint: true
-              openWorldHint: true
-          - name: browser_wait_for
-            description: Wait for text to appear or disappear or a specified time to pass
-            arguments:
-              - name: text
-                type: string
-                desc: The text to wait for
-                optional: true
-              - name: textGone
-                type: string
-                desc: The text to wait for to disappear
-                optional: true
-              - name: time
-                type: number
-                desc: The time to wait in seconds
-                optional: true
-            annotations:
-              title: Wait for
-              readOnlyHint: true
-              destructiveHint: false
-              openWorldHint: true
-        metadata:
-          pulls: 2155965
-          stars: 39
-          githubStars: 37190
-          category: devops
-          tags:
-            - playwright
-            - devops
-          license: Apache License 2.0
-          owner: microsoft
-  - type: image
-    secrets: default
-    image: node:24-bookworm-slim
-    catalog_ref: mcp/modelcontextprotocol.io:latest
-    snapshot:
-      server:
-        name: io-github-SylphxAI-pdf-reader-mcp
-        type: server
-        image: node:24-bookworm-slim
-        description: Evidence-first PDF MCP. Agent Document Twin with citeable page+bbox evidence.
-        title: PDF Reader MCP
-        longLived: true
-        remote: {}
-        command:
-          - npx
-          - --yes
-          - '@sylphx/pdf-reader-mcp@4.1.2'
+        env:
+          - name: PLAYWRIGHT_MCP_OUTPUT_DIR
+            value: /mnt/mcp-downloads/playwright
+          - name: PLAYWRIGHT_MCP_FILE_PATHS
+            value: absolute
+          - name: PLAYWRIGHT_MCP_BLOCKED_ORIGINS
+            value: http://172.17.0.1:*;https://172.17.0.1:*;http://localhost:*;https://localhost:*;http://127.0.0.1:*;https://127.0.0.1:*;http://host.docker.internal:*;https://host.docker.internal:*;http://host.openshell.internal:*;https://host.openshell.internal:*
         volumes:
-          - docker-mcp-npm-cache-io-github-SylphxAI-pdf-reader-mcp:/root/.npm
-        metadata:
-          tags:
-            - community
-          registryUrl: https://registry.modelcontextprotocol.io/v0/servers/io.github.SylphxAI%2Fpdf-reader-mcp/versions/4.1.2
+          - docker-mcp-downloads:/mnt/mcp-downloads
   - type: image
     secrets: default
-    image: mcr.microsoft.com/playwright:v1.62.1-noble
-    catalog_ref: mcp/modelcontextprotocol.io:latest
-    snapshot:
-      server:
-        name: io-github-ChromeDevTools-chrome-devtools-mcp
-        type: server
-        image: mcr.microsoft.com/playwright:v1.62.1-noble
-        description: MCP server for Chrome DevTools
-        title: Chrome DevTools MCP
-        longLived: true
-        remote: {}
-        command:
-          - sh
-          - -c
-          - exec npx --yes chrome-devtools-mcp@1.9.0 --executablePath=$(find /ms-playwright -type f -name chrome | head -1) --headless --chromeArg=--no-sandbox --chromeArg=--disable-dev-shm-usage --userDataDir=/tmp/chrome-prof --no-usage-statistics
-        volumes:
-          - docker-mcp-npm-cache-io-github-ChromeDevTools-chrome-devtools-mcp:/root/.npm
-          - docker-mcp-chrome-devtools-profile:/tmp/chrome-prof
-        metadata:
-          tags:
-            - community
-          registryUrl: https://registry.modelcontextprotocol.io/v0/servers/io.github.ChromeDevTools%2Fchrome-devtools-mcp/versions/1.9.0
-  - type: image
-    secrets: default
-    image: mcp/paper-search@sha256:19d0af269a5531403fbb042aad8277d1a9ec2315c972769c7ca8efb3a76eca34
-    catalog_ref: mcp/docker-mcp-catalog:latest
+    tools:
+      - get_crossref_paper_by_doi
+      - read_arxiv_paper
+      - read_biorxiv_paper
+      - read_crossref_paper
+      - read_doaj_paper
+      - read_hal_paper
+      - read_iacr_paper
+      - read_medrxiv_paper
+      - read_openaire_paper
+      - read_openalex_paper
+      - read_pubmed_paper
+      - read_zenodo_paper
+      - search_arxiv
+      - search_biorxiv
+      - search_core
+      - search_crossref
+      - search_doaj
+      - search_europepmc
+      - search_iacr
+      - search_medrxiv
+      - search_openaire
+      - search_openalex
+      - search_papers
+      - search_pmc
+      - search_pubmed
+    image: mcp/paper-search:latest@sha256:19d0af269a5531403fbb042aad8277d1a9ec2315c972769c7ca8efb3a76eca34
     snapshot:
       server:
         name: paper-search
         type: server
-        image: mcp/paper-search@sha256:19d0af269a5531403fbb042aad8277d1a9ec2315c972769c7ca8efb3a76eca34
+        image: mcp/paper-search:latest@sha256:19d0af269a5531403fbb042aad8277d1a9ec2315c972769c7ca8efb3a76eca34
         description: MCP, CLI, Skills for searching and downloading academic papers from multiple sources like arXiv, PubMed, bioRxiv, etc.
         title: Paper Search
         icon: https://avatars.githubusercontent.com/u/197887910?v=4
         readme: https://desktop.docker.com/mcp/catalog/v3/readme/paper-search.md
         remote: {}
-        tools:
-          - name: download_arxiv
-            description: Download PDF of an arXiv paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: arXiv paper ID (e.g., '2106.12345').
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_base
-            description: Download PDF for a paper from BASE.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: BASE paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_biorxiv
-            description: Download PDF of a bioRxiv paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: bioRxiv DOI.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_citeseerx
-            description: Download PDF for a paper from CiteSeerX.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: CiteSeerX paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_crossref
-            description: Attempt to download PDF of a CrossRef paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: CrossRef DOI (e.g., '10.1038/nature12373').
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_dblp
-            description: |-
-              Download PDF for a paper from dblp.
-
-                  Note: dblp doesn't provide direct PDF access.
-                  This function returns an informative message.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: dblp paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_doaj
-            description: Download PDF for a paper from DOAJ.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: DOAJ paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_hal
-            description: Download PDF for a paper from HAL.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: HAL paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_iacr
-            description: Download PDF of an IACR ePrint paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: IACR paper ID (e.g., '2009/101').
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_medrxiv
-            description: Download PDF of a medRxiv paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: medRxiv DOI.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_openaire
-            description: Download PDF for a paper from OpenAIRE.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: OpenAIRE paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_openalex
-            description: Download PDF for a paper from OpenAlex.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: OpenAlex paper ID.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_pubmed
-            description: Attempt to download PDF of a PubMed paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: PubMed ID (PMID).
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_scihub
-            description: Download paper PDF via Sci-Hub (optional fallback connector).
-            arguments:
-              - name: identifier
-                type: string
-                desc: DOI, title, PMID, or paper URL.
-              - name: base_url
-                type: string
-                desc: Sci-Hub mirror URL.
-                optional: true
-              - name: save_path
-                type: string
-                desc: Directory to save the PDF.
-                optional: true
-          - name: download_semantic
-            description: Download PDF of a Semantic Scholar paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: 'Semantic Scholar paper ID, Paper identifier in one of the following formats:'
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: download_ssrn
-            description: |-
-              Download PDF for a paper from SSRN.
-
-                  Note: SSRN connector is metadata-only and download is not supported.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: SSRN paper identifier.
-              - name: save_path
-                type: string
-                desc: Directory to save the PDF (unused).
-                optional: true
-          - name: download_with_fallback
-            description: Try source-native download, OA repositories, Unpaywall, then optional Sci-Hub.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: Source-native paper identifier.
-              - name: source
-                type: string
-                desc: Source name (arxiv, biorxiv, medrxiv, iacr, semantic, crossref, pubmed, pmc, core, europepmc, citeseerx, doaj, base, zenodo, hal, ssrn).
-              - name: doi
-                type: string
-                desc: Optional DOI used for repository/unpaywall/Sci-Hub fallback.
-                optional: true
-              - name: save_path
-                type: string
-                desc: Directory to save downloaded files.
-                optional: true
-              - name: scihub_base_url
-                type: string
-                desc: Sci-Hub mirror URL for fallback.
-                optional: true
-              - name: title
-                type: string
-                desc: Optional title used for repository/Sci-Hub fallback when DOI is unavailable.
-                optional: true
-              - name: use_scihub
-                type: boolean
-                desc: Whether to fallback to Sci-Hub after OA attempts fail.
-                optional: true
-          - name: download_zenodo
-            description: Download PDF for a paper from Zenodo.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: Zenodo paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory to save the PDF (default: ''./downloads'').'
-                optional: true
-          - name: get_crossref_paper_by_doi
-            description: Get a specific paper from CrossRef by its DOI.
-            arguments:
-              - name: doi
-                type: string
-                desc: Digital Object Identifier (e.g., '10.1038/nature12373').
-          - name: read_arxiv_paper
-            description: Read and extract text content from an arXiv paper PDF.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: arXiv paper ID (e.g., '2106.12345').
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_base_paper
-            description: Read and extract text content from a BASE paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: BASE paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_biorxiv_paper
-            description: Read and extract text content from a bioRxiv paper PDF.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: bioRxiv DOI.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_citeseerx_paper
-            description: Read and extract text content from a CiteSeerX paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: CiteSeerX paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_crossref_paper
-            description: Attempt to read and extract text content from a CrossRef paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: CrossRef DOI (e.g., '10.1038/nature12373').
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_dblp_paper
-            description: |-
-              Attempt to read and extract text content from a dblp paper.
-
-                  Note: dblp doesn't provide direct paper content access.
-                  This function returns an informative message.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: dblp paper identifier.
-              - name: save_path
-                type: string
-                desc: Directory where the PDF would be saved (unused).
-                optional: true
-          - name: read_doaj_paper
-            description: Read and extract text content from a DOAJ paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: DOAJ paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_hal_paper
-            description: Read and extract text content from a HAL paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: HAL paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_iacr_paper
-            description: Read and extract text content from an IACR ePrint paper PDF.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: IACR paper ID (e.g., '2009/101').
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_medrxiv_paper
-            description: Read and extract text content from a medRxiv paper PDF.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: medRxiv DOI.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_openaire_paper
-            description: Attempt to read and extract text content from an OpenAIRE paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: OpenAIRE paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_openalex_paper
-            description: Attempt to read and extract text content from an OpenAlex paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: OpenAlex paper ID.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_pubmed_paper
-            description: Read and extract text content from a PubMed paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: PubMed ID (PMID).
-              - name: save_path
-                type: string
-                desc: Directory where the PDF would be saved (unused).
-                optional: true
-          - name: read_semantic_paper
-            description: Read and extract text content from a Semantic Scholar paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: 'Semantic Scholar paper ID, Paper identifier in one of the following formats:'
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: read_ssrn_paper
-            description: |-
-              Read paper content from SSRN.
-
-                  Note: SSRN connector is metadata-only and read is not supported.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: SSRN paper identifier.
-              - name: save_path
-                type: string
-                desc: Directory where the PDF is/will be saved (unused).
-                optional: true
-          - name: read_zenodo_paper
-            description: Read and extract text content from a Zenodo paper.
-            arguments:
-              - name: paper_id
-                type: string
-                desc: Zenodo paper identifier.
-              - name: save_path
-                type: string
-                desc: 'Directory where the PDF is/will be saved (default: ''./downloads'').'
-                optional: true
-          - name: search_arxiv
-            description: Search academic papers from arXiv.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-              - name: sort_by
-                type: string
-                desc: 'Sort criterion — ''relevance'', ''submittedDate'', or ''lastUpdatedDate'' (default: ''relevance'').'
-                optional: true
-              - name: sort_order
-                type: string
-                desc: 'Sort direction — ''descending'' or ''ascending'' (default: ''descending'').'
-                optional: true
-          - name: search_base
-            description: Search academic papers from BASE (Bielefeld Academic Search Engine).
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_biorxiv
-            description: |-
-              Search academic papers from bioRxiv.
-
-                  Note: bioRxiv API filters by category name within the last 30 days, not full-text
-                  keyword search. Use a category keyword such as 'bioinformatics', 'neuroscience',
-                  'cell biology', etc.
-            arguments:
-              - name: query
-                type: string
-                desc: Category name to filter by (e.g., 'bioinformatics', 'neuroscience').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_citeseerx
-            description: Search academic papers from CiteSeerX digital library.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_core
-            description: Search academic papers from CORE.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_crossref
-            description: "Search academic papers from CrossRef database.\n\n    CrossRef is a scholarly infrastructure organization that provides \n    persistent identifiers (DOIs) for scholarly content and metadata.\n    It's one of the largest citation databases covering millions of \n    academic papers, journals, books, and other scholarly content."
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning', 'climate change').
-              - name: filter
-                type: string
-                desc: CrossRef filter string (e.g., 'has-full-text:true,from-pub-date:2020').
-                optional: true
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10, max: 1000).'
-                optional: true
-              - name: order
-                type: string
-                desc: Sort order ('asc' or 'desc').
-                optional: true
-              - name: sort
-                type: string
-                desc: Sort field ('relevance', 'published', 'updated', 'deposited', etc.).
-                optional: true
-          - name: search_dblp
-            description: Search academic papers from dblp computer science bibliography.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_doaj
-            description: Search academic papers from DOAJ (Directory of Open Access Journals).
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_europepmc
-            description: Search academic papers from Europe PMC.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_google_scholar
-            description: Search academic papers from Google Scholar.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_hal
-            description: Search academic papers from HAL open archive.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_iacr
-            description: Search academic papers from IACR ePrint Archive.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'cryptography', 'secret sharing').
-              - name: fetch_details
-                type: boolean
-                desc: 'Whether to fetch detailed information for each paper (default: True).'
-                optional: true
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_medrxiv
-            description: |-
-              Search academic papers from medRxiv.
-
-                  Note: medRxiv API filters by category name within the last 30 days, not full-text
-                  keyword search. Use a category keyword such as 'infectious_diseases',
-                  'cardiovascular_medicine', 'oncology', etc.
-            arguments:
-              - name: query
-                type: string
-                desc: Category name to filter by (e.g., 'infectious_diseases', 'oncology').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_openaire
-            description: Search academic papers from OpenAIRE European Open Access infrastructure.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_openalex
-            description: Search academic papers from OpenAlex.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_papers
-            description: Unified top-level search across all configured academic platforms.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string.
-              - name: max_results_per_source
-                type: integer
-                desc: Max results to fetch from each selected source.
-                optional: true
-              - name: sources
-                type: string
-                desc: Comma-separated source names or 'all'.
-                optional: true
-              - name: year
-                type: string
-                desc: Optional year filter for Semantic Scholar only.
-                optional: true
-          - name: search_pmc
-            description: Search academic papers from PubMed Central (PMC).
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_pubmed
-            description: Search academic papers from PubMed.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-              - name: sort
-                type: string
-                desc: 'Sort order — ''relevance'' or ''pub_date'' (default: ''relevance'').'
-                optional: true
-          - name: search_semantic
-            description: Search academic papers from Semantic Scholar.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-              - name: year
-                type: string
-                desc: Optional year filter (e.g., '2019', '2016-2020', '2010-', '-2015').
-                optional: true
-          - name: search_ssrn
-            description: |-
-              Search metadata records from SSRN.
-
-                  Note: SSRN connector is metadata-only and does not support direct PDF download.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-          - name: search_unpaywall
-            description: |-
-              Lookup a DOI via Unpaywall and return OA metadata.
-
-                  Unpaywall is DOI-centric and does not support generic keyword search.
-                  This tool extracts the first DOI from `query` and returns at most one record.
-            arguments:
-              - name: query
-                type: string
-                desc: DOI string or text containing a DOI.
-              - name: max_results
-                type: integer
-                desc: Kept for API consistency; Unpaywall returns max 1 record.
-                optional: true
-          - name: search_zenodo
-            description: Search academic papers from Zenodo open repository.
-            arguments:
-              - name: query
-                type: string
-                desc: Search query string (e.g., 'machine learning').
-              - name: max_results
-                type: integer
-                desc: 'Maximum number of papers to return (default: 10).'
-                optional: true
-        metadata:
-          pulls: 43712
-          stars: 5
-          githubStars: 2649
-          category: search
-          tags:
-            - academic
-            - search
-          license: MIT License
-          owner: openags
   - type: image
     secrets: default
-    image: ghcr.io/astral-sh/uv:python3.14-trixie-slim
+    image: ghcr.io/astral-sh/uv:0.13.10-python3.14-trixie-slim@sha256:b093dbbd7963c765325ecdf866d42915f5327e135569f9dae9c77cac63559bf2
     snapshot:
       server:
         name: penpot
         type: server
-        image: ghcr.io/astral-sh/uv:python3.14-trixie-slim
+        image: ghcr.io/astral-sh/uv:0.13.10-python3.14-trixie-slim@sha256:b093dbbd7963c765325ecdf866d42915f5327e135569f9dae9c77cac63559bf2
         description: Bridge to a remote Penpot MCP streamable-http endpoint via mcp-proxy.
         title: Penpot
         longLived: true
@@ -2846,18 +1745,112 @@ servers:
             env: PENPOT_HOST
           - name: penpot.user_token
             env: PENPOT_USER_TOKEN
-        env:
-          - name: UV_PYTHON_DOWNLOADS
-            value: '0'
         command:
           - sh
           - -c
-          - exec uvx mcp-proxy --transport streamablehttp -H Authorization "Bearer $(printenv PENPOT_USER_TOKEN)" "$(printenv PENPOT_HOST)/mcp/stream?userToken=$(printenv PENPOT_USER_TOKEN)"
+          - |
+            exec /opt/penpot/.venv/bin/mcp-proxy --transport streamablehttp \
+              -H Authorization "Bearer $(printenv PENPOT_USER_TOKEN)" \
+              "$(printenv PENPOT_HOST)/mcp/stream?userToken=$(printenv PENPOT_USER_TOKEN)"
         volumes:
-          - docker-mcp-uv-cache-penpot:/root/.cache/uv
-          - docker-mcp-uv-tools-penpot:/root/.local/share/uv
+          - docker-mcp-venv-penpot:/opt/penpot:ro
         extraHosts:
           - host.docker.internal:host-gateway
+  - type: image
+    secrets: default
+    image: ghcr.io/sylphxai/anymd:8.5.19@sha256:9928810850b66b417af6e5f835a20db9adcfdaf6cc618c962c842085e656b523
+    snapshot:
+      server:
+        name: anymd
+        type: server
+        image: ghcr.io/sylphxai/anymd:8.5.19@sha256:9928810850b66b417af6e5f835a20db9adcfdaf6cc618c962c842085e656b523
+        description: Any file to Markdown for AI agents (PDF, Word, PowerPoint, Excel, EPUB, HTML, images, audio, video). Local Rust MCP server, no API key.
+        title: anymd
+        longLived: true
+        remote: {}
+        command:
+          - mcp
+          - --allow-dir=/data
+          - --allow-dir=/mnt/mcp-downloads
+        volumes:
+          - docker-mcp-downloads:/data:ro
+          - docker-mcp-downloads:/mnt/mcp-downloads:ro
+  - type: image
+    secrets: default
+    tools:
+      - click
+      - close_page
+      - drag
+      - emulate
+      - evaluate_script
+      - fill
+      - fill_form
+      - get_console_message
+      - get_network_request
+      - handle_dialog
+      - hover
+      - lighthouse_audit
+      - list_console_messages
+      - list_network_requests
+      - list_pages
+      - navigate_page
+      - new_page
+      - performance_analyze_insight
+      - performance_start_trace
+      - performance_stop_trace
+      - press_key
+      - resize_page
+      - select_page
+      - take_heapsnapshot
+      - take_screenshot
+      - take_snapshot
+      - type_text
+      - wait_for
+    image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    snapshot:
+      server:
+        name: chrome-devtools
+        type: server
+        image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+        description: MCP server for Chrome DevTools
+        title: Chrome DevTools MCP
+        longLived: true
+        remote: {}
+        env:
+          - name: TMPDIR
+            value: /mnt/mcp-downloads/.chrome-devtools-tmp
+          - name: NODE_DISABLE_COMPILE_CACHE
+            value: '1'
+          - name: CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY
+            value: '1'
+        command:
+          - sh
+          - -c
+          - |
+            rm -f /home/pwuser/chrome-prof/SingletonLock /home/pwuser/chrome-prof/SingletonCookie
+            rm -f /home/pwuser/chrome-prof/SingletonSocket
+            rm -rf /mnt/mcp-downloads/.chrome-devtools-tmp
+            mkdir -p /mnt/mcp-downloads/.chrome-devtools-tmp
+            cd /mnt/mcp-downloads
+            exec /opt/mcp/node_modules/.bin/chrome-devtools-mcp \
+              --workspace=/mnt/mcp-downloads \
+              --executablePath=$(find /ms-playwright -type f -name chrome | head -1) \
+              --headless \
+              --chromeArg=--no-sandbox \
+              --chromeArg=--disable-dev-shm-usage \
+              --userDataDir=/home/pwuser/chrome-prof \
+              --no-usage-statistics \
+              --fileNavigations=false \
+              --blockedUrlPattern='*://172.17.0.1:*/*' \
+              --blockedUrlPattern='*://host.docker.internal:*/*' \
+              --blockedUrlPattern='*://host.openshell.internal:*/*' \
+              --blockedUrlPattern='*://localhost:*/*' \
+              --blockedUrlPattern='*://127.0.0.1:*/*'
+        volumes:
+          - docker-mcp-chrome-devtools-home:/home/pwuser
+          - docker-mcp-downloads:/mnt/mcp-downloads
+          - docker-mcp-npm-chrome-devtools:/opt/mcp:ro
+        user: 1000:1000
 secrets:
   default:
     provider: docker-desktop-store

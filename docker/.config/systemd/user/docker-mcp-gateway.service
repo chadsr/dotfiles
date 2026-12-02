@@ -1,0 +1,19 @@
+[Unit]
+Description=docker mcp gateway (docker0-bound)
+Requires=docker-secrets-engine-shim.service
+After=docker-secrets-engine-shim.service
+BindsTo=docker-mcp-gateway-proxy.service
+# Each start runs the chown container: five starts in ten minutes at most.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+ExecStart=%h/.local/bin/docker-mcp-gateway-run
+ExecStartPost=-/usr/bin/timeout --verbose 20 %h/.local/bin/docker-mcp-gateway-wait
+Restart=on-failure
+RestartSec=3
+# Exit 1 is both a clean stop and a crash: keep a stop clean, keep a crash restarting.
+SuccessExitStatus=1
+RestartForceExitStatus=1
+# 78 = no token: stay failed until the proxy starts again.
+RestartPreventExitStatus=78

@@ -1,0 +1,275 @@
+# Sandbox policy for OpenCode. A change makes the next `oc` recreate the sandbox.
+filesystem_policy:
+  include_workdir: true
+  # Mounted read-only by oc: the host's Docker MCP downloads.
+  read_only: [/bin, /usr, /lib, /etc, /app, /proc, /var/log, /dev/urandom, /mnt/mcp-downloads]
+  read_write: [/tmp, /dev/null]
+# Never run without the filesystem rules: fail to start instead.
+landlock:
+  compatibility: hard_requirement
+# The MCP gateway endpoint comes from the mcp-gateway profile: no rule for it here.
+network_policies:
+  sandbox_mcp:
+    name: Sandbox OpenCode egress
+    endpoints:
+      - host: models.opencode.ai
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # Plugin updates only.
+      - host: registry.npmjs.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+        allow_encoded_slash: true
+    binaries:
+      - path: /usr/local/bin/opencode
+  # mise downloads tools from GitHub releases, which redirect to *.githubusercontent.com.
+  mise:
+    name: Sandbox mise tool downloads
+    endpoints:
+      - host: mise-versions.jdx.dev
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # Signature check of the tools it downloads.
+      - host: tuf-repo-cdn.sigstore.dev
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: github.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: api.github.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: '*.githubusercontent.com'
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: pypi.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: files.pythonhosted.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # Tools mise installs through npm (prettier).
+      - host: registry.npmjs.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+        allow_encoded_slash: true
+      # go toolchains.
+      - host: dl.google.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # node toolchains: the musl builds that the image's mise-system.toml asks for.
+      # mise 2026.4.23 and later fetches them from unofficial-builds.nodejs.org instead: allow that after an upgrade.
+      - host: nodejs.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # rustup's installer, and the toolchains it fetches.
+      - host: sh.rustup.rs
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: static.rust-lang.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+    binaries:
+      - path: /usr/bin/mise
+  # npm, npx, pnpm and yarn run on node.
+  npm:
+    name: Sandbox npm, pnpm and yarn installs
+    endpoints:
+      - host: registry.npmjs.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        allow_encoded_slash: true
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: HEAD
+              path: /**
+          # The dependency audit npm posts after an install.
+          - allow:
+              method: POST
+              path: /-/npm/v1/security/advisories/bulk
+      # yarn's default registry: it only reads there.
+      - host: registry.yarnpkg.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+        allow_encoded_slash: true
+      - host: github.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # The tarball npm fetches for `owner/repo` and `github:` dependencies.
+      - host: codeload.github.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # The same for `gitlab:` dependencies.
+      - host: gitlab.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # The GitHub releases postinstall scripts download binaries from.
+      - host: '*.githubusercontent.com'
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+    binaries:
+      - path: /usr/bin/node
+      # A node that a repository's mise.toml installs instead.
+      - path: /sandbox/.local/share/mise/installs/node/*/bin/node
+  # uv installs from PyPI; the GitHub releases of the Pythons it manages come through the forges rule.
+  uv:
+    name: Sandbox uv installs
+    endpoints:
+      - host: pypi.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: files.pythonhosted.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: '*.githubusercontent.com'
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+    binaries:
+      - path: /usr/bin/uv
+      # A uv that a repository's mise.toml installs instead.
+      - path: /sandbox/.local/share/mise/installs/uv/*/*/uv
+      # A Python that a repository's mise.toml installs instead.
+      - path: /sandbox/.local/share/mise/installs/python/*/bin/python*
+  cargo:
+    name: Sandbox cargo downloads
+    endpoints:
+      # `cargo search` only; publishing is a PUT, which read-only denies.
+      - host: crates.io
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: index.crates.io
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: static.crates.io
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+    binaries:
+      - path: /usr/bin/cargo
+      # The cargo of a toolchain that mise installs through rustup.
+      - path: /sandbox/.rustup/toolchains/*/bin/cargo
+  # go fetches modules through proxy.golang.org, which relays the checksum database sum.golang.org.
+  go:
+    name: Sandbox go module downloads
+    endpoints:
+      - host: proxy.golang.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: sum.golang.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+    binaries:
+      # /usr/bin/go is a symlink to this.
+      - path: /usr/lib/go/bin/go
+      # A go that a repository's mise.toml installs instead.
+      - path: /sandbox/.local/share/mise/installs/go/*/bin/go
+  # Git reads from the public forges: for git itself (agents, and the git dependencies of npm, pnpm and uv),
+  # for cargo's in-process git fetches, and for the GitHub releases uv downloads its Pythons from. A fetch is a
+  # POST to git-upload-pack; git-receive-pack (push) stays denied.
+  forges:
+    name: Sandbox git fetches from public forges
+    endpoints:
+      - host: github.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**/git-upload-pack
+      - host: gitlab.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**/git-upload-pack
+      - host: codeberg.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**/git-upload-pack
+        # Forgejo's API takes a slash in a file path, so a create-file call can end in git-upload-pack.
+        deny_rules:
+          - method: POST
+            path: /api/**
+    binaries:
+      # The helper that connects for https remotes, whether git-remote-https or git-remote-http was asked for.
+      - path: /usr/libexec/git-core/git-remote-http
+      - path: /usr/bin/cargo
+      - path: /usr/bin/uv
+      # A uv that a repository's mise.toml installs instead.
+      - path: /sandbox/.local/share/mise/installs/uv/*/*/uv
+      # The cargo of a toolchain that mise installs through rustup.
+      - path: /sandbox/.rustup/toolchains/*/bin/cargo
+version: 1

@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Mock OpenShell CLI, only what oc calls. The sandbox filesystem is $OC_TEST_ROOT; a sandbox exists while
+# $OC_TEST_SBOX/<name> does, a provider while $OC_TEST_SBOX/provider-<id> does.
+set -euo pipefail
+root="${OC_TEST_ROOT:?}"
+sbox="${OC_TEST_SBOX:?}"
+
+not_found() {
+  echo "Error:   × code: 'Some requested entity was not found', message: \"sandbox not found\"" >&2
+  exit 1
+}
+# /sandbox/... in the arguments becomes $root/...
+run() {
+  local -a args=()
+  local a
+  for a in "$@"; do
+    a="${a//\/sandbox\//$root/}"
+    [[ "$a" == /sandbox ]] && a="$root"
+    args+=("$a")
+  done
+  "${args[@]}"
+}
+
+cmd=$1 sub=$2
+shift 2
+printf 'openshell %s %s %s\n' "$cmd" "$sub" "${1:-}" >>"$MOCK_LOG"
+
+case "$cmd $sub" in
+"sandbox get")
+  [[ -n "${MOCK_SANDBOX_GET_FAIL:-}" ]] && {
+    echo "$MOCK_SANDBOX_GET_FAIL" >&2
+    exit 1
+  }
+  [[ -e "$sbox/$1" ]] || not_found
+  phase=Ready
+  # With MOCK_SANDBOX_START_FAIL set, the sandbox is stopped and does not start.
+  [[ -z "${MOCK_SANDBOX_START_FAIL:-}" ]] || phase=Stopped
+  echo "Name: $1"
+  echo "Phase: $phase"
+  ;;
+"provider get") [[ -e "$sbox/provider-$1" ]] ;;
+"sandbox stop") exit 0 ;;
+"sandbox start") [[ -z "${MOCK_SANDBOX_START_FAIL:-}" ]] || exit 1 ;;
+"sandbox delete")
+  rm -f -- "$sbox/$1"
+  rm -rf -- "$root"
+  mkdir -p -- "$root"
+  ;;
+"sandbox list") printf '%s\n' "${MOCK_SANDBOX_LIST:-}" ;;
+"sandbox create")
+  printf 'openshell %s %s %s\n' "$cmd" "$sub" "$*" >>"$MOCK_LOG"
+  while (($#)); do
+    if [[ "$1" == --name ]]; then
+      touch "$sbox/$2"
+      shift 2
+    else shift; fi
+  done
+  ;;
+"sandbox exec")
+  wd=()
+  while [[ "${1:-}" != -- ]]; do
+    case "$1" in
+    --workdir)
+      wd=("${2//\/sandbox\//$root/}")
+      shift 2
+      ;;
+    -*) shift ;;
+    *)
+      name=$1
+      shift
+      ;;
+    esac
+  done
+  shift
+  [[ -e "$sbox/$name" ]] || not_found
+  ((${#wd[@]})) && cd -- "${wd[0]}"
+  run "$@"
+  # With MOCK_SYNC_LINK set, a sandbox that snapped hands over a link to that file instead of its changes.
+  [[ -z "${MOCK_SYNC_LINK:-}" || "${5:-}" != snap ]] ||
+    ln -sfn -- "$MOCK_SYNC_LINK" "${6//\/sandbox\//$root/}/.oc-sync-out/changes"
+  ;;
+"sandbox upload")
+  local_=$(readlink -f -- "$2")
+  dest="${3//\/sandbox\//$root/}"
+  if [[ -d "$local_" && "$local_" == "$PWD" ]]; then
+    # The project: its files without .git.
+    mkdir -p -- "$dest"
+    (cd -- "$local_" && tar --exclude=./.git -cf - .) | tar -C "$dest" -xf -
+  elif [[ -d "$local_" ]]; then
+    mkdir -p -- "$dest"
+    cp -r -- "$local_" "$dest/"
+  else
+    cp -- "$local_" "$dest/"
+  fi
+  ;;
+"sandbox download")
+  remote="${2//\/sandbox\//$root/}"
+  mkdir -p -- "${3%/*}"
+  cp -r -- "$remote" "$3"
+  ;;
+*)
+  echo "mock openshell: unsupported: $cmd $sub $*" >&2
+  exit 2
+  ;;
+esac

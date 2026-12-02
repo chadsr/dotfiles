@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Mock openspec CLI: `context --json` prints $MOCK_OPENSPEC_OUT and exits $MOCK_OPENSPEC_RC.
+set -euo pipefail
+
+printf 'openspec %s\n' "$*" >>"$MOCK_LOG"
+[[ "$*" == 'context --json' ]] || {
+  echo "mock openspec: unsupported: $*" >&2
+  exit 2
+}
+printf '%s' "${MOCK_OPENSPEC_OUT:-}"
+exit "${MOCK_OPENSPEC_RC:-0}"

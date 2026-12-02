@@ -28,7 +28,7 @@
     }
   },
   "mcp": {
-    "MCP_DOCKER": {
+    "MCP_GATEWAY": {
       "args": ["mcp", "gateway", "run", "--profile", "dev-tools"],
       "command": "docker",
       "type": "stdio"
