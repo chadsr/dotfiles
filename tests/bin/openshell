@@ -46,7 +46,9 @@ case "$cmd $sub" in
   rm -rf -- "$root"
   mkdir -p -- "$root"
   ;;
+"sandbox list") printf '%s\n' "${MOCK_SANDBOX_LIST:-}" ;;
 "sandbox create")
+  printf 'openshell %s %s\n' "$cmd" "$*" >>"$MOCK_LOG"
   while (($#)); do
     if [[ "$1" == --name ]]; then
       touch "$sbox/$2"

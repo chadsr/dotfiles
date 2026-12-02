@@ -15,7 +15,7 @@ DOWNLOADS_MOUNT="$(printf '{"docker":{"mounts":[{"type":"volume","source":"%s","
 # The sandbox side of oc (POSIX sh).
 SANDBOX_LIB="$(dirname "$(readlink -f "$0")")/../lib/oc/sandbox.sh"
 # Bump to recreate existing sandboxes at their next start.
-LAYOUT="zero-mount-4"
+LAYOUT="zero-mount-5"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/oc-sync"
 # The gateway token docker-mcp-token generates: the one provider value that comes from a file, not pass.
 TOKEN_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/docker-mcp-gateway/token"
@@ -42,7 +42,7 @@ die() {
 # The sandbox and the project write the text this filters: control characters cannot reach the terminal.
 clean() { sed -e $'s/\t/ /g' -e 's/[[:cntrl:]]/?/g'; }
 usage() {
-  echo "usage: oc [dir] | oc push|pull|stop|rebuild [dir] | oc setup" >&2
+  echo "usage: oc [dir] | oc push|pull|stop|rebuild [dir] | oc setup | oc ls" >&2
   exit 1
 }
 cleanup() { [[ -z "$WORK" ]] || rm -rf -- "$WORK"; }
@@ -144,7 +144,7 @@ create_sandbox() {
   downloads_volume
   # --detach: return once the sandbox exists.
   openshell sandbox create --detach --from "$IMAGE" "${providers[@]}" --policy "$POLICY_FILE" \
-    --driver-config-json "$DOWNLOADS_MOUNT" --name "$SANDBOX_NAME" 9>&- || return 1
+    --driver-config-json "$DOWNLOADS_MOUNT" --name "$SANDBOX_NAME" --annotation "oc-repo=$TOP" 9>&- || return 1
   rsh marker "$MARKER"
 }
 
@@ -676,12 +676,19 @@ setup() {
 
 CMD=session
 case "${1:-}" in
-push | pull | stop | rebuild | setup)
+push | pull | stop | rebuild | setup | ls)
   CMD=$1
   shift
   ;;
 -*) usage ;;
 esac
+
+if [[ "$CMD" == ls ]]; then
+  # The annotation create_sandbox sets is the checkout path.
+  openshell sandbox list -o json 9>&- |
+    jq -r '.sandboxes[] | select(.annotations["oc-repo"]) | "\(.name)\t\(.annotations["oc-repo"])"'
+  exit 0
+fi
 
 if [[ "$CMD" == setup ]]; then
   profiles
@@ -697,10 +704,10 @@ TOP="$(git -C "$REPO_DIR" rev-parse --show-toplevel 2>/dev/null)" ||
   die "shallow clone ${TOP}: run 'git fetch --unshallow' first (a bundle cannot carry cut history)"
 REPO_BASE="$(basename -- "$TOP")"
 REPO_BASE="$(printf '%s' "$REPO_BASE" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9-' '-' | sed -E 's/^-+//; s/-+$//')"
-# Cuts the name to 9: the sandbox name stays under OpenShell's limit of 19 characters.
-REPO_BASE="$(printf '%s' "${REPO_BASE:0:9}" | sed -E 's/^-+//; s/-+$//')"
+# 6 of the basename and 8 of the hash: 18 characters, under OpenShell's limit of 19.
+REPO_BASE="$(printf '%s' "${REPO_BASE:0:6}" | sed -E 's/^-+//; s/-+$//')"
 [[ -n "$REPO_BASE" ]] || REPO_BASE="repo"
-SANDBOX_NAME="oc-${REPO_BASE}-$(printf '%s' "$TOP" | sha1sum | cut -c1-5)"
+SANDBOX_NAME="oc-${REPO_BASE}-$(printf '%s' "$TOP" | sha1sum | cut -c1-8)"
 STATE="$STATE_DIR/$SANDBOX_NAME.env"
 TARGET="/sandbox/${REPO_BASE}"
 PREFIX="$(git -C "$REPO_DIR" rev-parse --show-prefix)"

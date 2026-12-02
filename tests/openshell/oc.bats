@@ -10,7 +10,7 @@ sb() { echo "$OC_TEST_ROOT/$(basename -- "$1")"; }
 sb_name() {
   local top
   top="$(readlink -f -- "$1")"
-  printf 'oc-%s-%s' "$(basename -- "$top")" "$(printf '%s' "$top" | sha1sum | cut -c1-5)"
+  printf 'oc-%s-%s' "$(basename -- "$top")" "$(printf '%s' "$top" | sha1sum | cut -c1-8)"
 }
 # The tree of the working tree of $1 with every change staged; the index is left alone.
 wt_tree() {
@@ -227,8 +227,18 @@ configured() {
   assert_success
   run grep '^openshell sandbox create' "$MOCK_LOG"
   assert_success
+  run grep -F -- "--annotation oc-repo=$(readlink -f -- "$d")" "$MOCK_LOG"
+  assert_success
   run grep -q -- '^docker build --no-cache ' "$MOCK_LOG"
   assert_success
+}
+
+@test "oc ls names each sandbox with its checkout" {
+  export MOCK_SANDBOX_LIST='{"sandboxes":[{"name":"a","annotations":{"oc-repo":"/a"}},{"name":"b","annotations":{}}]}'
+  run oc "$BATS_TEST_TMPDIR" ls
+  assert_success
+  assert_line "$(printf 'a\t/a')"
+  refute_line --partial 'b'
 }
 
 @test "a stale layout marker recreates the sandbox; a matching one keeps it" {

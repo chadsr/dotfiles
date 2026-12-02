@@ -25,9 +25,11 @@ The first `oc` builds the image and creates the sandbox.
 | `oc stop [dir]`    | Sync out, then stop the sandbox.                      |
 | `oc rebuild [dir]` | Rebuild the image even when its files did not change. |
 | `oc setup`         | Import or update the profiles and providers.         |
+| `oc ls`            | List each sandbox with its checkout.                 |
 
 `[dir]` defaults to the current directory.
 Only one session can run in a repository at a time.
+A sandbox is named after its directory's basename; `oc ls` shows which checkout each one belongs to.
 
 ## How it works
 
