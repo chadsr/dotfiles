@@ -47,6 +47,9 @@
   },
   "internalChecksAsSuccess": true,
   "internalChecksFilter": "strict",
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "packageRules": [
