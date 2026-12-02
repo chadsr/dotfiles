@@ -96,6 +96,11 @@ show_repository_icons = true
 # it; Herdr's `ui.status_indicators` stays the terminal client's. Working always
 # moves. Also under Settings > Appearance > Indicators.
 # status_icons = "dots"
+
+# The right-hand panel of changed files, always beside the terminals. It lists
+# the focused local checkout's uncommitted files and follows its Git status;
+# toggle it with `sheprd config set show_changes_panel true`.
+# show_changes_panel = false
 # Draw a bar on the leading edge of each working, done, or blocked row, with
 # any set. Also under Settings > Appearance > Indicators.
 # edge_rail = false
@@ -205,16 +210,23 @@ layout = "normal"
 # between tabs), or "compact" (icons only, the chosen tab named). View > Tab
 # Layout lists them all.
 tab_layout = "classic"
-# New tabs run in herdr-core (Herdr 2), whose terminals Sheprd draws and
-# splits into native panes, instead of in Herdr 1. Herdr 1 tabs keep running
-# beside them. Without Herdr 1 installed, terminals are Herdr 2's anyway.
-# herdr-core runs on this computer only, so tabs on other hosts stay Herdr's.
-# Also under Settings > Tabs.
+# Settings > Tabs > Terminal backend accepts "herdr", "herdr-core", or "tmux" in tmux-enabled builds.
+# It applies to new terminals. Each saved pane reattaches to its original server.
+# terminal_backend = "tmux"
+# Older configurations use this switch when terminal_backend is omitted.
 herdr_2_terminals = false
-# Lines of output each Herdr 2 terminal keeps to scroll back through, from
+# Lines of output each Herdr 2 or tmux terminal keeps to scroll back through, from
 # 1000 to 100000. Terminals opened after a change use the new size.
 # Also under Settings > Tabs.
 herdr_2_scrollback = 10000
+
+# Settings > Indicators: the focused agent's perimeter light in Moonframe.
+[edge_light]
+# Follow the agent status, or use a fixed sRGB color such as "#32D5FF".
+color = "auto"
+# Stroke width in logical pixels (1–12) and trail length in percent of the perimeter (5–50).
+width = 5
+trail = 16
 
 [palette]
 # Two short Shift taps open the unified palette in the focused GUI window.
@@ -392,6 +404,11 @@ project_roots = []
 # Preferences offers a searchable picker for all four families together or each row.
 # Platform default removes the local family override; fallback cascades remain active.
 [sidebar]
+# Additional open folders whose direct child projects form a foldable group.
+# workspace_groups = ["~/Projects"]
+# Whether other open folders group themselves once two Git projects (or two
+# `<folder>_` names) are open beneath them. Default: true.
+# auto_workspace_groups = false
 # Default: "Menlo" on macOS, "Cascadia Mono" on Windows (Consolas when
 # missing), "DejaVu Sans Mono" on Linux (or an installed monospace family such
 # as JetBrains Mono when DejaVu is missing).
@@ -412,7 +429,8 @@ size = 12
 # What selecting a workspace marks besides its own row: "row" (only the row),
 # "group" (a stronger wash over the whole host group), or "group-dim" (that,
 # and the other hosts' rows dimmed). Hosts without a colour below use the
-# theme's active colour for the wash.
+# theme's active colour for the wash. Host colours and group dimming apply
+# when at least two enabled hosts are in the current device scope.
 # select = "row"
 # When to draw the device footer at the sidebar's foot (the device picker,
 # Sessions, and Settings): "always", "auto" (only with two or more devices,
@@ -427,6 +445,8 @@ size = 12
 # the uncommitted-work probe's slow schedule: one checkout at a time, each at
 # most every 30 seconds while the window is active.
 # change_counts = "pr"
+# Show tab names beside agents when Agents placement is Under workspaces.
+show_agent_tab_names = false
 # What ends a coordinator session's name, which turns on coordinator groups.
 # A session named "demo-coord" gets the coordinator mark in place of its agent's
 # and leads the group "demo", whose workers are the sessions named "demo-12",
@@ -558,6 +578,9 @@ size = 12
 [chat]
 # Play bubble and screen effects in agent replies. Settings > Chat edits this.
 message_effects = true
+# Opt in to auto-accept permission requests when writable chats attach (default off).
+# Applied once per session in this window; later manual toggles win. Read-only chats are skipped.
+# auto_accept = false
 # layout = "timeline"
 # Maximum reading-column width in logical pixels: 320–4000, or 0 for full width.
 # Settings > General offers a width slider and Full-width chat switch.
@@ -582,6 +605,13 @@ message_effects = true
 # the agent last started, the others sliding out beside it), or "off".
 # Settings > General edits this while ACP chats are on.
 # launcher = "plus"
+#
+# The installed agents chats offer, by name: "antigravity", "claude", "codex",
+# "copilot", "gemini", "kimi", "muse", "opencode", or "pi". Left out (or
+# empty), every installed agent is offered. A chat started by name still
+# starts. Settings > Chat > Agents edits this.
+# Command line: sheprd config set chat.agents '["pi"]'
+# agents = ["pi"]
 
 # Variables every chat's tab starts with, on this machine or an SSH host, so
 # an agent reaches a company endpoint the pane's shell does not set up: GitHub
