@@ -29,7 +29,7 @@ The first `oc` builds the image and creates the sandbox.
 
 `[dir]` defaults to the current directory.
 Only one session can run in a repository at a time.
-A sandbox is named after its directory's basename; `oc ls` shows which checkout each one belongs to.
+A sandbox is named `oc-`, 6 characters of the directory's basename, and 8 of the hash of its path.
 
 ## How it works
 

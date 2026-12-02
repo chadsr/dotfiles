@@ -48,7 +48,7 @@ case "$cmd $sub" in
   ;;
 "sandbox list") printf '%s\n' "${MOCK_SANDBOX_LIST:-}" ;;
 "sandbox create")
-  printf 'openshell %s %s\n' "$cmd" "$*" >>"$MOCK_LOG"
+  printf 'openshell %s %s %s\n' "$cmd" "$sub" "$*" >>"$MOCK_LOG"
   while (($#)); do
     if [[ "$1" == --name ]]; then
       touch "$sbox/$2"

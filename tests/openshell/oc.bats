@@ -233,6 +233,16 @@ configured() {
   assert_success
 }
 
+@test "a long directory name: sandbox name of 18 characters (limit 19); the checkout inside keeps the whole name" {
+  local d="$BATS_TEST_TMPDIR/a-very-long-basename" name
+  configured a-very-long-basename
+  run oc "$d" rebuild
+  assert_success
+  name="$(sed -n 's/^openshell sandbox create .* --name \([^ ]*\) .*/\1/p' "$MOCK_LOG")"
+  assert_equal 18 "${#name}"
+  assert_output --partial -- '-> /sandbox/a-very-long-basename'
+}
+
 @test "oc ls names each sandbox with its checkout" {
   export MOCK_SANDBOX_LIST='{"sandboxes":[{"name":"a","annotations":{"oc-repo":"/a"}},{"name":"b","annotations":{}}]}'
   run oc "$BATS_TEST_TMPDIR" ls
