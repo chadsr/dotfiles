@@ -1818,17 +1818,19 @@ servers:
             value: /mnt/mcp-downloads/.chrome-devtools-tmp
           - name: NODE_DISABLE_COMPILE_CACHE
             value: '1'
+          - name: CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY
+            value: '1'
         command:
           - sh
           - -c
           - |
-            rm -f /home/ubuntu/chrome-prof/SingletonLock /home/ubuntu/chrome-prof/SingletonCookie /home/ubuntu/chrome-prof/SingletonSocket
+            rm -f /home/pwuser/chrome-prof/SingletonLock /home/pwuser/chrome-prof/SingletonCookie /home/pwuser/chrome-prof/SingletonSocket
             rm -rf /mnt/mcp-downloads/.chrome-devtools-tmp
             mkdir -p /mnt/mcp-downloads/.chrome-devtools-tmp
             cd /mnt/mcp-downloads
-            exec /opt/mcp/node_modules/.bin/chrome-devtools-mcp --workspace=/mnt/mcp-downloads --executablePath=$(find /ms-playwright -type f -name chrome | head -1) --headless --chromeArg=--no-sandbox --chromeArg=--disable-dev-shm-usage --userDataDir=/home/ubuntu/chrome-prof --no-usage-statistics --fileNavigations=false --blockedUrlPattern='*://172.17.0.1:*/*' --blockedUrlPattern='*://host.docker.internal:*/*' --blockedUrlPattern='*://host.openshell.internal:*/*' --blockedUrlPattern='*://localhost:*/*' --blockedUrlPattern='*://127.0.0.1:*/*'
+            exec /opt/mcp/node_modules/.bin/chrome-devtools-mcp --workspace=/mnt/mcp-downloads --executablePath=$(find /ms-playwright -type f -name chrome | head -1) --headless --chromeArg=--no-sandbox --chromeArg=--disable-dev-shm-usage --userDataDir=/home/pwuser/chrome-prof --no-usage-statistics --fileNavigations=false --blockedUrlPattern='*://172.17.0.1:*/*' --blockedUrlPattern='*://host.docker.internal:*/*' --blockedUrlPattern='*://host.openshell.internal:*/*' --blockedUrlPattern='*://localhost:*/*' --blockedUrlPattern='*://127.0.0.1:*/*'
         volumes:
-          - docker-mcp-chrome-devtools-home:/home/ubuntu
+          - docker-mcp-chrome-devtools-home:/home/pwuser
           - docker-mcp-downloads:/mnt/mcp-downloads
           - docker-mcp-npm-chrome-devtools:/opt/mcp:ro
         user: 1000:1000

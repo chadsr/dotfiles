@@ -38,7 +38,8 @@ unsynced)
   cd "$1"
   git add -A && git write-tree && git rev-parse HEAD
   ;;
-# Write the patch and the bundle for the host to .oc-sync-out. $1 workdir, $2 tree at push, $3 host commit at push
+# Write the patch and the bundle for the host to .oc-sync-out. $1 workdir, $2 tree at push, $3 host commit at push,
+# $4 branch on the host
 snap)
   cd "$1"
   grep -qxF /.oc-sync-out/ .git/info/exclude 2>/dev/null || echo /.oc-sync-out/ >>.git/info/exclude
@@ -52,10 +53,13 @@ snap)
   git diff --name-status --no-renames "$2" "$now" >.oc-sync-out/changes
   git diff --binary --full-index --no-renames "$2" "$now" >.oc-sync-out/worktree.patch
   if ! git merge-base --is-ancestor HEAD "$3" 2>/dev/null; then
-    # The host can fast-forward: bundle only the new commits and say so with "ff".
+    # The sandbox's commits descend from the host's: bundle only the new ones.
     if git merge-base --is-ancestor "$3" HEAD 2>/dev/null; then
       git bundle create .oc-sync-out/repo.bundle HEAD "^$3"
-      echo ff >>.oc-sync-out/.oc-sync-head
+      # Only the branch the host is on fast-forwards it; a commit on another branch parks.
+      if [ "$(git rev-parse --abbrev-ref HEAD)" = "$4" ]; then
+        echo ff >>.oc-sync-out/.oc-sync-head
+      fi
     else
       git bundle create .oc-sync-out/repo.bundle HEAD
     fi

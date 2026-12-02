@@ -221,11 +221,10 @@ reconcile() {
   INPUTS="$(cd -- "$IMAGE_DIR" && find -L . -type f -exec sha256sum {} + | sort | sha256sum | cut -c1-12)"
   built="$(docker image inspect -f '{{ index .Config.Labels "oc.inputs" }}' "$IMAGE" 2>/dev/null)" || true
   if ((REBUILD)) || [[ "$built" != "$INPUTS" ]]; then build_image; fi
-  # The directory is the last field: a sandbox built for another one is never recreated.
   MARKER="$LAYOUT $(docker image inspect -f '{{.Id}}' "$IMAGE") $({
     printf '%s\n' "$DOWNLOADS_MOUNT"
     cat "$POLICY_FILE" "${PROFILE_FILES[@]}"
-  } | sha256sum | cut -c1-12) $TOP"
+  } | sha256sum | cut -c1-12)"
   rc=0
   sandbox_info >/dev/null || rc=$?
   if ((rc == 2)); then
@@ -236,10 +235,6 @@ reconcile() {
   log "sandbox exists: ${SANDBOX_NAME}"
   start_sandbox || recreate_sandbox "sandbox does not start"
   marker="$(rsh marker-read)" || die "cannot read the layout marker of ${SANDBOX_NAME} (is it running?)"
-  owner="${marker#* * * }"
-  [[ "$owner" == "$TOP" || "$owner" == "$marker" ]] ||
-    die "${SANDBOX_NAME} is the sandbox of $(clean <<<"$owner") (a hash clash): rename ${TOP}" \
-      "or delete that sandbox"
   [[ "$marker" == "$MARKER" ]] || recreate_sandbox "sandbox layout, image, mount or config changed"
 }
 
@@ -306,7 +301,7 @@ pull() {
   head0="$(state host_head)"
   branch0="$(state branch)"
   # set -e is off in a function called from an if or || list: each step is checked.
-  rsh snap "$TARGET" "$base" "$head0" || pull_fail snap || return
+  rsh snap "$TARGET" "$base" "$head0" "$branch0" || pull_fail snap || return
   # Only this checkout's files: a bundle left by an earlier pull would belong to another commit.
   rm -rf -- "$WORK/out"
   down "$TARGET/.oc-sync-out" "$WORK/out" || pull_fail download || return
@@ -345,7 +340,7 @@ pull() {
       {
         echo "ERROR: nothing was applied: git apply drops a file of the sandbox's changes" \
           "(missing on the host, or you created one with that name)"
-        echo "$dropped"
+        clean <<<"$dropped"
         echo "  the patch is kept in ${rejected}. Set the host file right and run 'oc pull ${TOP}'," \
           "or delete $STATE to discard the sandbox's work"
       } >&2
@@ -355,19 +350,22 @@ pull() {
       rejected="$(keep_patch)"
       rej="the whole patch is kept in ${rejected}; "
       grep -q '^Rejected hunk' <<<"$err" && rej="rejected hunks are in *.rej files, ${rej}"
-      grep -E '^(Rejected hunk|error:)' <<<"$err" | grep -v '^error: while searching for:' | sed 's/^/  /' || true
+      grep -E '^(Rejected hunk|error:)' <<<"$err" | grep -v '^error: while searching for:' | clean |
+        sed 's/^/  /' || true
     fi
   fi
   if [[ -f "$out/repo.bundle" ]]; then
-    # A reset that fails leaves the branch alone: the commits stay reachable in refs/oc-sync. "ff" is checked here.
+    # "ff" is checked here: a reset that fails leaves the branch alone, the commits stay reachable in refs/oc-sync.
+    # A merge, cherry-pick or revert in progress on the host is left alone too: the reset would end it.
     if [[ -n "$ff" && "$(git rev-parse HEAD)" == "$head0" &&
-    "$(git rev-parse --abbrev-ref HEAD)" == "$branch0" ]] && git merge-base --is-ancestor "$head0" "$tip" &&
-      git reset -q "$tip"; then
+    "$(git rev-parse --abbrev-ref HEAD)" == "$branch0" ]] && ! git rev-parse -q --verify MERGE_HEAD >/dev/null &&
+      ! git rev-parse -q --verify CHERRY_PICK_HEAD >/dev/null && ! git rev-parse -q --verify REVERT_HEAD >/dev/null &&
+      git merge-base --is-ancestor "$head0" "$tip" && git reset -q "$tip"; then
       echo "  fast-forward $branch0 to $tip"
     else
-      echo "  $branch0 is not fast-forwarded (it moved on the host since launch, or the sandbox's commits no longer" \
-        "sit on top of it): the sandbox's commits stay in ${ref#refs/} (git merge ${ref#refs/}) and its changes" \
-        "are applied as uncommitted edits"
+      echo "  $branch0 is not fast-forwarded (it moved on the host since launch, a merge is in progress, or the" \
+        "sandbox's commits are on another branch or no longer sit on top of it): the sandbox's commits stay in" \
+        "${ref#refs/} (git merge ${ref#refs/}) and its changes are applied as uncommitted edits"
       keep=0
     fi
   elif [[ "$(git rev-parse HEAD)" != "$tip" ]]; then
@@ -377,7 +375,10 @@ pull() {
   TIP="$tip"
   if ((keep)); then
     save_state "$branch0" "$TIP" "$now" || {
-      echo "ERROR: cannot write the state file ${STATE}; the changes are applied, a later pull offers them again" >&2
+      # The old state file would offer the applied changes again, and git apply would stop on the files they added.
+      rm -f -- "$STATE" 2>/dev/null || echo "  delete $STATE by hand: until then the next push stops at its pull" >&2
+      echo "ERROR: cannot write the state file ${STATE}: the changes are applied; without a state file" \
+        "the next push sends a full bundle" >&2
       return 1
     }
     log "done: ${rej}state file updated"
@@ -599,6 +600,8 @@ pull_all() {
 
 # Pull when the TUI ends, whatever its exit status.
 finish() {
+  # A second signal must not cut the pull on exit: a step it reaches fails with its message instead.
+  trap : INT TERM HUP
   pull_all || echo "ERROR: the work is still in sandbox ${SANDBOX_NAME}. retry with: oc pull ${TOP}" >&2
   cleanup
 }
@@ -690,20 +693,15 @@ REPO_DIR="${1:-$PWD}"
 TOP="$(git -C "$REPO_DIR" rev-parse --show-toplevel 2>/dev/null)" ||
   die "not a git repository: $REPO_DIR (oc needs git to carry commits back)"
 [[ "$TOP" != "$HOME" && "$TOP" != "/" ]] || die "refusing to sandbox '${TOP}' (run from a repo directory)"
+[[ "$(git -C "$REPO_DIR" rev-parse --is-shallow-repository)" == false ]] ||
+  die "shallow clone ${TOP}: run 'git fetch --unshallow' first (a bundle cannot carry cut history)"
 REPO_BASE="$(basename -- "$TOP")"
 REPO_BASE="$(printf '%s' "$REPO_BASE" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9-' '-' | sed -E 's/^-+//; s/-+$//')"
 # Cuts the name to 9: the sandbox name stays under OpenShell's limit of 19 characters.
 REPO_BASE="$(printf '%s' "${REPO_BASE:0:9}" | sed -E 's/^-+//; s/-+$//')"
 [[ -n "$REPO_BASE" ]] || REPO_BASE="repo"
-# A slice whose state file names another directory is a clash: take the next.
-hash="$(printf '%s' "$TOP" | sha1sum)"
-for ((i = 0; i < 40; i += 5)); do
-  SANDBOX_NAME="oc-${REPO_BASE}-${hash:i:5}"
-  STATE="$STATE_DIR/$SANDBOX_NAME.env"
-  [[ ! -f "$STATE" || "$(state dir)" == "$TOP" ]] && break
-done
-[[ ! -f "$STATE" || "$(state dir)" == "$TOP" ]] ||
-  die "every slice of the hash is taken for ${REPO_BASE}: rename the directory"
+SANDBOX_NAME="oc-${REPO_BASE}-$(printf '%s' "$TOP" | sha1sum | cut -c1-5)"
+STATE="$STATE_DIR/$SANDBOX_NAME.env"
 TARGET="/sandbox/${REPO_BASE}"
 PREFIX="$(git -C "$REPO_DIR" rev-parse --show-prefix)"
 cd -- "$TOP"

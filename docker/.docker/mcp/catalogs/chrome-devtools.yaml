@@ -12,14 +12,17 @@ env:
   # Node would keep a compile cache under TMPDIR
   - name: NODE_DISABLE_COMPILE_CACHE
     value: '1'
+  # The profile volume keeps the home: no config file planted there may change a later start.
+  - name: CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY
+    value: '1'
 # Each start empties the temp folder and removes Chrome's stale profile locks,
 # which would keep it from starting. The gateway drops every brace from a command.
 command:
   - sh
   - -c
   - |
-    rm -f /home/ubuntu/chrome-prof/SingletonLock /home/ubuntu/chrome-prof/SingletonCookie
-    rm -f /home/ubuntu/chrome-prof/SingletonSocket
+    rm -f /home/pwuser/chrome-prof/SingletonLock /home/pwuser/chrome-prof/SingletonCookie
+    rm -f /home/pwuser/chrome-prof/SingletonSocket
     rm -rf /mnt/mcp-downloads/.chrome-devtools-tmp
     mkdir -p /mnt/mcp-downloads/.chrome-devtools-tmp
     cd /mnt/mcp-downloads
@@ -29,7 +32,7 @@ command:
       --headless \
       --chromeArg=--no-sandbox \
       --chromeArg=--disable-dev-shm-usage \
-      --userDataDir=/home/ubuntu/chrome-prof \
+      --userDataDir=/home/pwuser/chrome-prof \
       --no-usage-statistics \
       --fileNavigations=false \
       --blockedUrlPattern='*://172.17.0.1:*/*' \
@@ -37,8 +40,8 @@ command:
       --blockedUrlPattern='*://host.openshell.internal:*/*' \
       --blockedUrlPattern='*://localhost:*/*' \
       --blockedUrlPattern='*://127.0.0.1:*/*'
-# Browser profile
+# Browser profile, under the image user's home: a fresh volume is root's anywhere else.
 volumes:
-  - docker-mcp-chrome-devtools-home:/home/ubuntu
+  - docker-mcp-chrome-devtools-home:/home/pwuser
   - docker-mcp-downloads:/mnt/mcp-downloads
   - docker-mcp-npm-chrome-devtools:/opt/mcp:ro

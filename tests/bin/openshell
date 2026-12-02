@@ -32,11 +32,15 @@ case "$cmd $sub" in
     exit 1
   }
   [[ -e "$sbox/$1" ]] || not_found
+  phase=Ready
+  # With MOCK_SANDBOX_START_FAIL set, the sandbox is stopped and does not start.
+  [[ -z "${MOCK_SANDBOX_START_FAIL:-}" ]] || phase=Stopped
   echo "Name: $1"
-  echo "Phase: Ready"
+  echo "Phase: $phase"
   ;;
 "provider get") [[ -e "$sbox/provider-$1" ]] ;;
-"sandbox start" | "sandbox stop") exit 0 ;;
+"sandbox stop") exit 0 ;;
+"sandbox start") [[ -z "${MOCK_SANDBOX_START_FAIL:-}" ]] || exit 1 ;;
 "sandbox delete")
   rm -f -- "$sbox/$1"
   rm -rf -- "$root"

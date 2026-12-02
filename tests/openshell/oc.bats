@@ -21,6 +21,7 @@ wt_tree() {
   GIT_INDEX_FILE="$index" git -C "$1" write-tree
   rm -f -- "$index"
 }
+
 # A host checkout $1 with a file named and filled with each of $2.., and its sandbox, pushed once.
 project() {
   local d="$BATS_TEST_TMPDIR/$1" f
@@ -42,6 +43,40 @@ project() {
   assert_success
   assert_equal "$(git -C "$(sb "$d")" rev-parse HEAD)" "$(git -C "$d" rev-parse HEAD)"
   assert_file_contains "$d/a" agent
+}
+
+@test "pull parks the sandbox's commit while a merge is in progress on the host: no reset ends it" {
+  local d="$BATS_TEST_TMPDIR/proj" head
+  project proj a
+  head="$(git -C "$d" rev-parse HEAD)"
+  git -C "$d" checkout -q -b side
+  echo side >>"$d/side"
+  git -C "$d" add side
+  git -C "$d" commit -qm side
+  git -C "$d" checkout -q main
+  git -C "$d" merge -q --no-ff --no-commit side
+  echo agent >>"$(sb "$d")/a"
+  git -C "$(sb "$d")" commit -qam "agent: a"
+  run oc "$d" pull
+  assert_success
+  assert_output --partial 'a merge is in progress'
+  run grep -E '^[0-9a-f]{40}$' <<<"$output"
+  assert_failure
+  assert_file_exists "$d/.git/MERGE_HEAD"
+  assert_equal "$head" "$(git -C "$d" rev-parse HEAD)"
+  assert_equal "$(git -C "$(sb "$d")" rev-parse HEAD)" "$(git -C "$d" rev-parse "refs/oc-sync/$(sb_name "$d")")"
+}
+
+@test "a pull whose state file cannot be written removes the old one: the changes are applied, not offered again" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  echo agent >>"$(sb "$d")/a"
+  mkdir "$OC_STATE_DIR/$(sb_name "$d").env.tmp"
+  run oc "$d" pull
+  assert_failure
+  assert_output --partial 'cannot write the state file'
+  assert_file_contains "$d/a" agent
+  assert_file_not_exists "$OC_STATE_DIR/$(sb_name "$d").env"
 }
 
 @test "pull brings the sandbox's uncommitted edits back, uncommitted" {
@@ -80,6 +115,23 @@ project() {
   assert_equal "$agent" "$(git -C "$d" rev-parse "refs/oc-sync/$(sb_name "$d")")"
   assert_file_contains "$d/a" agent
   assert_file_not_exists "$OC_STATE_DIR/$(sb_name "$d").env"
+}
+
+@test "pull parks a commit the sandbox made on another branch: the host's branch keeps its commit" {
+  local d="$BATS_TEST_TMPDIR/proj" head
+  project proj a
+  echo agent >>"$(sb "$d")/a"
+  git -C "$(sb "$d")" checkout -qb feature
+  git -C "$(sb "$d")" commit -qam "agent: a"
+  head="$(git -C "$d" rev-parse HEAD)"
+  run oc "$d" pull
+  assert_success
+  assert_equal "$head" "$(git -C "$d" rev-parse HEAD)"
+  assert_equal "$(git -C "$(sb "$d")" rev-parse HEAD)" "$(git -C "$d" rev-parse "refs/oc-sync/$(sb_name "$d")")"
+  run git -C "$d" rev-parse -q --verify refs/heads/feature
+  assert_failure
+  assert_file_contains "$d/a" agent
+  assert_equal " M a" "$(git -C "$d" status --porcelain)"
 }
 
 @test "pull leaves a clashing hunk as .rej, keeps the whole patch and counts as done" {
@@ -179,16 +231,6 @@ configured() {
   assert_success
 }
 
-@test "a sandbox built for another directory is refused, not recreated" {
-  local d="$BATS_TEST_TMPDIR/proj"
-  configured proj
-  printf 'zero-mount-4 sha256:x 0123456789ab /elsewhere/proj\n' >"$OC_TEST_ROOT/.oc-layout"
-  run oc "$d" rebuild
-  assert_failure
-  assert_output --partial 'is the sandbox of /elsewhere/proj'
-  assert_not_called 'openshell sandbox delete'
-}
-
 @test "a stale layout marker recreates the sandbox; a matching one keeps it" {
   local d="$BATS_TEST_TMPDIR/proj"
   configured proj
@@ -217,6 +259,20 @@ configured() {
   assert_not_called 'openshell sandbox delete'
 }
 
+@test "a sandbox that does not start is recreated when it holds no unsynced work" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  configured proj
+  run oc "$d" rebuild
+  assert_success
+  run grep -c '^openshell sandbox delete' "$MOCK_LOG"
+  assert_output 1
+  MOCK_SANDBOX_START_FAIL=boom run oc "$d" rebuild
+  assert_success
+  assert_output --partial 'sandbox does not start: recreating'
+  run grep -c '^openshell sandbox delete' "$MOCK_LOG"
+  assert_output 2
+}
+
 @test "push names the reason when the sandbox cannot be read" {
   local d="$BATS_TEST_TMPDIR/proj"
   project proj a
@@ -224,6 +280,16 @@ configured() {
   assert_failure
   assert_output --partial 'cannot read sandbox'
   assert_output --partial boom
+}
+
+@test "a shallow clone is refused with the way out" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  git clone -q --depth 1 "file://$d" "$BATS_TEST_TMPDIR/shallow"
+  run oc "$BATS_TEST_TMPDIR/shallow" push
+  assert_failure
+  assert_output --partial 'shallow clone'
+  assert_output --partial 'git fetch --unshallow'
 }
 
 @test "a store openspec prints nothing for is skipped with a warning; the project is pushed" {
@@ -254,7 +320,9 @@ configured() {
   project proj a
   run oc "$d" stop
   assert_success
-  run grep '^openshell sandbox stop' "$MOCK_LOG"
+  # The pull's download comes before the stop.
+  run awk '/^openshell sandbox download/{d = NR} /^openshell sandbox stop/{s = NR} END{exit !(d && s && d < s)}' \
+    "$MOCK_LOG"
   assert_success
 }
 
@@ -266,21 +334,6 @@ configured() {
   assert_failure
   assert_output --partial 'not stopping'
   assert_not_called 'openshell sandbox stop'
-}
-
-@test "a sandbox name whose state file names another directory is skipped for the next slice of the hash" {
-  local d="$BATS_TEST_TMPDIR/proj" top taken
-  project proj a
-  top="$(readlink -f -- "$d")"
-  taken="$(sb_name "$d")"
-  assert_equal "dir=$top" "$(sed -n 1p "$OC_STATE_DIR/$taken.env")"
-  printf 'dir=%s/other\n' "$BATS_TEST_TMPDIR" >"$OC_STATE_DIR/$taken.env"
-  free="oc-proj-$(printf '%s' "$top" | sha1sum | cut -c6-10)"
-  touch "$OC_TEST_SBOX/$free"
-  run oc "$d" push
-  assert_success
-  assert_equal "dir=$top" "$(sed -n 1p "$OC_STATE_DIR/$free.env")"
-  assert_equal "dir=$BATS_TEST_TMPDIR/other" "$(cat "$OC_STATE_DIR/$taken.env")"
 }
 
 @test "a work directory others can write to is refused" {
