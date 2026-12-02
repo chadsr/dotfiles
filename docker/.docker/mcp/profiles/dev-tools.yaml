@@ -556,9 +556,9 @@ servers:
               title: Brave Web Search
               openWorldHint: true
         metadata:
-          pulls: 307538
+          pulls: 309406
           stars: 26
-          githubStars: 1603
+          githubStars: 1604
           category: search
           tags:
             - brave
@@ -1638,7 +1638,7 @@ servers:
             annotations:
               title: Update pull request branch
         metadata:
-          githubStars: 34829
+          githubStars: 34910
           category: devops
           tags:
             - github
@@ -1748,7 +1748,10 @@ servers:
         command:
           - sh
           - -c
-          - exec /opt/penpot/.venv/bin/mcp-proxy --transport streamablehttp -H Authorization "Bearer $(printenv PENPOT_USER_TOKEN)" "$(printenv PENPOT_HOST)/mcp/stream?userToken=$(printenv PENPOT_USER_TOKEN)"
+          - |
+            exec /opt/penpot/.venv/bin/mcp-proxy --transport streamablehttp \
+              -H Authorization "Bearer $(printenv PENPOT_USER_TOKEN)" \
+              "$(printenv PENPOT_HOST)/mcp/stream?userToken=$(printenv PENPOT_USER_TOKEN)"
         volumes:
           - docker-mcp-venv-penpot:/opt/penpot:ro
         extraHosts:
@@ -1824,11 +1827,25 @@ servers:
           - sh
           - -c
           - |
-            rm -f /home/pwuser/chrome-prof/SingletonLock /home/pwuser/chrome-prof/SingletonCookie /home/pwuser/chrome-prof/SingletonSocket
+            rm -f /home/pwuser/chrome-prof/SingletonLock /home/pwuser/chrome-prof/SingletonCookie
+            rm -f /home/pwuser/chrome-prof/SingletonSocket
             rm -rf /mnt/mcp-downloads/.chrome-devtools-tmp
             mkdir -p /mnt/mcp-downloads/.chrome-devtools-tmp
             cd /mnt/mcp-downloads
-            exec /opt/mcp/node_modules/.bin/chrome-devtools-mcp --workspace=/mnt/mcp-downloads --executablePath=$(find /ms-playwright -type f -name chrome | head -1) --headless --chromeArg=--no-sandbox --chromeArg=--disable-dev-shm-usage --userDataDir=/home/pwuser/chrome-prof --no-usage-statistics --fileNavigations=false --blockedUrlPattern='*://172.17.0.1:*/*' --blockedUrlPattern='*://host.docker.internal:*/*' --blockedUrlPattern='*://host.openshell.internal:*/*' --blockedUrlPattern='*://localhost:*/*' --blockedUrlPattern='*://127.0.0.1:*/*'
+            exec /opt/mcp/node_modules/.bin/chrome-devtools-mcp \
+              --workspace=/mnt/mcp-downloads \
+              --executablePath=$(find /ms-playwright -type f -name chrome | head -1) \
+              --headless \
+              --chromeArg=--no-sandbox \
+              --chromeArg=--disable-dev-shm-usage \
+              --userDataDir=/home/pwuser/chrome-prof \
+              --no-usage-statistics \
+              --fileNavigations=false \
+              --blockedUrlPattern='*://172.17.0.1:*/*' \
+              --blockedUrlPattern='*://host.docker.internal:*/*' \
+              --blockedUrlPattern='*://host.openshell.internal:*/*' \
+              --blockedUrlPattern='*://localhost:*/*' \
+              --blockedUrlPattern='*://127.0.0.1:*/*'
         volumes:
           - docker-mcp-chrome-devtools-home:/home/pwuser
           - docker-mcp-downloads:/mnt/mcp-downloads
