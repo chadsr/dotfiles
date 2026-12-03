@@ -69,6 +69,15 @@ test("a relative expiry needs no zone", () => {
     ),
     20 * 60_000,
   );
+  // The cue and the units are read without regard to case.
+  assert.equal(
+    msUntilReset(
+      "Rate limit reached. Please try again in 20 Minutes",
+      "other",
+      AT,
+    ),
+    20 * 60_000,
+  );
 });
 
 test("a duration or a timestamp that is not a wait is not one", () => {
@@ -114,5 +123,163 @@ test("GMT+0800 is not read as GMT", () => {
       AT,
     ),
     RESET,
+  );
+});
+
+// OpenAI prints the wait the way Go does: 20ms, 3.141s, 1m26.4s, 5h51m12.96s.
+const OPENAI =
+  "Rate limit reached for gpt-5-nano in organization org-X on tokens per min (TPM): " +
+  "Limit 2000000, Used 1833491, Requested 271242. Please try again in 3.141s. " +
+  "Visit https://platform.openai.com/account/rate-limits to learn more.";
+const DAY = 86_400_000;
+
+test("OpenAI: a compact, compound or fractional duration", () => {
+  const wait = (duration: string) =>
+    msUntilReset(OPENAI.replace("3.141s", duration), "openai", AT);
+  assert.equal(wait("3.141s"), 3_141);
+  assert.equal(wait("564ms"), 564);
+  assert.equal(wait("1m0s"), 60_000);
+  assert.equal(wait("1m26.4s"), 86_400);
+  assert.equal(wait("5h51m12.96s"), 21_072_960);
+  // A number without a unit is not a duration.
+  assert.equal(wait("2 something"), undefined);
+});
+
+// OpenCode parses Retry-After onto the error; these two state the reset nowhere else.
+const FREE =
+  "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.";
+const GO =
+  "OpenCode Go 5 hour usage limit reached. Switch to a free model, " +
+  "or turn on Extra Usage on the Go page in OpenCode Console to keep going.";
+const ANTHROPIC =
+  "This request would exceed your account's rate limit. Please try again later.";
+
+test("Anthropic and OpenCode Go: the wait is the Retry-After on the error", () => {
+  assert.equal(
+    msUntilReset(ANTHROPIC, "anthropic", AT, { retryAfterMs: 344_000 }),
+    344_000,
+  );
+  assert.equal(
+    msUntilReset(FREE, "opencode-go", AT, { retryAfterMs: 63_717_000 }),
+    63_717_000,
+  );
+  assert.equal(
+    msUntilReset(GO, "opencode-go", AT, { retryAfterMs: 120_000 }),
+    120_000,
+  );
+  // Without the header there is nothing to go on.
+  assert.equal(msUntilReset(GO, "opencode-go", AT), undefined);
+  // A time the message states itself wins over the header.
+  assert.equal(
+    msUntilReset(ZAI, "zai-coding-plan", AT, { retryAfterMs: 60_000 }),
+    RESET,
+  );
+  // Unless that time cannot be placed.
+  assert.equal(
+    msUntilReset(ZAI, "other", AT, { retryAfterMs: 60_000 }),
+    60_000,
+  );
+});
+
+test("a Retry-After on a message that is not a limit is left to OpenCode", () => {
+  assert.equal(
+    msUntilReset("Server overloaded, please retry shortly", "other", AT, {
+      retryAfterMs: 5_000,
+    }),
+    undefined,
+  );
+});
+
+// A ChatGPT plan keeps the wait in the body, next to a message that never changes.
+const CHATGPT = "The usage limit has been reached";
+const plan = (seconds: number) => ({
+  response: {
+    body: `{"error":{"type":"usage_limit_reached","resets_in_seconds":${seconds}}}`,
+  },
+});
+
+test("ChatGPT plan: resets_in_seconds from the body", () => {
+  assert.equal(
+    msUntilReset(CHATGPT, "openai-chatgpt", AT, plan(1234)),
+    1_234_000,
+  );
+  assert.equal(msUntilReset(CHATGPT, "openai-chatgpt", AT), undefined);
+  // The body outranks a time the message states.
+  assert.equal(msUntilReset(ZAI, "zai-coding-plan", AT, plan(1234)), 1_234_000);
+});
+
+test("a limit that lifts within a day is waited for; a longer one is not", () => {
+  // A daily limit, as Azure states it.
+  assert.equal(
+    msUntilReset(
+      "Rate limit is exceeded. Try again in 86400 seconds",
+      "other",
+      AT,
+    ),
+    DAY,
+  );
+  for (const duration of ["25h", "2 days", "1 week"]) {
+    assert.equal(
+      msUntilReset(
+        `Rate limit reached. Please try again in ${duration}`,
+        "other",
+        AT,
+      ),
+      undefined,
+    );
+  }
+  assert.equal(msUntilReset(GO, "opencode-go", AT, { retryAfterMs: DAY }), DAY);
+  assert.equal(
+    msUntilReset(GO, "opencode-go", AT, { retryAfterMs: DAY + 1 }),
+    undefined,
+  );
+  assert.equal(
+    msUntilReset(CHATGPT, "openai-chatgpt", AT, plan(86_401)),
+    undefined,
+  );
+  // Two days before the reset: beyond the day the plugin waits.
+  assert.equal(
+    msUntilReset(
+      "Usage limit reached for 1 week. Your limit will reset at 2026-12-02 21:08:20",
+      "zai-coding-plan",
+      AT - 2 * DAY,
+    ),
+    undefined,
+  );
+  // Exactly a day away is still waited for, plus the buffer; a second more is not.
+  const daily = (reset: string) =>
+    msUntilReset(
+      `Usage limit reached for 1 day. Your limit will reset at ${reset}`,
+      "zai-coding-plan",
+      Date.parse("2026-12-02T13:08:20Z"),
+    );
+  assert.equal(daily("2026-12-03 21:08:20"), DAY + 15_000);
+  assert.equal(daily("2026-12-03 21:08:21"), undefined);
+});
+
+test("a limit that says when it lifts in a form the plugin does not read is left to OpenCode", () => {
+  // z.ai's short-term limit and Ollama Cloud's plan limit carry no time at all.
+  assert.equal(
+    msUntilReset("Rate limit reached for requests", "zai-coding-plan", AT),
+    undefined,
+  );
+  assert.equal(
+    msUntilReset(
+      "you (ae2055838) have reached your session usage limit, upgrade for higher limits: https://ollama.com/upgrade",
+      "ollama-cloud",
+      AT,
+    ),
+    undefined,
+  );
+  // Anthropic's monthly spend cap: a date, not a time of day.
+  assert.equal(
+    msUntilReset(
+      "You have reached your API usage limits: your organization has crossed its " +
+        "monthly API usage threshold, set based on your organization's API tier. " +
+        "You will regain access on 2026-09-01 at 00:00 UTC.",
+      "anthropic",
+      Date.parse("2026-08-15T00:00:00Z"),
+    ),
+    undefined,
   );
 });
