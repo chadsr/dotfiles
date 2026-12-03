@@ -484,7 +484,7 @@ docker_mcp_import_profile() {
     return 0
   fi
 
-  diff -uwB "$file" "$tmp_path/$profile.yaml" || true
+  diff -uwB --label "live profile $profile" --label "$file" "$tmp_path/$profile.yaml" "$file" || true
   prompt_exit "Import $file over the live profile $profile?"
 }
 
