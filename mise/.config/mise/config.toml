@@ -1,5 +1,5 @@
 [tools]
-go = "1.27"
+go = "latest"
 hk = "latest"
 node = "lts"
 
