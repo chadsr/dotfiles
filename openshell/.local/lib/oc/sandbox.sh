@@ -4,6 +4,17 @@ set -e
 cmd=$1
 shift
 
+# The worktree as a tree, staged in a scratch index: the agent's index and its lock stay untouched.
+# $1 workdir
+worktree_tree() {
+  cd "$1"
+  GIT_INDEX_FILE=$(git rev-parse --absolute-git-dir)/oc-sync-index
+  export GIT_INDEX_FILE
+  git read-tree HEAD
+  git add -A
+  git write-tree
+}
+
 case "$cmd" in
 # Make the checkout a copy of the host's branch. $1 workdir, $2 branch (HEAD: detached), $3 commit or FETCH_HEAD
 prepare)
@@ -28,23 +39,21 @@ subs)
   cd "$1"
   find . -name .git -type f -delete
   ;;
-# Tree of the worktree with every change staged; the index goes back to HEAD. $1 workdir
+# Tree of the worktree with every change staged. $1 workdir
 tree)
-  cd "$1"
-  git add -A && git write-tree && git reset -q
+  worktree_tree "$1"
   ;;
 # The same tree and HEAD, one per line. $1 workdir
 unsynced)
-  cd "$1"
-  git add -A && git write-tree && git rev-parse HEAD
+  worktree_tree "$1"
+  git -C "$1" rev-parse HEAD
   ;;
 # Write the patch and the bundle for the host to .oc-sync-out. $1 workdir, $2 tree at push, $3 host commit at push,
 # $4 branch on the host
 snap)
   cd "$1"
   grep -qxF /.oc-sync-out/ .git/info/exclude 2>/dev/null || echo /.oc-sync-out/ >>.git/info/exclude
-  git add -A
-  now=$(git write-tree)
+  now=$(worktree_tree .)
   c=$(git rev-parse HEAD)
   rm -rf .oc-sync-out
   mkdir .oc-sync-out
@@ -56,7 +65,7 @@ snap)
     # The sandbox's commits descend from the host's: bundle only the new ones.
     if git merge-base --is-ancestor "$3" HEAD 2>/dev/null; then
       git bundle create .oc-sync-out/repo.bundle HEAD "^$3"
-      # Only the branch the host is on fast-forwards it; a commit on another branch parks.
+      # Only commits on the host's branch fast-forward it; others park.
       if [ "$(git rev-parse --abbrev-ref HEAD)" = "$4" ]; then
         echo ff >>.oc-sync-out/.oc-sync-head
       fi

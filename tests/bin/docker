@@ -8,7 +8,8 @@ case "$1 $2" in
 "image inspect")
   if [[ "$4" == *oc.inputs* ]]; then echo stale; else echo sha256:mock; fi
   ;;
-"volume "* | "build "* | "compose -f" | "mcp gateway" | "rm -f") ;;
+"build "*) find "${@: -1}" -mindepth 1 -maxdepth 1 -printf 'docker build context: %f\n' >>"$MOCK_LOG" ;;
+"volume "* | "compose -f" | "mcp gateway" | "rm -f") ;;
 *)
   echo "mock docker: unsupported: $*" >&2
   exit 2

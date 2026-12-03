@@ -7,6 +7,11 @@ RUN apk add --no-cache nodejs npm
 COPY install-plugins.sh package*.json /
 RUN sh /install-plugins.sh
 
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS mise
+
+# hadolint ignore=DL3018
+RUN apk add --no-cache mise
+
 FROM ghcr.io/anomalyco/opencode:2.4.3@sha256:e16d98088cf804b7a8f363458b668e9a2c9b9f2a5916750e92fe597b5fda8c01
 
 # hadolint ignore=DL3018
@@ -14,7 +19,7 @@ RUN apk add --no-cache \
   bash patch xz tzdata \
   ca-certificates curl jq wget \
   git \
-  just make pkgconf \
+  just make pkgconf build-base \
   cargo go nodejs npm pnpm yarn python3 uv \
   mise
 
@@ -31,8 +36,10 @@ COPY --chown=1000:1000 --from=plugins /out-ponytail /sandbox/.cache/opencode/npm
 # retry is a symlink into opencode/.config/opencode/plugins/retry; oc dereferences it.
 COPY --chown=1000:1000 retry /sandbox/.config/opencode/plugins/retry
 COPY --from=plugins /stage/ /usr/local/
+COPY --from=mise /usr/bin/mise /usr/bin/mise
 COPY mise.sh /etc/profile.d/mise.sh
-COPY mise-system.toml /etc/mise/config.toml
+COPY mise-config.toml /etc/mise/config.toml
+COPY mise.lock /etc/mise/mise.lock
 
 ENV HOME=/sandbox
 # cargo's libcurl ignores the SSL_CERT_FILE of OpenShell's supervisor: give it the same bundle.

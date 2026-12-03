@@ -67,16 +67,64 @@ project() {
   assert_equal "$(git -C "$(sb "$d")" rev-parse HEAD)" "$(git -C "$d" rev-parse "refs/oc-sync/$(sb_name "$d")")"
 }
 
-@test "a pull whose state file cannot be written removes the old one: the changes are applied, not offered again" {
-  local d="$BATS_TEST_TMPDIR/proj"
+@test "a pull whose state file cannot be written pulls nothing and keeps the state: the work is offered again" {
+  local d="$BATS_TEST_TMPDIR/proj" state
   project proj a
   echo agent >>"$(sb "$d")/a"
+  state="$(cat "$OC_STATE_DIR/$(sb_name "$d").env")"
   mkdir "$OC_STATE_DIR/$(sb_name "$d").env.tmp"
   run oc "$d" pull
   assert_failure
   assert_output --partial 'cannot write the state file'
+  assert_file_not_contains "$d/a" agent
+  assert_equal "$state" "$(cat "$OC_STATE_DIR/$(sb_name "$d").env")"
+}
+
+# A bin directory for PATH: from oc's first `git apply` on, the state file of the host checkout $1 cannot be written
+state_unwritable_after_apply() {
+  local bin="$BATS_TEST_TMPDIR/bin"
+  mkdir -p -- "$bin"
+  printf '#!/usr/bin/env bash\n[[ "$1" != apply ]] || mkdir -p -- "%s/%s.env.tmp"\nexec "%s" "$@"\n' \
+    "$OC_STATE_DIR" "$(sb_name "$1")" "$(command -v git)" >"$bin/git"
+  chmod +x "$bin/git"
+  printf '%s\n' "$bin"
+}
+
+@test "a pull that cannot record what it applied keeps the state: the next pull offers the changes again, as .rej" {
+  local d="$BATS_TEST_TMPDIR/proj" state
+  project proj a
+  echo agent >>"$(sb "$d")/a"
+  state="$(cat "$OC_STATE_DIR/$(sb_name "$d").env")"
+  PATH="$(state_unwritable_after_apply "$d"):$PATH" run oc "$d" pull
+  assert_failure
+  assert_output --partial 'offers them again'
   assert_file_contains "$d/a" agent
-  assert_file_not_exists "$OC_STATE_DIR/$(sb_name "$d").env"
+  assert_equal "$state" "$(cat "$OC_STATE_DIR/$(sb_name "$d").env")"
+  rmdir "$OC_STATE_DIR/$(sb_name "$d").env.tmp"
+  run oc "$d" pull
+  assert_success
+  assert_file_exists "$d/a.rej"
+  assert_output --partial 'state file updated'
+}
+
+@test "such a pull names the files it added: the next pull stops on them and goes on once they are moved aside" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  echo agent >>"$(sb "$d")/a"
+  echo new >"$(sb "$d")/n"
+  PATH="$(state_unwritable_after_apply "$d"):$PATH" run oc "$d" pull
+  assert_failure
+  assert_line --partial 'A n'
+  assert_file_exists "$d/n"
+  rmdir "$OC_STATE_DIR/$(sb_name "$d").env.tmp"
+  run oc "$d" pull
+  assert_failure
+  assert_output --partial 'nothing was applied'
+  rm "$d/n"
+  run oc "$d" pull
+  assert_success
+  assert_file_exists "$d/n"
+  assert_output --partial 'state file updated'
 }
 
 @test "pull brings the sandbox's uncommitted edits back, uncommitted" {
@@ -99,7 +147,7 @@ project() {
   assert_output --partial 'nothing to pull'
 }
 
-@test "pull keeps the host's commits: the sandbox's wait on a ref, its edits are applied" {
+@test "pull keeps the host's commits and the state: the sandbox's wait on a ref, the next pull goes on from there" {
   local d="$BATS_TEST_TMPDIR/proj" agent host
   project proj a
   echo agent >>"$(sb "$d")/a"
@@ -114,7 +162,106 @@ project() {
   assert_equal "$host" "$(git -C "$d" rev-parse HEAD)"
   assert_equal "$agent" "$(git -C "$d" rev-parse "refs/oc-sync/$(sb_name "$d")")"
   assert_file_contains "$d/a" agent
-  assert_file_not_exists "$OC_STATE_DIR/$(sb_name "$d").env"
+  assert_file_exists "$OC_STATE_DIR/$(sb_name "$d").env"
+  # The session goes on: the next pull brings what came after, once.
+  echo more >>"$(sb "$d")/a"
+  run oc "$d" pull
+  assert_success
+  assert_equal "$(printf 'a\nagent\nmore')" "$(cat "$d/a")"
+  assert_equal "$host" "$(git -C "$d" rev-parse HEAD)"
+  assert_equal "$agent" "$(git -C "$d" rev-parse "refs/oc-sync/$(sb_name "$d")")"
+  # A commit on top of a parked one moves that ref: one to merge.
+  git -C "$(sb "$d")" commit -qam "agent: more"
+  agent="$(git -C "$(sb "$d")" rev-parse HEAD)"
+  run oc "$d" pull
+  assert_success
+  assert_equal "$agent" "$(git -C "$d" rev-parse "refs/oc-sync/$(sb_name "$d")")"
+  run git -C "$d" for-each-ref --format='%(refname)' refs/oc-sync/
+  assert_output "refs/oc-sync/$(sb_name "$d")"
+}
+
+@test "the lock a session holds stops every command but pull" {
+  local d="$BATS_TEST_TMPDIR/proj" cmd
+  project proj a
+  echo agent >>"$(sb "$d")/a"
+  # A session holds this lock from before its push until the TUI ends: the test's shell stands in for it.
+  exec 9>"$OC_STATE_DIR/$(sb_name "$d").lock"
+  flock 9
+  for cmd in push stop rebuild; do
+    run oc "$d" "$cmd"
+    assert_failure
+    assert_output --partial 'another oc session is running'
+  done
+  run oc "$d"
+  assert_failure
+  assert_output --partial 'another oc session is running'
+  run oc "$d" pull
+  assert_success
+  assert_file_contains "$d/a" agent
+}
+
+@test "oc pull waits for a sync in flight" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a
+  echo agent >>"$(sb "$d")/a"
+  # Another oc holds the sync lock for two seconds.
+  (
+    exec 7>"$OC_STATE_DIR/$(sb_name "$d").sync.lock"
+    flock 7
+    sleep 2
+  ) &
+  sleep 0.2
+  run oc "$d" pull
+  assert_success
+  assert_file_contains "$d/a" agent
+}
+
+@test "alongside a session's TUI, oc pull brings the work back; the pull at exit brings the rest" {
+  local d="$BATS_TEST_TMPDIR/proj" bin="$BATS_TEST_TMPDIR/bin"
+  configured proj
+  printf 'a\n' >"$d/a"
+  git -C "$d" add a
+  git -C "$d" commit -qm a
+  mkdir -p -- "$bin"
+  # The TUI stand-in: every other command is refused alongside the session; the user pulls while the agent works.
+  cat >"$bin/opencode" <<EOF
+#!/usr/bin/env bash
+set -u
+for cmd in push stop rebuild ""; do
+  if (cd -- "$d" && bash "$OC" \$cmd) >"$bin/refused" 2>&1; then
+    echo "TUI FAIL: oc \$cmd ran alongside the session"; exit 4
+  fi
+  grep -q 'another oc session is running' "$bin/refused" || {
+    echo "TUI FAIL: oc \$cmd says something else"; cat "$bin/refused"; exit 4
+  }
+done
+echo agent >>"\$PWD/a"
+(cd -- "$d" && bash "$OC" pull) || { echo "TUI FAIL: oc pull alongside the session"; exit 5; }
+echo more >>"\$PWD/a"
+exit 7
+EOF
+  chmod +x "$bin/opencode"
+  export PATH="$bin:$PATH"
+  run oc "$d"
+  assert_equal 7 "$status"
+  refute_output --partial 'TUI FAIL'
+  assert_equal 2 "$(grep -c '^==> pull from' <<<"$output")"
+  # The first edit came with the pull alongside the session, the second with the one at exit.
+  assert_equal "$(printf 'a\nagent\nmore')" "$(cat "$d/a")"
+  assert_file_exists "$OC_STATE_DIR/$(sb_name "$d").env"
+}
+
+@test "a pull leaves the sandbox's index as the agent staged it" {
+  local d="$BATS_TEST_TMPDIR/proj"
+  project proj a b
+  echo agent >>"$(sb "$d")/a"
+  echo staged >"$(sb "$d")/b"
+  git -C "$(sb "$d")" add b
+  run oc "$d" pull
+  assert_success
+  assert_equal "$(printf ' M a\nM  b')" "$(git -C "$(sb "$d")" status --porcelain)"
+  assert_file_contains "$d/a" agent
+  assert_file_contains "$d/b" staged
 }
 
 @test "pull parks a commit the sandbox made on another branch: the host's branch keeps its commit" {
@@ -230,6 +377,22 @@ configured() {
   run grep -F -- "--annotation oc-repo=$(readlink -f -- "$d")" "$MOCK_LOG"
   assert_success
   run grep -q -- '^docker build --no-cache ' "$MOCK_LOG"
+  assert_success
+}
+
+@test "a rebuild stages the image directory's mise.toml and mise.lock symlinks" {
+  local d="$BATS_TEST_TMPDIR/proj" img="$XDG_CONFIG_HOME/openshell/images/opencode" repo="$BATS_TEST_TMPDIR/repo"
+  configured proj
+  mkdir -p "$repo"
+  echo tools >"$repo/mise.toml"
+  echo lock >"$repo/mise.lock"
+  ln -s "$repo/mise.toml" "$img/mise.toml"
+  ln -s "$repo/mise.lock" "$img/mise.lock"
+  run oc "$d" rebuild
+  assert_success
+  run grep -q '^docker build context: mise\.toml$' "$MOCK_LOG"
+  assert_success
+  run grep -q '^docker build context: mise\.lock$' "$MOCK_LOG"
   assert_success
 }
 

@@ -13,6 +13,13 @@
       }
     }
   },
+  "permissions": [
+    {
+      "action": "external_directory",
+      "effect": "allow",
+      "resource": "*"
+    }
+  ],
   "providers": {
     // The built-in provider is not redefined, only pointed at the profile's variable.
     "zai-coding-plan": {

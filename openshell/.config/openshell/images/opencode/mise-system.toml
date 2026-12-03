@@ -1,9 +1,0 @@
-# mise's system config, at /etc/mise/config.toml in the sandbox image.
-# Prebuilt musl builds: the image has no compiler toolchain for the source builds, and the python version list
-# would clone pyenv, which the network policy denies.
-[settings.python]
-compile = false
-
-[settings.node]
-compile = false
-flavor = "musl"

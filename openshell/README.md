@@ -20,7 +20,7 @@ The first `oc` builds the image and creates the sandbox.
 | Command            | Does                                                  |
 | ------------------ | ----------------------------------------------------- |
 | `oc [dir]`         | Sync in, run OpenCode, sync out.                      |
-| `oc pull [dir]`    | Bring the sandbox's commits and edits back.           |
+| `oc pull [dir]`    | Bring the sandbox's commits and edits back, anytime.  |
 | `oc push [dir]`    | Send your branch and uncommitted files.               |
 | `oc stop [dir]`    | Sync out, then stop the sandbox.                      |
 | `oc rebuild [dir]` | Rebuild the image even when its files did not change. |
@@ -36,6 +36,7 @@ A sandbox is named `oc-`, 6 characters of the directory's basename, and 8 of the
 1. **In:** `oc` sends your branch and working tree, including uncommitted edits.
    Your skills and OpenCode config go in as well, as does any openspec store the repository declares.
    `mise install` runs for the repository's tools.
+   This repository's are in the image already, installed from its `mise.lock` at build time.
 2. **Run:** OpenCode runs in the sandbox with placeholders instead of secrets.
    The only thing of yours it can see is the MCP downloads volume, which is mounted read-only.
    The MCP servers stay on the host, behind the `mcp-gateway` allowlist.
@@ -83,7 +84,10 @@ To rotate a secret, update the entry and run `oc setup` again.
 
 ## Limits
 
-- Your edits reach the sandbox at the next `oc`, and the agent's work reaches the host only through a pull.
+- Your edits reach the sandbox at the next `oc`, and the agent's work reaches the host only through a pull:
+  `oc pull` in another terminal, while the session runs, or the one at exit.
+- A pull that fast-forwards your branch resets the index: what you had staged on the host stays in its working tree,
+  unstaged.
 - gitignored files are not sent.
   A submodule goes in as a plain directory, and edits inside it stay there.
 - Stashes and commits on a branch the agent left stay in the sandbox.

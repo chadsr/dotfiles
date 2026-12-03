@@ -80,8 +80,12 @@ network_policies:
         access: read-only
         enforcement: enforce
       # node toolchains: the musl builds that the image's mise-system.toml asks for.
-      # mise 2026.4.23 and later fetches them from unofficial-builds.nodejs.org instead: allow that after an upgrade.
       - host: nodejs.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: unofficial-builds.nodejs.org
         port: 443
         protocol: rest
         access: read-only

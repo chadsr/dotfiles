@@ -8,7 +8,7 @@ IMAGE="openshell-opencode"
 IMAGE_DIR="$CFG/images/opencode"
 PROFILES_DIR="$CFG/profiles"
 POLICY_FILE="$CFG/policies/opencode.yaml"
-# The host's Docker MCP downloads, read-only by the driver's default; gateway.toml must allow driver config.
+# Mount of the host's Docker MCP downloads, read-only by the driver's default. gateway.toml must allow driver config.
 DOWNLOADS_VOLUME="docker-mcp-downloads"
 DOWNLOADS_MOUNT="$(printf '{"docker":{"mounts":[{"type":"volume","source":"%s","target":"/mnt/mcp-downloads"}]}}' \
   "$DOWNLOADS_VOLUME")"
@@ -39,7 +39,7 @@ die() {
   echo "ERROR: $*" >&2
   exit 1
 }
-# The sandbox and the project write the text this filters: control characters cannot reach the terminal.
+# Strip control characters from text the sandbox or the project wrote, before it reaches the terminal.
 clean() { sed -e $'s/\t/ /g' -e 's/[[:cntrl:]]/?/g'; }
 usage() {
   echo "usage: oc [dir] | oc push|pull|stop|rebuild [dir] | oc setup | oc ls" >&2
@@ -78,30 +78,42 @@ profiles() {
   ((${#PROFILE_FILES[@]} > 0)) || die "no profiles found in ${PROFILES_DIR}"
 }
 
+# Held by a session for its whole life
 lock() {
   mkdir -p -- "$STATE_DIR"
   exec 9>"$STATE_DIR/$SANDBOX_NAME.lock"
-  flock -n 9 || die "another oc session is running for this repository"
+  flock -n 9 || die "another oc session is running for this repository: only oc pull runs alongside it"
+}
+# Serializes every push and pull
+sync_lock() {
+  local i
+  mkdir -p -- "$STATE_DIR"
+  exec 7>"$STATE_DIR/$SANDBOX_NAME.sync.lock"
+  for ((i = 0; i < 60; i++)); do
+    flock -n 7 && return 0
+    sleep 1
+  done
+  return 1
 }
 
 # CLI calls: no login shell, stdin closed, lock fds closed.
-sx() { openshell sandbox exec --no-login-shell "$SANDBOX_NAME" "$@" </dev/null 8>&- 9>&-; }
+sx() { openshell sandbox exec --no-login-shell "$SANDBOX_NAME" "$@" </dev/null 7>&- 8>&- 9>&-; }
 rsh() {
   local text
   text="$(<"$SANDBOX_LIB")" || die "cannot read $SANDBOX_LIB"
   sx -- sh -c "$text" oc "$@"
 }
-up() { openshell sandbox upload "$SANDBOX_NAME" "$@" </dev/null 8>&- 9>&-; }
-down() { openshell sandbox download "$SANDBOX_NAME" "$@" </dev/null 8>&- 9>&-; }
+up() { openshell sandbox upload "$SANDBOX_NAME" "$@" </dev/null 7>&- 8>&- 9>&-; }
+down() { openshell sandbox download "$SANDBOX_NAME" "$@" </dev/null 7>&- 8>&- 9>&-; }
 
-# Makes sure the gateway token file exists, else MCP is refused; the gateway reads the file at start only.
+# Ensure the gateway token file exists: without it MCP is refused. The gateway reads it only at start.
 mcp_token() {
   local out
   if ! command -v docker-mcp-token >/dev/null; then
     echo "WARNING: docker-mcp-token not found (stow the docker package); MCP servers will be refused" >&2
     return 0
   fi
-  out="$(docker-mcp-token 9>&-)" || echo "WARNING: no gateway token; MCP servers will be refused" >&2
+  out="$(docker-mcp-token 7>&- 9>&-)" || echo "WARNING: no gateway token; MCP servers will be refused" >&2
   if [[ "$out" == changed ]]; then
     log "gateway token changed: run oc setup to pass it to the OpenShell provider"
     if systemctl --user is-active --quiet docker-mcp-gateway.service; then
@@ -137,18 +149,18 @@ create_sandbox() {
   local profile id
   for profile in "${PROFILE_FILES[@]}"; do
     id="$(profile_id "$profile")"
-    openshell provider get "$id" >/dev/null 2>&1 9>&- || die "provider ${id} not found: run 'oc setup'"
+    openshell provider get "$id" >/dev/null 2>&1 7>&- 9>&- || die "provider ${id} not found: run 'oc setup'"
     providers+=(--provider "$id")
   done
   log "sandbox create: ${SANDBOX_NAME} (repo ${TOP} -> ${TARGET})"
   downloads_volume
   # --detach: return once the sandbox exists.
   openshell sandbox create --detach --from "$IMAGE" "${providers[@]}" --policy "$POLICY_FILE" \
-    --driver-config-json "$DOWNLOADS_MOUNT" --name "$SANDBOX_NAME" --annotation "oc-repo=$TOP" 9>&- || return 1
+    --driver-config-json "$DOWNLOADS_MOUNT" --name "$SANDBOX_NAME" --annotation "oc-repo=$TOP" 7>&- 9>&- || return 1
   rsh marker "$MARKER"
 }
 
-# Unsynced work: the sandbox's tree or HEAD moved past what the last sync recorded; unknown counts as moved.
+# True when the sandbox's tree or HEAD differ from the last sync, or cannot be read.
 unsynced() {
   local have
   have="$(rsh unsynced "$TARGET" 2>/dev/null)" || return 0
@@ -161,7 +173,7 @@ recreate_sandbox() {
     die "${SANDBOX_NAME} holds unsynced work or cannot be read; nothing was deleted." \
       "Pull it with 'oc pull ${TOP}', or delete $STATE to discard it"
   fi
-  # Each store's checkout counts too, also one the project no longer declares.
+  # A store's checkout counts too, even one the project no longer declares.
   for st in "$STATE_DIR/$SANDBOX_NAME.store-"*.env; do
     [[ -f "$st" ]] || continue
     dir="$(sed -n 's/^dir=//p' "$st")"
@@ -169,13 +181,13 @@ recreate_sandbox() {
     in_store "$dir" "$st" unsynced || rc=$?
     if ((rc == 2)); then
       die "the host checkout ${dir} of a store in ${SANDBOX_NAME} is gone; nothing was deleted." \
-        "Restore it and pull with 'oc pull ${TOP}', or delete ${st} to discard the work"
+        "Restore it and run 'oc pull ${TOP}', or delete ${st} to discard the work"
     fi
-    ((rc == 1)) || die "a store checkout in ${SANDBOX_NAME} (state file ${st}) holds unsynced work or cannot be" \
-      "brought back; nothing was deleted. Pull it with 'oc pull ${TOP}', or delete ${st} to discard it"
+    ((rc == 1)) || die "a store checkout in ${SANDBOX_NAME} holds unsynced work or cannot be read (state file ${st});" \
+      "nothing was deleted. Run 'oc pull ${TOP}', or delete ${st} to discard it"
   done
   log "$1: recreating ${SANDBOX_NAME}"
-  openshell sandbox delete "$SANDBOX_NAME" >/dev/null 9>&- || return 1
+  openshell sandbox delete "$SANDBOX_NAME" >/dev/null 7>&- 9>&- || return 1
   rm -f -- "$STATE" "$STATE_DIR/$SANDBOX_NAME.store-"*.env
   create_sandbox
 }
@@ -183,7 +195,7 @@ recreate_sandbox() {
 # Prints `sandbox get`: exit 2 when there is no such sandbox, exit 1 when it cannot be read.
 sandbox_info() {
   local info
-  if ! info="$(openshell sandbox get "$SANDBOX_NAME" 2>"$WORK/stderr" 9>&-)"; then
+  if ! info="$(openshell sandbox get "$SANDBOX_NAME" 2>"$WORK/stderr" 7>&- 9>&-)"; then
     if grep -q 'sandbox not found' "$WORK/stderr"; then return 2; fi
     cat "$WORK/stderr" >&2
     echo "ERROR: cannot read sandbox ${SANDBOX_NAME}" >&2
@@ -198,7 +210,7 @@ start_sandbox() {
   info="$(sandbox_info)" || return $?
   [[ "$(awk '/Phase:/{print $NF; exit}' <<<"$info")" == Ready ]] && return 0
   log "sandbox start: ${SANDBOX_NAME}"
-  if ! out="$(openshell sandbox start "$SANDBOX_NAME" 2>&1 9>&-)"; then
+  if ! out="$(openshell sandbox start "$SANDBOX_NAME" 2>&1 7>&- 9>&-)"; then
     echo "ERROR: sandbox ${SANDBOX_NAME} does not start" >&2
     [[ -n "$out" ]] && echo "$out" >&2
     return 1
@@ -212,10 +224,10 @@ reconcile() {
   profiles
   # The sandbox gets the stored copy of a profile.
   sha256sum --check --status "$STATE_DIR/profiles.sha256" 2>/dev/null ||
-    die "run 'oc setup': a profile in ${PROFILES_DIR} changed since the last one, or there was none"
-  # --check misses an added profile, which would make the marker recreate the sandbox.
+    die "run 'oc setup': a profile in ${PROFILES_DIR} changed since the last setup, or there was none"
+  # --check misses an added profile: its provider may not exist yet, and a recreate would delete the sandbox first.
   (($(wc -l <"$STATE_DIR/profiles.sha256") == ${#PROFILE_FILES[@]})) ||
-    die "run 'oc setup': a profile in ${PROFILES_DIR} was added since the last one"
+    die "run 'oc setup': a profile in ${PROFILES_DIR} was added since the last setup"
   work_dir
   command -v docker >/dev/null || die "docker not found"
   INPUTS="$(cd -- "$IMAGE_DIR" && find -L . -type f -exec sha256sum {} + | sort | sha256sum | cut -c1-12)"
@@ -247,17 +259,16 @@ pull_fail() {
 # $1 (sandbox or checkout) is gone: the pull counts as done.
 gone() {
   GONE=$1
-  echo "ERROR: ${SANDBOX_NAME}:${TARGET} is gone; what changed there since the last sync cannot be pulled." \
-    "Its state file is removed" >&2
+  echo "ERROR: ${SANDBOX_NAME}:${TARGET} is gone: its unsynced changes are lost. Its state file is removed" >&2
   rm -f -- "$STATE"
 }
 
-# The files git apply drops from a patch (missing on the host, or already there); the context a clash prints is skipped.
+# The files git apply skips (missing on the host, or already there). The context a clash prints is left out.
 dropped_files() {
   awk '/^error: while searching for:$/ { skip = 1; next }
     skip && /^error: patch failed: / { skip = 0; next }
     !skip && /^error: / { sub(/^error: /, "  "); print }
-    END { if (skip) print "  (the output of git apply ends inside a clash: not read)" }' <<<"$1"
+    END { if (skip) print "  (git apply output ends inside a clash: the rest is not read)" }' <<<"$1"
 }
 
 # Keep the patch git apply could not apply in full: the .rej files hold only the rejected hunks. Prints its path.
@@ -269,7 +280,7 @@ keep_patch() {
 
 # Bring the sandbox's edits back as one patch and its commits as a fast-forward.
 pull() {
-  local base head0 branch0 have now c ff="" out tip keep=1 rej="" err rejected ref parked dropped rc=0
+  local base head0 branch0 have now c ff="" out tip rej="" err rejected ref parked dropped rc=0
   TIP=""
   if [[ ! -f "$STATE" ]]; then
     log "nothing to pull (no state file for ${SANDBOX_NAME})"
@@ -316,6 +327,11 @@ pull() {
     log "nothing to pull"
     return
   fi
+  # Write the state file unchanged first: when it cannot be written, nothing below touches the host tree.
+  save_state "$branch0" "$head0" "$base" || {
+    echo "ERROR: cannot write the state file ${STATE}: nothing was pulled, the work is still in ${SANDBOX_NAME}" >&2
+    return 1
+  }
   log "pull from ${SANDBOX_NAME}:${TARGET}"
   clean <"$out/changes" | sed 's/^/  /'
   tip="$c"
@@ -323,25 +339,26 @@ pull() {
   if [[ -f "$out/repo.bundle" ]]; then
     tip="$(git bundle list-heads "$out/repo.bundle")"
     tip="${tip%% *}"
-    # An earlier pull may have parked commits under the plain name: they stay when the branch does not contain them.
+    # An earlier pull's parked commits keep the plain ref: the new ones get a suffixed one unless they contain them.
+    git fetch -q "$out/repo.bundle" HEAD || pull_fail fetch || return
     ref="refs/oc-sync/$SANDBOX_NAME"
     if parked="$(git rev-parse -q --verify "$ref" 2>/dev/null)" &&
-      ! git merge-base --is-ancestor "$parked" HEAD 2>/dev/null; then
+      ! git merge-base --is-ancestor "$parked" "$tip" 2>/dev/null; then
       ref+="-${tip:0:7}"
     fi
-    git fetch -q "$out/repo.bundle" "+HEAD:$ref" || pull_fail fetch || return
+    git update-ref "$ref" "$tip" || pull_fail "park ${ref#refs/}" || return
   fi
   if [[ -s "$out/worktree.patch" ]]; then
-    # --check touches nothing; an entry git drops gets no .rej file.
+    # --check touches nothing. It catches the files git apply skips, which would get no .rej file.
     err="$(git apply --check --reject --whitespace=nowarn "$out/worktree.patch" 2>&1)"
     dropped="$(dropped_files "$err")"
     if [[ -n "$dropped" ]]; then
       rejected="$(keep_patch)"
       {
-        echo "ERROR: nothing was applied: git apply drops a file of the sandbox's changes" \
-          "(missing on the host, or you created one with that name)"
+        echo "ERROR: nothing was applied: git apply skips a file the sandbox changed (deleted on the host, or a" \
+          "new file that already exists here)"
         clean <<<"$dropped"
-        echo "  the patch is kept in ${rejected}. Set the host file right and run 'oc pull ${TOP}'," \
+        echo "  patch kept in ${rejected}. Restore or move aside that file and run 'oc pull ${TOP}'," \
           "or delete $STATE to discard the sandbox's work"
       } >&2
       return 1
@@ -355,37 +372,30 @@ pull() {
     fi
   fi
   if [[ -f "$out/repo.bundle" ]]; then
-    # "ff" is checked here: a reset that fails leaves the branch alone, the commits stay reachable in refs/oc-sync.
-    # A merge, cherry-pick or revert in progress on the host is left alone too: the reset would end it.
+    # Reset only when every check passes: otherwise the branch is left alone and the commits stay in refs/oc-sync.
+    # A merge, cherry-pick or revert in progress is never ended by that reset.
     if [[ -n "$ff" && "$(git rev-parse HEAD)" == "$head0" &&
       "$(git rev-parse --abbrev-ref HEAD)" == "$branch0" ]] && ! git rev-parse -q --verify MERGE_HEAD >/dev/null &&
       ! git rev-parse -q --verify CHERRY_PICK_HEAD >/dev/null && ! git rev-parse -q --verify REVERT_HEAD >/dev/null &&
       git merge-base --is-ancestor "$head0" "$tip" && git reset -q "$tip"; then
       echo "  fast-forward $branch0 to $tip"
     else
-      echo "  $branch0 is not fast-forwarded (it moved on the host since launch, a merge is in progress, or the" \
-        "sandbox's commits are on another branch or no longer sit on top of it): the sandbox's commits stay in" \
-        "${ref#refs/} (git merge ${ref#refs/}) and its changes are applied as uncommitted edits"
-      keep=0
+      echo "  $branch0 not fast-forwarded (a merge is in progress, the branch moved since launch, or the sandbox's" \
+        "commits sit elsewhere). Commits kept in ${ref#refs/}: git merge ${ref#refs/}. Changes applied uncommitted"
     fi
   elif [[ "$(git rev-parse HEAD)" != "$tip" ]]; then
-    echo "  no commits to bring over: $branch0 keeps its commit, the sandbox is at $(clean <<<"$tip")"
-    keep=0
+    echo "  no new commits in the sandbox (it is at $(clean <<<"$tip")): $branch0 keeps its commit"
   fi
   TIP="$tip"
-  if ((keep)); then
-    save_state "$branch0" "$TIP" "$now" || {
-      # The old state file would offer the applied changes again, and git apply would stop on the files they added.
-      rm -f -- "$STATE" 2>/dev/null || echo "  delete $STATE by hand: until then the next push stops at its pull" >&2
-      echo "ERROR: cannot write the state file ${STATE}: the changes are applied; without a state file" \
-        "the next push sends a full bundle" >&2
-      return 1
-    }
-    log "done: ${rej}state file updated"
-  else
-    rm -f -- "$STATE"
-    log "done: ${rej}state file removed (the next push sends a full bundle)"
-  fi
+  # TIP is the base of the next pull even when the commits were parked: the session goes on from there.
+  save_state "$branch0" "$TIP" "$now" || {
+    echo "ERROR: cannot write the state file ${STATE}: the changes are applied, but the old state remains and" \
+      "offers them again at the next pull. That pull stops on the added files below: move them aside and pull" \
+      "again. Keep the state file while the sandbox has newer work" >&2
+    grep '^A'$'\t' "$out/changes" | clean | sed 's/^/  /' >&2 || true
+    return 1
+  }
+  log "done: ${rej}state file updated"
 }
 
 # Copy the host's skills, opencode config and openspec config into the sandbox.
@@ -416,7 +426,7 @@ home_files() {
 push() {
   local old head branch base commit range=() deleted=() rc=0 k v
   work_dir
-  # Also without a state file: after a pull that parked the commits, a stopped sandbox still needs a start.
+  # Also without a state file: the sandbox may be stopped and need a start anyway.
   start_sandbox || rc=$?
   if ((rc == 2)); then
     gone sandbox
@@ -450,7 +460,7 @@ push() {
   ((${#deleted[@]})) && sx --workdir "$TARGET" -- rm -f -- "${deleted[@]}"
   up . "$TARGET"
   rsh subs "$TARGET"
-  # A store's push leaves them to the project's.
+  # A store's push skips these: the project's push just sent them.
   [[ -n "${SKIP_HOME_FILES:-}" ]] || home_files
   base="$(rsh tree "$TARGET")"
   for k in user.name user.email; do
@@ -475,7 +485,7 @@ in_store() {
     # One sync per store at a time: two sandboxes may declare the same store.
     exec 8>"$STATE_DIR/store-${id%.env}.lock"
     flock -n 8 || {
-      echo "ERROR: another oc session syncs the store ${id%.env} right now; run this command again when it is done" >&2
+      echo "ERROR: store ${id%.env} is being synced by another oc session; try again when it is done" >&2
       exit 3
     }
     [[ -e "$1/.git" ]] || exit 2
@@ -515,8 +525,8 @@ find_store() {
     return
   fi
   work_dir
-  # Complete even when openspec exits with an error: a store this machine does not know is an error.
-  json="$(cd -- "$d" && openspec context --json 2>"$WORK/stderr" 9>&-)" || true
+  # Read the output even when openspec fails: an unknown store is reported as an error, with a message and fix.
+  json="$(cd -- "$d" && openspec context --json 2>"$WORK/stderr" 7>&- 9>&-)" || true
   if [[ -z "$json" ]]; then
     echo "WARNING: openspec printed nothing for ${cfg}; store ${STORE_ID} is not synced:" \
       "$(head -n 1 "$WORK/stderr" | clean)" >&2
@@ -559,14 +569,13 @@ find_store() {
   fi
 }
 
-# Register the store's sandbox checkout with openspec; a second run changes nothing, so it follows every push.
+# Register the store's checkout with openspec. Repeated runs change nothing, so it runs after every push.
 register_store() {
   local out
   if out="$(sx -- openspec store register "$STORE_TARGET" 2>&1)"; then
     log "openspec store: ${STORE_ID} at ${STORE_TARGET}"
   else
-    echo "WARNING: openspec in the sandbox did not register store ${STORE_ID}" \
-      "(an image from before openspec was added?): $(clean <<<"$out")" >&2
+    echo "WARNING: openspec in the sandbox did not register store ${STORE_ID}: $(clean <<<"$out")" >&2
   fi
 }
 
@@ -600,9 +609,15 @@ pull_all() {
 
 # Pull when the TUI ends, whatever its exit status.
 finish() {
-  # A second signal must not cut the pull on exit: a step it reaches fails with its message instead.
+  # Ignore further signals: they must not cut the pull on exit short.
   trap : INT TERM HUP
-  pull_all || echo "ERROR: the work is still in sandbox ${SANDBOX_NAME}. retry with: oc pull ${TOP}" >&2
+  # An oc pull may still be running alongside the session; sync_lock waits for it.
+  if sync_lock; then
+    pull_all || echo "ERROR: the work is still in sandbox ${SANDBOX_NAME}: retry with 'oc pull ${TOP}'" >&2
+  else
+    echo "ERROR: an oc pull of ${TOP} did not end within a minute; the work is still in sandbox ${SANDBOX_NAME}:" \
+      "retry with 'oc pull ${TOP}'" >&2
+  fi
   cleanup
 }
 
@@ -611,6 +626,8 @@ session() {
   # shellcheck disable=SC2031  # TARGET only changes inside in_store's subshell
   workdir="$TARGET/$PREFIX"
   trap finish EXIT
+  # The TUI runs without the lock: oc pull brings the agent's work back meanwhile. finish takes the lock again.
+  exec 7>&-
   openshell sandbox exec "$SANDBOX_NAME" --workdir "${workdir%/}" -- opencode || status=$?
   exit "$status"
 }
@@ -671,7 +688,7 @@ setup() {
   done
   mkdir -p -- "$STATE_DIR"
   sha256sum "${PROFILE_FILES[@]}" >"$STATE_DIR/profiles.sha256"
-  log "setup done. A changed profile or policy reaches existing sandboxes when oc recreates them"
+  log "setup done: changed profiles and policies take effect when oc recreates a sandbox"
 }
 
 CMD=session
@@ -711,8 +728,9 @@ SANDBOX_NAME="oc-${REPO_BASE}-$(printf '%s' "$TOP" | sha1sum | cut -c1-8)"
 STATE="$STATE_DIR/$SANDBOX_NAME.env"
 PREFIX="$(git -C "$REPO_DIR" rev-parse --show-prefix)"
 cd -- "$TOP"
-# First, before anything that prompts or takes time.
-lock
+# Lock first, before anything slow. Only pull runs alongside a session: it takes the sync lock alone.
+[[ "$CMD" == pull ]] || lock
+sync_lock || die "another oc command has held this repository's sync lock for a minute: try again when it is done"
 find_store
 
 case "$CMD" in
@@ -721,7 +739,7 @@ push | pull)
   ;;
 stop)
   pull_all || die "not stopping ${SANDBOX_NAME}: the pull failed and its work would stay inside"
-  [[ "$GONE" == sandbox ]] || openshell sandbox stop "$SANDBOX_NAME" 9>&-
+  [[ "$GONE" == sandbox ]] || openshell sandbox stop "$SANDBOX_NAME" 7>&- 9>&-
   ;;
 rebuild)
   REBUILD=1
