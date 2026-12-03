@@ -28,6 +28,8 @@ RUN addgroup -g 1000 opencode \
 COPY --chown=1000:1000 sandbox.jsonc /sandbox/opencode.jsonc
 COPY --chown=1000:1000 --from=plugins /out /sandbox/.cache/opencode/npm/@tarquinen/opencode-dcp@latest/1
 COPY --chown=1000:1000 --from=plugins /out-ponytail /sandbox/.cache/opencode/npm/@dietrichgebert/ponytail@latest/1
+# retry is a symlink into opencode/.config/opencode/plugins/retry; oc dereferences it.
+COPY --chown=1000:1000 retry /sandbox/.config/opencode/plugins/retry
 COPY --from=plugins /stage/ /usr/local/
 COPY mise.sh /etc/profile.d/mise.sh
 COPY mise-system.toml /etc/mise/config.toml

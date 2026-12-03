@@ -143,6 +143,7 @@ zed/.local/share/zed/extensions/*
 !opencode/.config/opencode/cli.json
 !opencode/.config/opencode/dcp.jsonc
 !opencode/.config/opencode/opencode.jsonc
+!opencode/.config/opencode/plugins/
 !opencode/.config/opencode/sandbox
 !opencode/.config/opencode/sandbox/**
 !openspec/.local/share/openspec/shared/.gitkeep
