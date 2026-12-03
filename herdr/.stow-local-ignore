@@ -1,2 +1,3 @@
 # deployed by setup.sh as real files (sheprd issue #1454)
 ^/\.config/herdr-automate
+^/\.config/herdr/.config.toml.gpui-lock
