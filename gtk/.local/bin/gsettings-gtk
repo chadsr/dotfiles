@@ -6,7 +6,8 @@
 set -euo pipefail
 trap 'echo "Error!"' ERR INT
 
-gnome_schema="org.gnome.desktop.interface"
+gnome_interface_schema="org.gnome.desktop.interface"
+gnome_preferences_schema="org.gnome.desktop.wm.preferences"
 
 config="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0/settings.ini"
 if [[ ! -f "$config" ]] && [[ ! -L "$config" ]]; then exit 1; fi
@@ -16,16 +17,18 @@ icon_theme="$(grep 'gtk-icon-theme-name' "$config" | sed 's/.*\s*=\s*//')"
 cursor_theme="$(grep 'gtk-cursor-theme-name' "$config" | sed 's/.*\s*=\s*//')"
 cursor_size="$(grep 'gtk-cursor-theme-size' "$config" | sed 's/.*\s*=\s*//')"
 font_name="$(grep 'gtk-font-name' "$config" | sed 's/.*\s*=\s*//')"
+decoration_layout="$(grep 'gtk-decoration-layout' "$config" | sed 's/.*\s*=\s*//')"
 
 # gsettings list-keys org.gnome.desktop.interface
-gsettings set "$gnome_schema" gtk-theme "$gtk_theme"
-gsettings set "$gnome_schema" icon-theme "$icon_theme"
-gsettings set "$gnome_schema" cursor-theme "$cursor_theme"
-gsettings set "$gnome_schema" cursor-size "$cursor_size"
-gsettings set "$gnome_schema" font-name "$font_name"
-gsettings set "$gnome_schema" font-antialiasing "rgba"
-gsettings set "$gnome_schema" font-hinting "slight"
-gsettings set "$gnome_schema" toolbar-style "both-horiz"
-gsettings set "$gnome_schema" toolbar-icons-size "small"
-gsettings set "$gnome_schema" color-scheme "prefer-dark"
-gsettings set "$gnome_schema" gtk-enable-primary-paste false
+gsettings set "$gnome_interface_schema" color-scheme "prefer-dark"
+gsettings set "$gnome_interface_schema" cursor-size "$cursor_size"
+gsettings set "$gnome_interface_schema" cursor-theme "$cursor_theme"
+gsettings set "$gnome_interface_schema" font-antialiasing "rgba"
+gsettings set "$gnome_interface_schema" font-hinting "slight"
+gsettings set "$gnome_interface_schema" font-name "$font_name"
+gsettings set "$gnome_interface_schema" gtk-enable-primary-paste false
+gsettings set "$gnome_interface_schema" gtk-theme "$gtk_theme"
+gsettings set "$gnome_interface_schema" icon-theme "$icon_theme"
+gsettings set "$gnome_interface_schema" toolbar-icons-size "small"
+gsettings set "$gnome_interface_schema" toolbar-style "both-horiz"
+gsettings set "$gnome_preferences_schema" button-layout "$decoration_layout"
