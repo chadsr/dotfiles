@@ -41,6 +41,7 @@
   },
   "model": "zai-coding-plan/glm-5.4",
   "permissions": [
+    // Ask outside the project
     {
       "action": "external_directory",
       "effect": "ask",
@@ -50,12 +51,6 @@
       "action": "external_directory",
       "effect": "allow",
       "resource": "/tmp/opencode/**"
-    },
-    {
-      "action": "external_directory",
-      "effect": "allow",
-      // The openspec stores oc syncs into the sandbox.
-      "resource": "/sandbox/openspec/stores/**"
     },
     {
       "action": "external_directory",
@@ -72,8 +67,8 @@
     "@tarquinen/opencode-dcp@latest",
     "@dietrichgebert/ponytail@latest"
   ],
-  // Deny wildcard and root for every agent. `?` matches one char.
   "policies": [
+    // Deny wildcard and root for every agent
     {
       "action": "tool.use",
       "effect": "deny",
@@ -95,18 +90,11 @@
       "effect": "deny",
       "resource": "shell:gh*"
     },
-    // Keep placeholders out of the conversation: OpenShell 403s every later request (ai-openshell/openshell#5832).
     {
       "action": "tool.use",
       "effect": "deny",
-      "resource": "shell:*service.json*"
+      "resource": "external_directory:*/.local/state/docker-mcp-gateway/*"
     },
-    {
-      "action": "tool.use",
-      "effect": "deny",
-      "resource": "read:*/opencode/service.json"
-    },
-    // The gateway token: a file, so it stays out of the conversation too.
     {
       "action": "tool.use",
       "effect": "deny",
@@ -117,11 +105,48 @@
       "effect": "deny",
       "resource": "read:*/docker-mcp-gateway/token"
     },
+    // Opencode auth/state/logs denied for every tool
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "external_directory:*/.local/share/opencode/*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "allow",
+      "resource": "external_directory:*/.local/share/opencode/log/*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*opencode/auth.json*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "read:*/opencode/auth.json"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*service.json*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "read:*/opencode/service.json"
+    },
     {
       "action": "tool.use",
       "effect": "deny",
       "resource": "shell:opencode api *"
     },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:opencode auth*"
+    },
+    // Deny shell commands naming a secret variable
     {
       "action": "tool.use",
       "effect": "deny",
@@ -145,7 +170,27 @@
     {
       "action": "tool.use",
       "effect": "deny",
-      "resource": "shell:*/environ*"
+      "resource": "shell:export"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:export -p*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:set"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "shell:*/proc/*/environ*"
+    },
+    {
+      "action": "tool.use",
+      "effect": "deny",
+      "resource": "read:/proc/*/environ*"
     }
   ],
   "update": "disable",
