@@ -361,13 +361,16 @@ provenance = "github-attestations"
 
 [[tools."npm:stylelint"]]
 version = "18.2.0"
-aube = { path = ".mise/locks/npm-stylelint/18.2.0", digest = "sha256:51d29c52353546d34a9e165229311374de41628d89ebae80542e5dfb080f6524" }
+aube = { path = ".mise/locks/npm-stylelint/18.2.0", digest = "sha256:984098b4e4facf0a6202e532d61d733125bc811a9740256ef8eac8db9e3d4d76" }
 backend = "npm:stylelint"
 specifiers = ["latest"]
 
+[tools."npm:stylelint".provenance]
+repository = "github.com/stylelint/stylelint"
+
 [[tools."npm:stylelint-config-standard"]]
 version = "41.1.0"
-aube = { path = ".mise/locks/npm-stylelint-config-standard/41.1.0", digest = "sha256:cb9b4d91d1befa02747472aa176949651b03a9fb526186b5834b62e3f7b5153d" }
+aube = { path = ".mise/locks/npm-stylelint-config-standard/41.1.0", digest = "sha256:010493af78eb7a9d794387820ca1c9770705dde49fbb73612166f3e99f7b3761" }
 backend = "npm:stylelint-config-standard"
 specifiers = ["latest"]
 
