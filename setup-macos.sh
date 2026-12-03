@@ -153,12 +153,12 @@ install_sshd_config() {
     } >"$sshd_config_new"
     sudo cp "$sshd_config_new" /etc/ssh/sshd_config
   fi
-  rsync_system_config macos/
   sudo /usr/sbin/sshd -t
 }
 
 # The group must exist before sshd reads AllowGroups, or the next login locks out
 ensure_group_member
+rsync_system_config macos/
 install_sshd_config
 
 gpg-connect-agent reloadagent /bye || {
