@@ -7,15 +7,6 @@ hl.on("hyprland.start", function()
   hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/gsettings-gtk")
 end)
 
--- █▀▀ █▄░█ █░█
--- ██▄ █░▀█ ▀▄▀
-
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
-
-hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
-hl.env("XDG_SESSION_DESKTOP", "Hyprland")
-hl.env("XDG_SESSION_TYPE", "wayland")
-
 hl.config({
   ecosystem = {
     enforce_permissions = true,
