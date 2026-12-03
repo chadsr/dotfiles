@@ -360,17 +360,14 @@ url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012788"
 provenance = "github-attestations"
 
 [[tools."npm:stylelint"]]
-version = "18.1.0"
-aube = { path = ".mise/locks/npm-stylelint/18.1.0", digest = "sha256:39a4ee564938895b036c9e5efdd3f0906b548b9a4c67a9361d1ea0bd2d24c94d" }
+version = "18.2.0"
+aube = { path = ".mise/locks/npm-stylelint/18.2.0", digest = "sha256:51d29c52353546d34a9e165229311374de41628d89ebae80542e5dfb080f6524" }
 backend = "npm:stylelint"
 specifiers = ["latest"]
 
-[tools."npm:stylelint".provenance]
-repository = "github.com/stylelint/stylelint"
-
 [[tools."npm:stylelint-config-standard"]]
 version = "41.1.0"
-aube = { path = ".mise/locks/npm-stylelint-config-standard/41.1.0", digest = "sha256:9edcaabb8292e4e2fa24e6b90e3c2888308ec0234665fe9fef97af753888660a" }
+aube = { path = ".mise/locks/npm-stylelint-config-standard/41.1.0", digest = "sha256:cb9b4d91d1befa02747472aa176949651b03a9fb526186b5834b62e3f7b5153d" }
 backend = "npm:stylelint-config-standard"
 specifiers = ["latest"]
 

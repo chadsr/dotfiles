@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "stylelint": "18.1.0"
+    "stylelint": "18.2.0"
   },
   "name": "mise-npm-install",
   "private": true
