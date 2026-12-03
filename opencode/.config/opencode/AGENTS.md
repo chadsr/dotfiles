@@ -1,8 +1,8 @@
 ## Tool selection
 
 - Use the most specialized tool: find it with `search` in `execute`
-  (MCP tools mostly under `MCP_GATEWAY`), querying nouns, not verbs.
-- Web search tools are fallbacks for when no better tool fits; never guess URLs.
+  (`MCP_GATEWAY` is a MCP tools catalog); querying nouns, not verbs.
+- Never type a URL from memory; only `webfetch` URLs already in the conversation.
 - On an auth failure or a clearly down service, stop and report the failing tool and its error; don't retry,
   switch tools, or work around it.
 - Other tool errors can be retried with a corrected call, but a permission denial is never retried under another name.
