@@ -39,14 +39,11 @@
     "config:recommended",
     ":rebaseStalePrs",
     ":semanticCommits",
-    ":semanticCommitScope(deps)",
     "helpers:pinGitHubActionDigests"
   ],
   "git-submodules": {
-    "enabled": true
+    "enabled": true // beta, needs opting in manually
   },
-  "internalChecksAsSuccess": true,
-  "internalChecksFilter": "strict",
   "lockFileMaintenance": {
     "enabled": true
   },
@@ -59,6 +56,11 @@
       "matchFileNames": ["/^\\.mise/"]
     },
     {
+      "enabled": false,
+      "matchManagers": ["mise"],
+      "matchUpdateTypes": ["lockFileMaintenance"]
+    },
+    {
       "groupName": "docker MCP servers",
       "matchFileNames": [
         "docker/.docker/mcp/catalogs/*.yaml",
@@ -68,7 +70,7 @@
     },
     {
       "groupName": "mise tools",
-      "matchFileNames": ["mise.toml"]
+      "matchManagers": ["mise"]
     },
     {
       "groupName": "git submodules",
@@ -83,7 +85,6 @@
       "matchDepNames": ["hk", "jdx/hk"]
     }
   ],
-  "prCreation": "not-pending",
   // Every Monday, UTC.
   "schedule": ["* * * * 1"]
 }
