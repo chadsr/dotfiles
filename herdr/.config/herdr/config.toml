@@ -6,3 +6,21 @@ enabled = false
 
 [ui.toast]
 delivery = "system"
+
+[ui.sidebar]
+
+[ui.sidebar.agents]
+rows = [
+  [
+    "state_icon",
+    "machine",
+    "workspace",
+    "tab",
+  ],
+  [
+    "agent",
+  ],
+  [
+    "state_text",
+  ],
+]
