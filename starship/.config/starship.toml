@@ -115,8 +115,11 @@ cherry_pick = '[🍒 PICKING](bold red)'
 
 [git_commit]
 style = "bg:surface0 fg:sapphire"
-commit_hash_length = 4
+commit_hash_length = 8
 tag_symbol = '🔖 '
+tag_disabled = false
+only_detached = false
+format = '[\($hash$tag\) ]($style)'
 
 [nodejs]
 symbol = ""
