@@ -45,3 +45,6 @@ agent_title = true
 [edge_light]
 trail = 25
 width = 2
+
+[remote]
+enabled = true
