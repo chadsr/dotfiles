@@ -5,7 +5,7 @@ services:
     image: busybox:stable-musl@sha256:3c6ae8008e2c2eedd141725c30b20d9c36b026eb796688f88205845ef17aa213
     # A new volume is root's; the servers write as uid 1000.
     user: 0:0
-    command: chown 1000:1000 /mnt/mcp-downloads
+    command: sh -c 'chown 0 /mnt/mcp-downloads && mkdir /mnt/mcp-downloads/.keep 2>/dev/null; chown 1000:1000 /mnt/mcp-downloads /mnt/mcp-downloads/.keep'
     cap_drop:
       - ALL
     cap_add:
