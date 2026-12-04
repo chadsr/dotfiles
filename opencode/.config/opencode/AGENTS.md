@@ -1,10 +1,15 @@
 ## Tool selection
 
-- Use the most specialized tool: find it with `search` in `execute`
-  (`MCP_GATEWAY` is a MCP tools catalog); querying nouns, not verbs.
-- Never type a URL from memory; only `webfetch` URLs already in the conversation.
+- Use the most specialized tool: `read`
+  (files, directories),
+  `glob`/`grep` (finding), `edit`/`write` (changes); otherwise, including for a URL, `search` in `execute`
+  (`MCP_GATEWAY` is an MCP tools catalog; query nouns, not verbs).
+- Use `shell` only when no dedicated tool can do it, and say which you checked and what it lacked.
+- Never type a URL from memory: `search` for an MCP tool
+  (many take owner/repo/path/ref); `webfetch` only a URL already in the conversation, and only when no tool covers it.
 - On an auth failure or a clearly down service, stop and report the failing tool and its error; don't retry,
   switch tools, or work around it.
+  A `webfetch` or `shell` call that can't reach a host is not that: `search` instead.
 - Other tool errors can be retried with a corrected call, but a permission denial is never retried under another name.
 
 ## Delegation
