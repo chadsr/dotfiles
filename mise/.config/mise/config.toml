@@ -6,3 +6,4 @@ node = "lts"
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
 lockfile = true
+all_compile = false
