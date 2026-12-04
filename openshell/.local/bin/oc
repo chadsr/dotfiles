@@ -8,10 +8,8 @@ IMAGE="openshell-opencode"
 IMAGE_DIR="$CFG/images/opencode"
 PROFILES_DIR="$CFG/profiles"
 POLICY_FILE="$CFG/policies/opencode.yaml"
-# Mount of the host's Docker MCP downloads, read-only by the driver's default. gateway.toml must allow driver config.
+# The host's Docker MCP downloads. gateway.toml must allow driver config.
 DOWNLOADS_VOLUME="docker-mcp-downloads"
-DOWNLOADS_MOUNT="$(printf '{"docker":{"mounts":[{"type":"volume","source":"%s","target":"/mnt/mcp-downloads"}]}}' \
-  "$DOWNLOADS_VOLUME")"
 # The sandbox side of oc (POSIX sh).
 SANDBOX_LIB="$(dirname "$(readlink -f "$0")")/../lib/oc/sandbox.sh"
 # Bump to recreate existing sandboxes at their next start.
@@ -137,11 +135,32 @@ build_image() {
   docker build "${cache[@]}" --label "oc.inputs=$INPUTS" -t "$IMAGE" "$stage"
 }
 
-# docker-mcp-gateway-run gives the volume its owner.
-downloads_volume() {
-  docker volume inspect "$DOWNLOADS_VOLUME" >/dev/null 2>&1 ||
-    docker volume create --label openshell.ai/sandbox-attachable=true \
-      --label openshell.ai/sandbox-attachable-workspace=default "$DOWNLOADS_VOLUME" >/dev/null
+# The labels resource admission checks a mounted volume for.
+volume_create() {
+  docker volume create --label openshell.ai/sandbox-attachable=true \
+    --label openshell.ai/sandbox-attachable-workspace=default "$1" >/dev/null
+}
+
+# docker-mcp-gateway-run gives the downloads volume its owner
+volumes() {
+  local v
+  docker volume inspect "$DOWNLOADS_VOLUME" >/dev/null 2>&1 || volume_create "$DOWNLOADS_VOLUME"
+  for v in "$SANDBOX_NAME-data" "$SANDBOX_NAME-state"; do
+    docker volume inspect "$v" >/dev/null 2>&1 && continue
+    volume_create "$v"
+    docker run --rm --user 0:0 --cap-drop ALL --cap-add CHOWN --network none --read-only \
+      --security-opt no-new-privileges:true --entrypoint /bin/chown -v "$v:/v" "$IMAGE" 1000:1000 /v
+  done
+}
+
+# The volumes a sandbox mounts: the downloads, read-only by the driver's default, and OpenCode's data and state,
+# which outlive a sandbox that oc replaces.
+mounts_json() {
+  printf '{"docker":{"mounts":[{"type":"volume","source":"%s","target":"/mnt/mcp-downloads"}' "$DOWNLOADS_VOLUME"
+  printf ',{"type":"volume","source":"%s-data","target":"/sandbox/.local/share/opencode","read_only":false}' \
+    "$SANDBOX_NAME"
+  printf ',{"type":"volume","source":"%s-state","target":"/sandbox/.local/state/opencode","read_only":false}]}}' \
+    "$SANDBOX_NAME"
 }
 
 create_sandbox() {
@@ -153,10 +172,10 @@ create_sandbox() {
     providers+=(--provider "$id")
   done
   log "sandbox create: ${SANDBOX_NAME} (repo ${TOP} -> ${TARGET})"
-  downloads_volume
+  volumes
   # --detach: return once the sandbox exists.
   openshell sandbox create --detach --from "$IMAGE" "${providers[@]}" --policy "$POLICY_FILE" \
-    --driver-config-json "$DOWNLOADS_MOUNT" --name "$SANDBOX_NAME" --annotation "oc-repo=$TOP" 7>&- 9>&- || return 1
+    --driver-config-json "$(mounts_json)" --name "$SANDBOX_NAME" --annotation "oc-repo=$TOP" 7>&- 9>&- || return 1
   rsh marker "$MARKER"
 }
 
@@ -234,7 +253,7 @@ reconcile() {
   built="$(docker image inspect -f '{{ index .Config.Labels "oc.inputs" }}' "$IMAGE" 2>/dev/null)" || true
   if ((REBUILD)) || [[ "$built" != "$INPUTS" ]]; then build_image; fi
   MARKER="$LAYOUT $(docker image inspect -f '{{.Id}}' "$IMAGE") $({
-    printf '%s\n' "$DOWNLOADS_MOUNT"
+    printf '%s\n' "$(mounts_json)"
     cat "$POLICY_FILE" "${PROFILE_FILES[@]}"
   } | sha256sum | cut -c1-12)"
   rc=0

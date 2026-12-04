@@ -46,19 +46,7 @@ endpoints:
           tool: brave_image_search
       - allow:
           method: tools/call
-          tool: brave_llm_context
-      - allow:
-          method: tools/call
-          tool: brave_local_search
-      - allow:
-          method: tools/call
           tool: brave_news_search
-      - allow:
-          method: tools/call
-          tool: brave_place_search
-      - allow:
-          method: tools/call
-          tool: brave_summarizer
       - allow:
           method: tools/call
           tool: brave_video_search
@@ -124,9 +112,6 @@ endpoints:
       - allow:
           method: tools/call
           tool: list_releases
-      - allow:
-          method: tools/call
-          tool: list_repository_collaborators
       - allow:
           method: tools/call
           tool: list_tags
@@ -408,7 +393,7 @@ endpoints:
           method: tools/call
           tool: mcp-find
     deny_rules:
-      # gateway-internal: denied.
+      # gateway-internal: denied
       - method: tools/call
         tool: code-mode
       - method: tools/call
@@ -423,7 +408,16 @@ endpoints:
         tool: mcp-exec
       - method: tools/call
         tool: mcp-remove
-      # github-official: denied.
+      # brave: denied
+      - method: tools/call
+        tool: brave_llm_context
+      - method: tools/call
+        tool: brave_local_search
+      - method: tools/call
+        tool: brave_place_search
+      - method: tools/call
+        tool: brave_summarizer
+      # github-official: denied
       - method: tools/call
         tool: add_comment_to_pending_review
       - method: tools/call
@@ -462,7 +456,7 @@ endpoints:
         tool: update_pull_request
       - method: tools/call
         tool: update_pull_request_branch
-      # playwright: denied.
+      # playwright: denied
       - method: tools/call
         tool: browser_drop
       - method: tools/call
@@ -473,7 +467,7 @@ endpoints:
         tool: browser_find
       - method: tools/call
         tool: browser_run_code_unsafe
-      # chrome-devtools: denied.
+      # chrome-devtools: denied
       - method: tools/call
         tool: get_css_styles
       - method: tools/call
@@ -484,7 +478,7 @@ endpoints:
         tool: set_logpoints
       - method: tools/call
         tool: upload_file
-      # paper-search: denied.
+      # paper-search: denied
       - method: tools/call
         tool: download_arxiv
       - method: tools/call

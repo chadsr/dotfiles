@@ -40,6 +40,8 @@ A sandbox is named `oc-`, 6 characters of the directory's basename, and 8 of the
 2. **Run:** OpenCode runs in the sandbox with placeholders instead of secrets.
    The only thing of yours it can see is the MCP downloads volume, which is mounted read-only.
    The MCP servers stay on the host, behind the `mcp-gateway` allowlist.
+   Its sessions and prompt history stay in Docker volumes, `<sandbox>-data` and `<sandbox>-state`.
+   They outlive the sandbox: a replacement keeps them.
 3. **Out:** when you quit, the agent's commits fast-forward your branch
    and its uncommitted edits land on your working tree.
    Hunks that clash with your own edits are written to `<file>.rej` files.
@@ -81,6 +83,8 @@ To rotate a secret, update the entry and run `oc setup` again.
 - **`*.rej` files**: the agent changed lines you had changed too.
   Merge them by hand.
   The full patch is kept in `~/.local/state/oc-sync/<sandbox>.rejected-<time>.patch`.
+- **OpenCode cannot read its sessions after an image downgrade**: a newer OpenCode may have upgraded its database.
+  Start over with `docker volume rm <sandbox>-data <sandbox>-state`.
 
 ## Limits
 
@@ -92,3 +96,5 @@ To rotate a secret, update the entry and run `oc setup` again.
   A submodule goes in as a plain directory, and edits inside it stay there.
 - Stashes and commits on a branch the agent left stay in the sandbox.
 - The agent cannot run containers or push to GitHub from inside the sandbox.
+- The session volumes are yours: neither `oc` nor OpenShell removes them.
+  Delete them by hand once a repository is gone.

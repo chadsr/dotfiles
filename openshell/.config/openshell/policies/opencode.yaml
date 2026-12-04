@@ -17,13 +17,23 @@ network_policies:
         protocol: rest
         access: read-only
         enforcement: enforce
-      # Plugin updates only.
+      # Plugin updates
       - host: registry.npmjs.org
         port: 443
         protocol: rest
         access: read-only
         enforcement: enforce
         allow_encoded_slash: true
+      - host: docs.nvidia.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: github.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
     binaries:
       - path: /usr/local/bin/opencode
   # mise downloads tools from GitHub releases, which redirect to *.githubusercontent.com.
@@ -31,6 +41,12 @@ network_policies:
     name: Sandbox mise tool downloads
     endpoints:
       - host: mise-versions.jdx.dev
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      # mise's tool registry.
+      - host: mise.jdx.dev
         port: 443
         protocol: rest
         access: read-only
@@ -79,7 +95,7 @@ network_policies:
         protocol: rest
         access: read-only
         enforcement: enforce
-      # node toolchains: the musl builds that the image's mise-system.toml asks for.
+      # node toolchains.
       - host: nodejs.org
         port: 443
         protocol: rest

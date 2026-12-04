@@ -34,6 +34,9 @@ project() {
   oc "$d" push
 }
 
+# The mount oc gives an OpenCode volume $1 at $2.
+mount_entry() { printf '{"type":"volume","source":"%s","target":"%s","read_only":false}' "$1" "$2"; }
+
 @test "pull fast-forwards the host to the commit the sandbox made" {
   local d="$BATS_TEST_TMPDIR/proj"
   project proj a
@@ -412,6 +415,28 @@ configured() {
   assert_success
   assert_line "$(printf 'a\t/a')"
   refute_line --partial 'b'
+}
+
+@test "a new sandbox gets volumes for OpenCode's data and state, mounted read-write; existing ones are left alone" {
+  local d="$BATS_TEST_TMPDIR/proj" name chown
+  local labels="--label openshell.ai/sandbox-attachable=true --label openshell.ai/sandbox-attachable-workspace=default"
+  configured proj
+  MOCK_VOLUME_MISSING=1 run oc "$d" rebuild
+  assert_success
+  name="$(sb_name "$d")"
+  # The labels are what resource admission checks a volume for.
+  assert grep -qF -- "docker volume create ${labels} ${name}-data" "$MOCK_LOG"
+  assert grep -qF -- "docker volume create ${labels} ${name}-state" "$MOCK_LOG"
+  assert grep -qF -- "$(mount_entry "${name}-data" /sandbox/.local/share/opencode)" "$MOCK_LOG"
+  assert grep -qF -- "$(mount_entry "${name}-state" /sandbox/.local/state/opencode)" "$MOCK_LOG"
+  # A new volume is root's: each is made uid 1000's, with the image oc built.
+  chown="^docker run --rm --user 0:0 .* --entrypoint /bin/chown -v ${name}-(data|state):/v"
+  assert_equal 2 "$(grep -cE "$chown openshell-opencode 1000:1000 /v\$" "$MOCK_LOG")"
+  # The volumes exist: a sandbox replaced for another reason neither creates nor chowns them again.
+  MOCK_SANDBOX_START_FAIL=boom run oc "$d" rebuild
+  assert_success
+  assert_equal 3 "$(grep -c '^docker volume create' "$MOCK_LOG")"
+  assert_equal 2 "$(grep -c '^docker run ' "$MOCK_LOG")"
 }
 
 @test "a stale layout marker recreates the sandbox; a matching one keeps it" {
