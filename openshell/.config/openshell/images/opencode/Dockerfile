@@ -15,8 +15,8 @@ FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0
 # hadolint ignore=DL3018
 RUN apk add --no-cache \
   bash patch xz tzdata linux-headers \
-  ca-certificates curl jq wget \
-  git ripgrep \
+  ca-certificates curl wget \
+  git ripgrep diffutils coreutils findutils jq \
   just make pkgconf build-base libxml2-utils \
   cargo rustup go nodejs npm pnpm yarn python3 uv \
   mise
@@ -30,6 +30,7 @@ RUN addgroup -g 1000 opencode \
   && install -d -o opencode -g opencode -m 700 /tmp/opencode
 
 COPY --chown=1000:1000 sandbox.jsonc /sandbox/opencode.jsonc
+COPY --chown=1000:1000 sandbox.AGENTS.md /sandbox/AGENTS.md
 COPY --from=opencode /usr/local/bin/ /usr/local/bin/
 
 COPY --chown=1000:1000 --from=plugins /out /sandbox/.cache/opencode/npm/@tarquinen/opencode-dcp@latest/1

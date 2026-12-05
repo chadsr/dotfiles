@@ -1,0 +1,1 @@
+- When saving files with an MCP tool, give an absolute path under `/mnt/mcp-downloads`
