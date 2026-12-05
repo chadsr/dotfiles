@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Mock herdr-core: logs the terminal it was asked to start.
+set -euo pipefail
+
+printf 'herdr-core %s\n' "$*" >>"$MOCK_LOG"

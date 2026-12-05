@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Mock zsh: logs the command it was asked to run.
+set -euo pipefail
+
+printf 'zsh %s\n' "$*" >>"$MOCK_LOG"

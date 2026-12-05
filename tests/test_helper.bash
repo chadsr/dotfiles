@@ -25,7 +25,7 @@ common_setup() {
   export PATH="$TESTS_DIR/bin:$PATH"
   # Never the developer's real tools.
   local mock
-  for mock in openshell docker openssl pass docker-mcp-token systemctl; do
+  for mock in openshell docker openssl pass docker-mcp-token systemctl herdr-core zsh; do
     [[ "$(command -v "$mock")" == "$TESTS_DIR/bin/$mock" ]] || fail "mock $mock is not first in PATH"
   done
   export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null

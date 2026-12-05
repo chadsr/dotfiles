@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# The OpenShell TUI in a herdr-core terminal
+self=$(readlink -f -- "$(command -v -- "$0")")
+
+if [[ "${1:-}" == --run ]]; then
+  # OSC 7577: tells herdr-core how to resume this terminal; exec keeps the TUI on this pid
+  enc() { printf -- '%s' "$1" | base64 | tr -d '\n'; }
+  body="pid=$$:time=$(date +%s):argv=$(enc "$self"),$(enc --run)"
+  mac=$(printf '%s:%s' "$body" "$OSC7577_TOKEN" | sha256sum)
+  printf '\033]7577;%s:mac=%s\033\134' "$body" "${mac%% *}"
+  exec zsh -c 'exec openshell term'
+fi
+
+command -v openshell >/dev/null || exit 0
+exec herdr-core run --keep --bg --name openshell-tui --no-parent \
+  --label "sheprd.new_workspace=$HOME" --label "sheprd.new_workspace_title=OpenShell" -- "$self" --run
