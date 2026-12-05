@@ -34,6 +34,42 @@ network_policies:
         protocol: rest
         access: read-only
         enforcement: enforce
+      - host: docs.github.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: go.dev
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: doc.rust-lang.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: wiki.archlinux.org
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: manual.archlinux.page
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: nodejs.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /docs
+          - allow:
+              method: GET
+              path: /docs/**
     binaries:
       - path: /usr/local/bin/opencode
   # mise downloads tools from GitHub releases, which redirect to *.githubusercontent.com.
@@ -63,6 +99,11 @@ network_policies:
         access: read-only
         enforcement: enforce
       - host: api.github.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: codeload.github.com
         port: 443
         protocol: rest
         access: read-only
@@ -235,6 +276,14 @@ network_policies:
         protocol: rest
         access: read-only
         enforcement: enforce
+      - host: storage.googleapis.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /proxy-golang-org-prod/**
     binaries:
       # /usr/bin/go is a symlink to this.
       - path: /usr/lib/go/bin/go
@@ -283,6 +332,62 @@ network_policies:
         deny_rules:
           - method: POST
             path: /api/**
+      - host: bitbucket.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**/git-upload-pack
+      - host: dev.azure.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**/git-upload-pack
+      # SourceForge serves its clones from git.code.sf.net, not sourceforge.net.
+      - host: git.code.sf.net
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**/git-upload-pack
+      - host: gitee.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**/git-upload-pack
+      - host: git.sr.ht
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**/git-upload-pack
     binaries:
       # The helper that connects for https remotes, whether git-remote-https or git-remote-http was asked for.
       - path: /usr/libexec/git-core/git-remote-http
