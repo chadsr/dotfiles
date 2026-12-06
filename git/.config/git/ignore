@@ -1,5 +1,5 @@
 .DS_Store
-.vscode
 .vim
 .vim-bookmarks
-.rej
+.vscode
+*.rej
