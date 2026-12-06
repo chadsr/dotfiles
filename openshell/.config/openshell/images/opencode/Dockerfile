@@ -1,6 +1,6 @@
 # OpenCode sandbox image for OpenShell
 
-FROM ghcr.io/anomalyco/opencode:2.4.4@sha256:6ef7f1ddb425e21d9bcae4d22dbaa32d8db588365a98e084c2f953aabfa6dabd \
+FROM ghcr.io/anomalyco/opencode:2.4.5@sha256:43f16071bfdb76c734c30d9b93d56cbfd6702846f821ac28ada5d2dc386ba15a \
   AS opencode
 
 FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS plugins
