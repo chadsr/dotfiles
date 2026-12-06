@@ -86,11 +86,10 @@ hl.config({
   },
 })
 
--- sunsetr (external ctm) disabled for fullscreen
+-- keep shader color management in fullscreen
 hl.config({
   render = {
-    non_shader_cm = 2,
-    non_shader_cm_interop = 2,
+    non_shader_cm = 3,
   },
 })
 
