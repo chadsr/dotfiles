@@ -162,7 +162,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "mcp-proxy", specifier = "==0.15.0" }]
+requires-dist = [{ name = "mcp-proxy", specifier = "==0.15.1" }]
 
 [[package]]
 name = "h11"
@@ -284,7 +284,7 @@ wheels = [
 
 [[package]]
 name = "mcp-proxy"
-version = "0.15.0"
+version = "0.15.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -298,9 +298,9 @@ dependencies = [
     { name = "starlette" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/de/e7/688b3a38d9d23799f2aa7d938f2c2f967861d265a4875893f149dfc9505b/mcp_proxy-0.15.0.tar.gz", hash = "sha256:f1f51cf1166af1a0928098b3b9fff77b165104d271c6e9e0c2d4a00852e73baa", size = 119123, upload-time = "2026-11-09T14:05:24.341Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/04/bc/92cb7fddce12e863a277d85e11f74bb4edb1d34afcdbf810f661c110b0bf/mcp_proxy-0.15.1.tar.gz", hash = "sha256:c55a8cfc700f92b1357b2b4c290ba6ccec07a00196ee818a2aefb1ec9b34e24f", size = 123566, upload-time = "2026-11-29T17:31:50.855Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/af/2b78c507887f4832bbc890d25670576893e056525d35353af1cea308e0f4/mcp_proxy-0.15.0-py3-none-any.whl", hash = "sha256:615d6bce70e20beb26de5d3a9caa5ceca70148b6962cb88fb800866f83b00b7a", size = 39596, upload-time = "2026-11-09T14:05:23.028Z" },
+    { url = "https://files.pythonhosted.org/packages/24/83/8f0fc17f39da867fb51fff34a60555e960e180589a29d56dda271eb4cd6b/mcp_proxy-0.15.1-py3-none-any.whl", hash = "sha256:fbb717d201d571372fe9e32d98ff86af2653ce1d716bdf7c750887fa5b345254", size = 40679, upload-time = "2026-11-29T17:31:49.573Z" },
 ]
 
 [[package]]
