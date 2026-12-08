@@ -85,6 +85,7 @@
       "matchDepNames": ["hk", "jdx/hk"]
     }
   ],
+  "rangeStrategy": "bump",
   // Every Monday, UTC.
   "schedule": ["* * * * 1"]
 }
