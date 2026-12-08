@@ -1,0 +1,5 @@
+# CI only (MISE_ENV=ci)
+[tools."github:ai-openshell/openshell"]
+version = "latest"
+os = ["linux"]
+matching_regex = '^openshell-(x86_64|aarch64)-'

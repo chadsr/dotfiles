@@ -20,7 +20,9 @@ jobs:
           submodules: true
           persist-credentials: false
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
-        # libxml2 for xmllint
+        with:
+          mise_env: ci
+          # libxml2 for xmllint
       - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
       - run: hk check --all
         env:
