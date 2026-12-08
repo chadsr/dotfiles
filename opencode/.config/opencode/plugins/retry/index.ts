@@ -1,4 +1,5 @@
 import { Plugin } from "@opencode/plugin";
+import { stripPlaceholders } from "./env.ts";
 import { msUntilReset } from "./reset.ts";
 
 export default Plugin.define({
@@ -12,6 +13,9 @@ export default Plugin.define({
         event.error,
       );
       if (delay !== undefined) event.decision = { delay, retry: true };
+    });
+    await ctx.shell.hook("create.before", (event) => {
+      stripPlaceholders(event.env);
     });
   },
 });
