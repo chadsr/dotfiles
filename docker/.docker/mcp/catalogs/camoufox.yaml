@@ -1,0 +1,15 @@
+name: camoufox
+title: Camoufox
+type: server
+description: MCP server for browser automation using Camoufox - a privacy-focused Firefox fork with advanced anti-detection features
+image: followthewhit3rabbit/camoufox-mcp:2.7.3@sha256:45b9174530074eb70d4d5194604fbf4a4eb9d1176909496006d050fb2bcb7bdc
+longLived: true
+env:
+  # Each session is a whole browser, about 0.45 GB
+  - name: CAMOUFOX_MCP_MAX_CONCURRENCY
+    value: '2'
+  - name: CAMOUFOX_MCP_MAX_SESSIONS
+    value: '2'
+  - name: CAPTCHA_AUTONOMOUS
+    value: 'true'
+prefix: camoufox

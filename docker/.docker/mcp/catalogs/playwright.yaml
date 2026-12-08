@@ -22,3 +22,4 @@ env:
     value: http://172.17.0.1:*;https://172.17.0.1:*;http://localhost:*;https://localhost:*;http://127.0.0.1:*;https://127.0.0.1:*;http://host.docker.internal:*;https://host.docker.internal:*;http://host.openshell.internal:*;https://host.openshell.internal:*
 volumes:
   - docker-mcp-downloads:/mnt/mcp-downloads
+prefix: playwright

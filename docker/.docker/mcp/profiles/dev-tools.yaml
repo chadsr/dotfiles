@@ -1652,26 +1652,8 @@ servers:
   - type: image
     secrets: default
     tools:
-      - browser_click
-      - browser_close
-      - browser_console_messages
-      - browser_drag
       - browser_evaluate
-      - browser_fill_form
-      - browser_handle_dialog
-      - browser_hover
       - browser_navigate
-      - browser_navigate_back
-      - browser_network_request
-      - browser_network_requests
-      - browser_press_key
-      - browser_resize
-      - browser_select_option
-      - browser_snapshot
-      - browser_tabs
-      - browser_take_screenshot
-      - browser_type
-      - browser_wait_for
     image: mcr.microsoft.com/playwright/mcp:latest@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
     snapshot:
       server:
@@ -1695,6 +1677,7 @@ servers:
             value: http://172.17.0.1:*;https://172.17.0.1:*;http://localhost:*;https://localhost:*;http://127.0.0.1:*;https://127.0.0.1:*;http://host.docker.internal:*;https://host.docker.internal:*;http://host.openshell.internal:*;https://host.openshell.internal:*
         volumes:
           - docker-mcp-downloads:/mnt/mcp-downloads
+        prefix: playwright
   - type: image
     secrets: default
     tools:
@@ -1857,6 +1840,35 @@ servers:
           - docker-mcp-downloads:/mnt/mcp-downloads
           - docker-mcp-npm-chrome-devtools:/opt/mcp:ro
         user: 1000:1000
+        prefix: chrome_devtools
+  - type: image
+    secrets: default
+    tools:
+      - browse_session_action
+      - browse_session_close
+      - browse_session_navigate
+      - browse_session_resume
+      - browse_session_snapshot
+      - browse_session_start
+      - camoufox_status
+    image: followthewhit3rabbit/camoufox-mcp:2.7.3@sha256:45b9174530074eb70d4d5194604fbf4a4eb9d1176909496006d050fb2bcb7bdc
+    snapshot:
+      server:
+        name: camoufox
+        type: server
+        image: followthewhit3rabbit/camoufox-mcp:2.7.3@sha256:45b9174530074eb70d4d5194604fbf4a4eb9d1176909496006d050fb2bcb7bdc
+        description: MCP server for browser automation using Camoufox - a privacy-focused Firefox fork with advanced anti-detection features
+        title: Camoufox
+        longLived: true
+        remote: {}
+        env:
+          - name: CAMOUFOX_MCP_MAX_CONCURRENCY
+            value: '2'
+          - name: CAMOUFOX_MCP_MAX_SESSIONS
+            value: '2'
+          - name: CAPTCHA_AUTONOMOUS
+            value: 'true'
+        prefix: camoufox
 secrets:
   default:
     provider: docker-desktop-store
