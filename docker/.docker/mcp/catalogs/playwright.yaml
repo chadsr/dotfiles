@@ -4,11 +4,10 @@ type: server
 description: Playwright MCP server.
 icon: https://avatars.githubusercontent.com/u/6154722?v=4
 readme: https://desktop.docker.com/mcp/catalog/v3/readme/playwright.md
-# Microsoft's own image; the catalog's mcp/playwright is older.
 image: mcr.microsoft.com/playwright/mcp:latest@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
 longLived: true
-# Output lands in the shared folder and the reply names each file in full.
-# A bare file name is saved to the server's own home instead.
+# Output lands in the shared folder and the reply names each file in full
+# A bare file name is saved to the server's own home instead
 env:
   - name: PLAYWRIGHT_MCP_OUTPUT_DIR
     value: /mnt/mcp-downloads/playwright
@@ -17,9 +16,9 @@ env:
   # Folder cap: 256 MiB.
   - name: PLAYWRIGHT_MCP_OUTPUT_MAX_SIZE
     value: '268435456'
-  # The host's own addresses; a guardrail, redirects are not covered.
+  # The host's own addresses, each with and without a port
   - name: PLAYWRIGHT_MCP_BLOCKED_ORIGINS
-    value: http://172.17.0.1:*;https://172.17.0.1:*;http://localhost:*;https://localhost:*;http://127.0.0.1:*;https://127.0.0.1:*;http://host.docker.internal:*;https://host.docker.internal:*;http://host.openshell.internal:*;https://host.openshell.internal:*
+    value: http://172.17.0.1;https://172.17.0.1;http://172.17.0.1:*;https://172.17.0.1:*;http://localhost;https://localhost;http://localhost:*;https://localhost:*;http://127.0.0.1;https://127.0.0.1;http://127.0.0.1:*;https://127.0.0.1:*;http://host.docker.internal;https://host.docker.internal;http://host.docker.internal:*;https://host.docker.internal:*;http://host.openshell.internal;https://host.openshell.internal;http://host.openshell.internal:*;https://host.openshell.internal:*;http://169.254.169.254;https://169.254.169.254;http://169.254.169.254:*;https://169.254.169.254:*
 volumes:
   - docker-mcp-downloads:/mnt/mcp-downloads
 prefix: playwright

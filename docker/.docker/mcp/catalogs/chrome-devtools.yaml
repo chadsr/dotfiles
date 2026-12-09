@@ -39,7 +39,8 @@ command:
       --blockedUrlPattern='*://host.docker.internal:*/*' \
       --blockedUrlPattern='*://host.openshell.internal:*/*' \
       --blockedUrlPattern='*://localhost:*/*' \
-      --blockedUrlPattern='*://127.0.0.1:*/*'
+      --blockedUrlPattern='*://127.0.0.1:*/*' \
+      --blockedUrlPattern='*://169.254.169.254:*/*'
 # Browser profile, under the image user's home: a fresh volume is root's anywhere else.
 volumes:
   - docker-mcp-chrome-devtools-home:/home/pwuser
