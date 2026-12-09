@@ -1,7 +1,7 @@
-# Sandbox policy for OpenCode. A change makes the next `oc` recreate the sandbox.
+# Sandbox policy for OpenCode. A change makes the next `oshbx` recreate the sandbox.
 filesystem_policy:
   include_workdir: true
-  # Mounted read-only by oc: the host's Docker MCP downloads.
+  # Mounted read-only by oshbx: the host's Docker MCP downloads.
   read_only: [/bin, /usr, /lib, /etc, /app, /proc, /var/log, /dev/urandom, /mnt/mcp-downloads]
   read_write: [/tmp, /dev/null]
 # Never run without the filesystem rules: fail to start instead.
@@ -76,11 +76,13 @@ network_policies:
   mise:
     name: Sandbox mise tool downloads
     endpoints:
+      # Release tags with a slash (biome's @biomejs/biome@2.6.10) arrive as %2F.
       - host: mise-versions.jdx.dev
         port: 443
         protocol: rest
         access: read-only
         enforcement: enforce
+        allow_encoded_slash: true
       # mise's tool registry.
       - host: mise.jdx.dev
         port: 443
@@ -93,16 +95,19 @@ network_policies:
         protocol: rest
         access: read-only
         enforcement: enforce
+      # The asset URL keeps a tag's slash literal, and every policy on a host must agree on allow_encoded_slash.
       - host: github.com
         port: 443
         protocol: rest
         access: read-only
         enforcement: enforce
+      # The release lookup of the same %2F tags.
       - host: api.github.com
         port: 443
         protocol: rest
         access: read-only
         enforcement: enforce
+        allow_encoded_slash: true
       - host: codeload.github.com
         port: 443
         protocol: rest
@@ -397,4 +402,20 @@ network_policies:
       - path: /sandbox/.local/share/mise/installs/uv/*/*/uv
       # The cargo of a toolchain that mise installs through rustup.
       - path: /sandbox/.rustup/toolchains/*/bin/cargo
+  # hk `package://` imports are GitHub release assets,
+  hk:
+    name: Sandbox hk package downloads
+    endpoints:
+      - host: github.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+      - host: release-assets.githubusercontent.com
+        port: 443
+        protocol: rest
+        access: read-only
+        enforcement: enforce
+    binaries:
+      - path: /sandbox/.local/share/mise/installs/hk/*/hk
 version: 1

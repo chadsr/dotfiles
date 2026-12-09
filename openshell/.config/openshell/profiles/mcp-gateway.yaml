@@ -1,4 +1,4 @@
-# Provider profile for the host's docker MCP gateway: bearer token and MCP tool allowlist. Run `oc setup` after an edit.
+# Provider profile for the host's docker MCP gateway: bearer token and MCP tool allowlist. Run `oshbx setup` after an edit.
 id: mcp-gateway
 display_name: Docker MCP Gateway
 description: Bearer token for the host-local docker-mcp-gateway (dev-tools)
@@ -139,152 +139,98 @@ endpoints:
       - allow:
           method: tools/call
           tool: ui_get
-      # playwright: allowed.
+      # playwright: allowed, to save a download only: navigate to the file's own site, then evaluate.
       - allow:
           method: tools/call
-          tool: browser_click
+          tool: playwright__browser_evaluate
       - allow:
           method: tools/call
-          tool: browser_close
-      - allow:
-          method: tools/call
-          tool: browser_console_messages
-      - allow:
-          method: tools/call
-          tool: browser_drag
-      - allow:
-          method: tools/call
-          tool: browser_evaluate
-      - allow:
-          method: tools/call
-          tool: browser_fill_form
-      - allow:
-          method: tools/call
-          tool: browser_handle_dialog
-      - allow:
-          method: tools/call
-          tool: browser_hover
-      - allow:
-          method: tools/call
-          tool: browser_navigate
-      - allow:
-          method: tools/call
-          tool: browser_navigate_back
-      - allow:
-          method: tools/call
-          tool: browser_network_request
-      - allow:
-          method: tools/call
-          tool: browser_network_requests
-      - allow:
-          method: tools/call
-          tool: browser_press_key
-      - allow:
-          method: tools/call
-          tool: browser_resize
-      - allow:
-          method: tools/call
-          tool: browser_select_option
-      - allow:
-          method: tools/call
-          tool: browser_snapshot
-      - allow:
-          method: tools/call
-          tool: browser_tabs
-      - allow:
-          method: tools/call
-          tool: browser_take_screenshot
-      - allow:
-          method: tools/call
-          tool: browser_type
-      - allow:
-          method: tools/call
-          tool: browser_wait_for
+          tool: playwright__browser_navigate
       # chrome-devtools: allowed.
       - allow:
           method: tools/call
-          tool: click
+          tool: chrome_devtools__click
       - allow:
           method: tools/call
-          tool: close_page
+          tool: chrome_devtools__close_page
       - allow:
           method: tools/call
-          tool: drag
+          tool: chrome_devtools__drag
       - allow:
           method: tools/call
-          tool: emulate
+          tool: chrome_devtools__emulate
       - allow:
           method: tools/call
-          tool: evaluate_script
+          tool: chrome_devtools__evaluate_script
       - allow:
           method: tools/call
-          tool: fill
+          tool: chrome_devtools__fill
       - allow:
           method: tools/call
-          tool: fill_form
+          tool: chrome_devtools__fill_form
       - allow:
           method: tools/call
-          tool: get_console_message
+          tool: chrome_devtools__get_console_message
       - allow:
           method: tools/call
-          tool: get_network_request
+          tool: chrome_devtools__get_network_request
       - allow:
           method: tools/call
-          tool: handle_dialog
+          tool: chrome_devtools__handle_dialog
       - allow:
           method: tools/call
-          tool: hover
+          tool: chrome_devtools__hover
       - allow:
           method: tools/call
-          tool: lighthouse_audit
+          tool: chrome_devtools__lighthouse_audit
       - allow:
           method: tools/call
-          tool: list_console_messages
+          tool: chrome_devtools__list_console_messages
       - allow:
           method: tools/call
-          tool: list_network_requests
+          tool: chrome_devtools__list_network_requests
       - allow:
           method: tools/call
-          tool: list_pages
+          tool: chrome_devtools__list_pages
       - allow:
           method: tools/call
-          tool: navigate_page
+          tool: chrome_devtools__navigate_page
       - allow:
           method: tools/call
-          tool: new_page
+          tool: chrome_devtools__new_page
       - allow:
           method: tools/call
-          tool: performance_analyze_insight
+          tool: chrome_devtools__performance_analyze_insight
       - allow:
           method: tools/call
-          tool: performance_start_trace
+          tool: chrome_devtools__performance_start_trace
       - allow:
           method: tools/call
-          tool: performance_stop_trace
+          tool: chrome_devtools__performance_stop_trace
       - allow:
           method: tools/call
-          tool: press_key
+          tool: chrome_devtools__press_key
       - allow:
           method: tools/call
-          tool: resize_page
+          tool: chrome_devtools__resize_page
       - allow:
           method: tools/call
-          tool: select_page
+          tool: chrome_devtools__select_page
       - allow:
           method: tools/call
-          tool: take_heapsnapshot
+          tool: chrome_devtools__take_heapsnapshot
       - allow:
           method: tools/call
-          tool: take_screenshot
+          tool: chrome_devtools__take_screenshot
       - allow:
           method: tools/call
-          tool: take_snapshot
+          tool: chrome_devtools__take_snapshot
       - allow:
           method: tools/call
-          tool: type_text
+          tool: chrome_devtools__type_text
       - allow:
           method: tools/call
-          tool: wait_for
+          tool: chrome_devtools__wait_for
       # penpot: allowed.
       - allow:
           method: tools/call
@@ -388,10 +334,28 @@ endpoints:
       - allow:
           method: tools/call
           tool: read_pubmed_paper
-      # gateway-internal: allowed.
+      # camoufox: allowed, sessions only.
       - allow:
           method: tools/call
-          tool: mcp-find
+          tool: camoufox__browse_session_action
+      - allow:
+          method: tools/call
+          tool: camoufox__browse_session_close
+      - allow:
+          method: tools/call
+          tool: camoufox__browse_session_navigate
+      - allow:
+          method: tools/call
+          tool: camoufox__browse_session_resume
+      - allow:
+          method: tools/call
+          tool: camoufox__browse_session_snapshot
+      - allow:
+          method: tools/call
+          tool: camoufox__browse_session_start
+      - allow:
+          method: tools/call
+          tool: camoufox__camoufox_status
     deny_rules:
       # gateway-internal: denied
       - method: tools/call
@@ -458,26 +422,26 @@ endpoints:
         tool: update_pull_request_branch
       # playwright: denied
       - method: tools/call
-        tool: browser_drop
+        tool: playwright__browser_drop
       - method: tools/call
-        tool: browser_emulate_media
+        tool: playwright__browser_emulate_media
       - method: tools/call
-        tool: browser_file_upload
+        tool: playwright__browser_file_upload
       - method: tools/call
-        tool: browser_find
+        tool: playwright__browser_find
       - method: tools/call
-        tool: browser_run_code_unsafe
+        tool: playwright__browser_run_code_unsafe
       # chrome-devtools: denied
       - method: tools/call
-        tool: get_css_styles
+        tool: chrome_devtools__get_css_styles
       - method: tools/call
-        tool: screencast_start
+        tool: chrome_devtools__screencast_start
       - method: tools/call
-        tool: screencast_stop
+        tool: chrome_devtools__screencast_stop
       - method: tools/call
-        tool: set_logpoints
+        tool: chrome_devtools__set_logpoints
       - method: tools/call
-        tool: upload_file
+        tool: chrome_devtools__upload_file
       # paper-search: denied
       - method: tools/call
         tool: download_arxiv
