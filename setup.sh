@@ -569,7 +569,7 @@ if [[ "$is_graphical" == true ]]; then
 
     rmrf "$base_path"/gtk/.icons/hackneyed-dark
     # cp instead of ln because the build dir will get reset by git
-    cp -rv "$git_submodule_path"/hackneyed-cursor/Hackneyed-Dark "$base_path"/gtk/.icons/hackneyed-dark
+    cp -R "$git_submodule_path"/hackneyed-cursor/Hackneyed-Dark "$base_path"/gtk/.icons/hackneyed-dark
 
     make clean || {
       echo "failed to clean hackneyed make files"
@@ -615,7 +615,7 @@ if [ "$latest_android_config_dir" != "" ]; then
 
   if [ -d "./android/home" ]; then
     # copy the absolute path-ed files to the stow directory, and remove abs dir
-    cp -r --update=none "./android/home/${USER}/.config/Google" ./android/.config
+    cp -R --update=none "./android/home/${USER}/.config/Google" ./android/.config
     rmrf ./android/home/
   fi
 fi
