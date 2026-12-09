@@ -29,15 +29,24 @@ RUN addgroup -g 1000 opencode \
       /sandbox/.local/share /sandbox/.local/state \
   && install -d -o opencode -g opencode -m 700 /tmp/opencode
 
-COPY --chown=1000:1000 sandbox.jsonc /sandbox/opencode.jsonc
-COPY --chown=1000:1000 sandbox.AGENTS.md /sandbox/AGENTS.md
+# The agent can replace any file in its HOME, so the config is placed in /etc
+COPY sandbox.AGENTS.md /etc/opencode/sandbox.AGENTS.md
+COPY sandbox.jsonc /etc/opencode/opencode.jsonc
+COPY opencode.jsonc package.json /tmp/
+# hadolint ignore=DL4006
+RUN sed -E 's#^[[:space:]]*//.*$##' /tmp/opencode.jsonc | jq -e --slurpfile pkg /tmp/package.json \
+    '{plugins: ["-*", "opencode.*"] + ($pkg[0].dependencies | keys), policies} | select(.policies)' \
+    > /etc/opencode/opencode.json \
+  && rm /tmp/opencode.jsonc /tmp/package.json
 COPY --from=opencode /usr/local/bin/ /usr/local/bin/
 
-COPY --chown=1000:1000 --from=plugins /out /sandbox/.cache/opencode/npm/@tarquinen/opencode-dcp@latest/1
-COPY --chown=1000:1000 --from=plugins /out-ponytail /sandbox/.cache/opencode/npm/@dietrichgebert/ponytail@latest/1
-# retry is a symlink into opencode/.config/opencode/plugins/retry; oc dereferences it.
-COPY --chown=1000:1000 retry /sandbox/.config/opencode/plugins/retry
 COPY --from=plugins /stage/ /usr/local/
+# Root-owned source of each local plugin
+RUN --mount=type=bind,target=/ctx \
+    for dir in $(jq -r '.dependencies[] | select(startswith("file:")) | .[5:]' /ctx/package.json); do \
+      cp -RL "/ctx/$dir" "/usr/local/lib/$dir"; \
+    done
+COPY --chown=1000:1000 --from=plugins /cache/sandbox/ /sandbox/
 
 COPY mise.sh /etc/profile.d/mise.sh
 COPY mise-config.toml /etc/mise/config.toml

@@ -58,7 +58,7 @@ hyprland/.config/sunsetr/geo.toml
 jellyfin/.config/jellyfin-mpv-shim/*
 khal/.config/khal/*
 nextcloud/.config/Nextcloud/nextcloud.cfg
-node_modules/
+node_modules
 opencode/.config/opencode/*
 openshell/.config/openshell/active_gateway
 openshell/.config/openshell/gateways/**/last_sandbox

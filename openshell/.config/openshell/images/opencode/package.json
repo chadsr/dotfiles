@@ -1,7 +1,8 @@
 {
   "dependencies": {
     "@dietrichgebert/ponytail": "^5.3.3",
-    "@tarquinen/opencode-dcp": "^3.2.1"
+    "@tarquinen/opencode-dcp": "^3.2.1",
+    "opencode-plugin-rate-limit-retry": "file:opencode-plugin-rate-limit-retry"
   },
   "devDependencies": {
     "@fission-ai/openspec": "^2.2.0"

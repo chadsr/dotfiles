@@ -1,0 +1,25 @@
+{
+  "author": {
+    "email": "git@ross.ch",
+    "name": "Ross Chadwick"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.5.0"
+  },
+  "description": "Opencode Rate-limit Retry Plugin",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "keywords": [
+    "opencode"
+  ],
+  "license": "MIT",
+  "main": "index.ts",
+  "name": "opencode-plugin-rate-limit-retry",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

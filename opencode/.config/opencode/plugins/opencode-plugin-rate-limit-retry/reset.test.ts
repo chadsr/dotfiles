@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { msUntilReset } from "./reset.ts";
+import { msUntilReset } from "./reset";
 
 // The "local" candidate depends on the machine's zone: read it as UTC everywhere.
 process.env.TZ = "UTC";
