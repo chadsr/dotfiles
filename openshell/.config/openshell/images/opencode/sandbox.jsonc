@@ -1,6 +1,7 @@
-// Sandbox-only opencode overrides, baked into the image as /sandbox/opencode.jsonc.
+// Sandbox-only opencode settings
 {
   "$schema": "https://opencode.ai/config.json",
+  "instructions": ["/etc/opencode/sandbox.AGENTS.md"],
   "mcp": {
     "servers": {
       "MCP_GATEWAY": {
@@ -19,6 +20,10 @@
       "effect": "allow",
       "resource": "*"
     }
+  ],
+  "policies": [
+    { "action": "mcp.use", "effect": "deny", "resource": "*" },
+    { "action": "mcp.use", "effect": "allow", "resource": "MCP_GATEWAY" }
   ],
   "providers": {
     // The built-in provider is not redefined, only pointed at the profile's variable.
