@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # OpenCode sandbox image for OpenShell
 
-FROM ghcr.io/anomalyco/opencode:2.4.5@sha256:43f16071bfdb76c734c30d9b93d56cbfd6702846f821ac28ada5d2dc386ba15a \
+FROM ghcr.io/anomalyco/opencode:2.5.0@sha256:4d08817c271938d26ddfdc7cf8fd59e5b8b4bc02819e9107caf23215e25cf5a8 \
   AS opencode
 
 FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS plugins
