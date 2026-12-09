@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Ensures the docker MCP gateway bearer token file exists; prints changed when it wrote it.
-# To rotate: delete the file, then run `oc setup`.
 set -euo pipefail
 
 # On disk, not under the runtime directory: the OpenShell gateway holds a copy, so the token must outlive a login.
