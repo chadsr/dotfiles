@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Mock systemctl: is-active succeeds only when MOCK_SYSTEMCTL_ACTIVE is 1.
+# Mock systemctl: is-active succeeds only when MOCK_SYSTEMCTL_ACTIVE is 1; restart fails when
+# MOCK_SYSTEMCTL_RESTART_FAIL is set.
 set -euo pipefail
 
 printf 'systemctl %s\n' "$*" >>"$MOCK_LOG"
 [[ "$*" != *is-active* || "${MOCK_SYSTEMCTL_ACTIVE:-0}" == 1 ]]
+[[ "$*" != *restart* || -z "${MOCK_SYSTEMCTL_RESTART_FAIL:-}" ]]

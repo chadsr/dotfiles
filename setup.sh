@@ -181,13 +181,17 @@ echo "Setting up GPG/SSH"
 gpg --list-keys >/dev/null
 systemd_enable_start /usr/lib/systemd/system/pcscd.socket
 
-mkdir -p "$HOME"/.config
-echo "Removing broken symlinks in ${HOME}/.config"
+mkdir -p "$HOME"/.config "$HOME"/.local/bin "$HOME"/.local/lib
+echo "Removing broken symlinks in ${HOME}/.config and ${HOME}/.local/{bin,lib}"
 find ~/.config/ -xtype l ! -name "SingletonCookie" ! -name "SingletonLock" ! -name "SingletonSocket" \
   ! -name "lock" -print -delete || {
     echo "Failed to remove broken symlinks"
     exit 1
   }
+find "$HOME"/.local/bin "$HOME"/.local/lib -xtype l -print -delete || {
+  echo "Failed to remove broken symlinks in ~/.local"
+  exit 1
+}
 
 echo "Setting up stow"
 stow -t ~/ stow || {
@@ -603,6 +607,14 @@ if [[ "$is_graphical" == true ]]; then
   submodule_link sweet-theme/kde/Kvantum/Sweet qt/.config/Kvantum/Sweet
 fi
 
+sync_oshbx
+mkdir -p "$base_path"/openshell/.local/bin "$base_path"/openshell/.config/oshbx/bases
+submodule_link oshbx/oshbx openshell/.local/bin/oshbx
+submodule_link oshbx/bases/alpine openshell/.config/oshbx/bases/alpine
+for oshbx_plugin in mise openspec pass skills; do
+  submodule_link "oshbx/plugins/${oshbx_plugin}" "openshell/.config/oshbx/plugins/${oshbx_plugin}"
+done
+
 latest_android_config_dir=$(find ~/.config/Google -mindepth 1 -maxdepth 1 -type d -exec stat -c "%Y %n" {} \; |
   sort -nr | head -n 1 | cut -d' ' -f2-)
 if [ "$latest_android_config_dir" != "" ]; then
@@ -782,7 +794,7 @@ for systemd_user_target in "${systemd_user_targets[@]}"; do
   }
 done
 
-declare -a systemd_user_units=()
+declare -a systemd_user_units=("$base_path"/openshell/.config/systemd/user/oshbx-halt.service)
 if docker_mcp_ok; then
   systemd_user_units+=(
     "$base_path"/docker/.config/systemd/user/docker-mcp-gateway.socket

@@ -1,5 +1,6 @@
 __pycache__
 .DS_Store
+.git_submodules/oshbx
 .vscode/
 alacritty/.config/alacritty/themes/*
 android/.android/keystores/*
@@ -63,6 +64,12 @@ opencode/.config/opencode/*
 openshell/.config/openshell/active_gateway
 openshell/.config/openshell/gateways/**/last_sandbox
 openshell/.config/openshell/gateways/**/mtls
+openshell/.config/oshbx/bases/alpine
+openshell/.config/oshbx/plugins/mise
+openshell/.config/oshbx/plugins/openspec
+openshell/.config/oshbx/plugins/pass
+openshell/.config/oshbx/plugins/skills
+openshell/.local/bin/oshbx
 openspec/.local/share/openspec/shared/*
 pass/.password-store/*
 prusaslicer/.config/PrusaSlicer/*
@@ -143,7 +150,6 @@ zed/.local/share/zed/extensions/*
 !opencode/.config/opencode/cli.json
 !opencode/.config/opencode/dcp.jsonc
 !opencode/.config/opencode/opencode.jsonc
-!opencode/.config/opencode/plugins/
 !opencode/.config/opencode/sandbox
 !opencode/.config/opencode/sandbox/**
 !openspec/.local/share/openspec/shared/.gitkeep

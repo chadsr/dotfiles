@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Mock mise, only what the sandbox side of oshbx calls: trust and install log themselves and succeed.
+set -euo pipefail
+for arg in "$@"; do printf 'mise %s\n' "$arg" >>"$MOCK_LOG"; done

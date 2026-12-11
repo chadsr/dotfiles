@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Mock openspec CLI: `context --json` prints $MOCK_OPENSPEC_OUT and exits $MOCK_OPENSPEC_RC.
+# Mock openspec CLI: `context --json` prints $MOCK_OPENSPEC_OUT and exits $MOCK_OPENSPEC_RC. `store register` logs
+# its call and exits 0.
 set -euo pipefail
 
 printf 'openspec %s\n' "$*" >>"$MOCK_LOG"
-[[ "$*" == 'context --json' ]] || {
+[[ "$*" == 'context --json' || "$*" == 'store register '* ]] || {
   echo "mock openspec: unsupported: $*" >&2
   exit 2
 }
-printf '%s' "${MOCK_OPENSPEC_OUT:-}"
+[[ "$*" != 'context --json' ]] || printf '%s' "${MOCK_OPENSPEC_OUT:-}"
 exit "${MOCK_OPENSPEC_RC:-0}"

@@ -415,6 +415,23 @@ update_submodules() {
   }
 }
 
+sync_oshbx() {
+  local dir="$git_submodule_path/oshbx"
+  if [[ -d "$dir/.git" ]]; then
+    git -C "$dir" pull --ff-only origin main || {
+      echo "failed to update oshbx"
+      exit 1
+    }
+  else
+    mkdir -p "$git_submodule_path"
+    rm -rf "$dir"
+    git clone --branch main --single-branch https://github.com/chadsr/oshbx.git "$dir" || {
+      echo "failed to clone oshbx"
+      exit 1
+    }
+  fi
+}
+
 fix_catppuccin_bat_theme() {
   # Fix for spacing breaking the space delimited tuples
   mv "$git_submodule_path"/catppuccin-bat/themes/Catppuccin\ Mocha.tmTheme \

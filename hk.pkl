@@ -34,8 +34,18 @@ steps = new Mapping {
   ["mise"] = Builtins.mise
   ["mixed-line-ending"] = Builtins.mixed_line_ending
   ["openshell-policy"] = new Step {
-    glob = List("openshell/.config/openshell/policies/*.yaml")
-    check = "for f in {{files}}; do openshell policy lint \"$f\" || exit 1; done"
+    glob = List("openshell/.config/oshbx/**/network.yaml")
+    check =
+      #"""
+      for f in {{files}}; do
+        t="$(mktemp -d)/policy.yaml"
+        { printf 'version: 1\nnetwork_policies:\n'; cat "$f"; } >"$t"
+        openshell policy lint "$t"
+        rc=$?
+        rm -rf -- "$(dirname -- "$t")"
+        [ "$rc" = 0 ] || exit 1
+      done
+      """#
   }
   ["pkl-format"] = Builtins.pkl_format
   ["rumdl-format"] = (Builtins.rumdl_format) {
@@ -63,7 +73,9 @@ steps = new Mapping {
     apply_check_diff = false
     fix = "typos --force-exclude {{files}}"
   }
-  ["yamlfmt"] = Builtins.yamlfmt
+  ["yamlfmt"] = (Builtins.yamlfmt) {
+    exclude = List("**/network.yaml")
+  }
   ["shellharden"] = (Builtins.shellharden) {
     apply_check_diff = false
     fix = "shellharden --check {{files}}"

@@ -1,0 +1,11 @@
+[Unit]
+Description=Stop the sandboxes of oshbx that no session uses
+Requisite=openshell-gateway.service
+After=openshell-gateway.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/oshbx halt
+
+[Install]
+WantedBy=openshell-gateway.service

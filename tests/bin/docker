@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# Mock Docker, only what oc and docker-mcp-gateway-run call.
+# Mock Docker, only what oshbx and docker-mcp-gateway-run call.
 set -euo pipefail
 
 printf 'docker %s\n' "$*" >>"$MOCK_LOG"
-case "$1 $2" in
+case "$1 ${2:-}" in
 "image inspect")
-  if [[ "$4" == *oc.inputs* ]]; then echo stale; else echo sha256:mock; fi
+  if [[ "${4:-}" == *oshbx.inputs* ]]; then echo stale; else echo sha256:mock; fi
   ;;
 "build "*) find "${@: -1}" -mindepth 1 -maxdepth 1 -printf 'docker build context: %f\n' >>"$MOCK_LOG" ;;
 "volume inspect") [[ -z "${MOCK_VOLUME_MISSING:-}" ]] ;;
-"volume create" | "compose -f" | "mcp gateway" | "rm -f" | "run "*) ;;
+"volume create" | "compose -f" | "mcp gateway" | "image rm"* | "rm -f" | "info"*) ;;
+# With MOCK_IMAGE_VERIFY_FAIL set, the image oshbx built cannot run its tools.
+"run "*) [[ -z "${MOCK_IMAGE_VERIFY_FAIL:-}" ]] || exit 1 ;;
 *)
   echo "mock docker: unsupported: $*" >&2
   exit 2

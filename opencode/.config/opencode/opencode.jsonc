@@ -63,7 +63,11 @@
       "resource": "~/.agents/skills/**"
     }
   ],
-  "plugins": ["@tarquinen/opencode-dcp", "@dietrichgebert/ponytail"],
+  "plugins": [
+    "@tarquinen/opencode-dcp",
+    "@dietrichgebert/ponytail",
+    "opencode-plugin-limit-retry"
+  ],
   "policies": [
     // Deny wildcard and root for every agent
     {

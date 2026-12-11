@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Mock OpenShell CLI, only what oc calls. The sandbox filesystem is $OC_TEST_ROOT; a sandbox exists while
-# $OC_TEST_SBOX/<name> does, a provider while $OC_TEST_SBOX/provider-<id> does.
+# Mock OpenShell CLI, only what oshbx calls. The sandbox filesystem is $OSHBX_TEST_ROOT; a sandbox exists while
+# $OSHBX_TEST_SBOX/<name> does, a provider while $OSHBX_TEST_SBOX/provider-<id> does.
 set -euo pipefail
-root="${OC_TEST_ROOT:?}"
-sbox="${OC_TEST_SBOX:?}"
+root="${OSHBX_TEST_ROOT:?}"
+sbox="${OSHBX_TEST_SBOX:?}"
 
 not_found() {
   echo "Error:   × code: 'Some requested entity was not found', message: \"sandbox not found\"" >&2
@@ -32,23 +32,56 @@ case "$cmd $sub" in
     exit 1
   }
   [[ -e "$sbox/$1" ]] || not_found
+  # Stopped after a stop, in Error until one; with MOCK_SANDBOX_START_FAIL it does not start at all.
   phase=Ready
-  # With MOCK_SANDBOX_START_FAIL set, the sandbox is stopped and does not start.
-  [[ -z "${MOCK_SANDBOX_START_FAIL:-}" ]] || phase=Stopped
+  [[ -z "${MOCK_SANDBOX_START_FAIL:-}" && ! -e "$sbox/$1.stopped" ]] || phase=Stopped
+  [[ ! -e "$sbox/$1.error" ]] || phase=Error
   echo "Name: $1"
   echo "Phase: $phase"
   ;;
 "provider get") [[ -e "$sbox/provider-$1" ]] ;;
-"sandbox stop") exit 0 ;;
-"sandbox start") [[ -z "${MOCK_SANDBOX_START_FAIL:-}" ]] || exit 1 ;;
+"sandbox stop")
+  rm -f -- "$sbox/$1.error"
+  touch "$sbox/$1.stopped"
+  ;;
+"sandbox start")
+  rm -f -- "$sbox/$1.stopped"
+  [[ -z "${MOCK_SANDBOX_START_FAIL:-}" && ! -e "$sbox/$1.error" ]] || exit 1
+  ;;
 "sandbox delete")
-  rm -f -- "$sbox/$1"
+  rm -f -- "$sbox/$1" "$sbox/$1.stopped" "$sbox/$1.error"
   rm -rf -- "$root"
   mkdir -p -- "$root"
+  ;;
+# The profile commands answer only with MOCK_PROFILES: without it a setup fails at its first step.
+"profile lint" | "profile import" | "profile update" | "profile describe" | "profile export")
+  [[ -n "${MOCK_PROFILES:-}" ]] || {
+    echo "mock openshell: unsupported: $cmd $sub $*" >&2
+    exit 2
+  }
+  [[ "$sub" != export ]] || printf 'resource_version: 1\n'
+  ;;
+"provider update" | "provider create")
+  # The values of --credential NAME, as the provider stores them.
+  while (($#)); do
+    [[ "$1" != --credential ]] || printf '  %s=%s\n' "$2" "${!2}" >>"$MOCK_LOG"
+    shift
+  done
+  [[ "$sub" != update || -z "${MOCK_PROVIDER_UPDATE_FAIL:-}" ]]
+  ;;
+"sandbox provider")
+  # status <sandbox> <provider> --wait fails for the sandbox named in MOCK_PROVIDER_STATUS_FAIL.
+  printf 'openshell %s %s %s\n' "$cmd" "$sub" "$*" >>"$MOCK_LOG"
+  [[ "$1" == status && "$2" != "${MOCK_PROVIDER_STATUS_FAIL:-}" ]] || {
+    echo "Error:   × provider readiness wait did not complete; inspect the reported outcome" >&2
+    exit 1
+  }
   ;;
 "sandbox list") printf '%s\n' "${MOCK_SANDBOX_LIST:-}" ;;
 "sandbox create")
   printf 'openshell %s %s %s\n' "$cmd" "$sub" "$*" >>"$MOCK_LOG"
+  # With MOCK_SANDBOX_CREATE_FAIL set, the sandbox is not created.
+  [[ -z "${MOCK_SANDBOX_CREATE_FAIL:-}" ]] || exit 1
   while (($#)); do
     if [[ "$1" == --name ]]; then
       touch "$sbox/$2"
@@ -74,21 +107,46 @@ case "$cmd $sub" in
   shift
   [[ -e "$sbox/$name" ]] || not_found
   ((${#wd[@]})) && cd -- "${wd[0]}"
+  # With MOCK_EXEC_SAY set, the sandbox side prints it first, ${MOCK_EXEC_SAY_REPEAT:-1} times: on stderr, and for
+  # snap on stdout too.
+  if [[ -n "${MOCK_EXEC_SAY:-}" && "$1" == sh ]]; then
+    { { yes "$MOCK_EXEC_SAY" || true; } | head -n "${MOCK_EXEC_SAY_REPEAT:-1}"; } >&2
+    [[ "${5:-}" != snap ]] || { { yes "$MOCK_EXEC_SAY" || true; } | head -n "${MOCK_EXEC_SAY_REPEAT:-1}"; }
+  fi
+  # With MOCK_EXEC_FAIL set to a step's name, the sandbox side says it cannot do it and fails with 42.
+  [[ -z "${MOCK_EXEC_FAIL:-}" || "$1" != sh || "${5:-}" != "$MOCK_EXEC_FAIL" ]] || {
+    echo "cannot $5" >&2; exit 42
+  }
+  # With MOCK_TREE_SAY set, a sandbox that takes the tree prints it first on stdout.
+  [[ -z "${MOCK_TREE_SAY:-}" || "${5:-}" != tree ]] || printf '%s\n' "$MOCK_TREE_SAY"
   run "$@"
   # With MOCK_SYNC_LINK set, a sandbox that snapped hands over a link to that file instead of its changes.
   [[ -z "${MOCK_SYNC_LINK:-}" || "${5:-}" != snap ]] ||
-    ln -sfn -- "$MOCK_SYNC_LINK" "${6//\/sandbox\//$root/}/.oc-sync-out/changes"
+    ln -sfn -- "$MOCK_SYNC_LINK" "${6//\/sandbox\//$root/}/.oshbx-sync-out/changes"
+  # With MOCK_SYNC_HEAD set, a sandbox that snapped reports that file as its .oshbx-sync-head.
+  [[ -z "${MOCK_SYNC_HEAD:-}" || "${5:-}" != snap ]] ||
+    cp -- "$MOCK_SYNC_HEAD" "${6//\/sandbox\//$root/}/.oshbx-sync-out/.oshbx-sync-head"
+  # With MOCK_SYNC_PACK set, a sandbox that snapped hands over that file as its worktree.pack.
+  [[ -z "${MOCK_SYNC_PACK:-}" || "${5:-}" != snap ]] ||
+    cp -- "$MOCK_SYNC_PACK" "${6//\/sandbox\//$root/}/.oshbx-sync-out/worktree.pack"
   ;;
 "sandbox upload")
   local_=$(readlink -f -- "$2")
   dest="${3//\/sandbox\//$root/}"
   if [[ -d "$local_" && "$local_" == "$PWD" ]]; then
-    # The project: its files without .git.
+    # As the real one: a project that git selects no files from is refused, not uploaded unfiltered.
+    [[ -n "$(git ls-files --cached --others --exclude-standard)" ]] || {
+      echo "Error: Git returned 0 uploadable paths: the source may be empty or all files may be ignored." >&2
+      exit 1
+    }
+    # The project: its files without .git, and without the one MOCK_UPLOAD_SKIP names.
     mkdir -p -- "$dest"
-    (cd -- "$local_" && tar --exclude=./.git -cf - .) | tar -C "$dest" -xf -
+    leave=()
+    [[ -z "${MOCK_UPLOAD_SKIP:-}" ]] || leave=(--exclude="./$MOCK_UPLOAD_SKIP")
+    (cd -- "$local_" && tar --exclude=./.git "${leave[@]}" -cf - .) | tar -C "$dest" -xf -
   elif [[ -d "$local_" ]]; then
     mkdir -p -- "$dest"
-    cp -r -- "$local_" "$dest/"
+    cp -R -- "$local_" "$dest/"
   else
     cp -- "$local_" "$dest/"
   fi
@@ -96,7 +154,7 @@ case "$cmd $sub" in
 "sandbox download")
   remote="${2//\/sandbox\//$root/}"
   mkdir -p -- "${3%/*}"
-  cp -r -- "$remote" "$3"
+  cp -R -- "$remote" "$3"
   ;;
 *)
   echo "mock openshell: unsupported: $cmd $sub $*" >&2

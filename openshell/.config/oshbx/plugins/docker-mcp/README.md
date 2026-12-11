@@ -1,0 +1,9 @@
+# docker-mcp plugin
+
+Mounts the host's Docker MCP downloads read-only and provides `MCP_GATEWAY_AUTH_TOKEN` to OpenShell providers.
+
+- Needs `docker-mcp-token` (from the `docker` package) and `docker-mcp-gateway.socket`.
+- Mounts `docker-mcp-downloads` at `/mnt/mcp-downloads` (`ro`).
+- Supplies `MCP_GATEWAY_AUTH_TOKEN` from `${XDG_STATE_HOME:-$HOME/.local/state}/docker-mcp-gateway/token`.
+- Restarts `docker-mcp-gateway.service` if the token rotates and warns if it drifts from the last `oshbx setup`.
+- Checks the token file and gateway socket in `oshbx diagnose`.

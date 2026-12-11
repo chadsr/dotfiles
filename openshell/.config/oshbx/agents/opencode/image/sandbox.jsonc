@@ -26,7 +26,6 @@
     { "action": "mcp.use", "effect": "allow", "resource": "MCP_GATEWAY" }
   ],
   "providers": {
-    // The built-in provider is not redefined, only pointed at the profile's variable.
     "zai-coding-plan": {
       "env": ["ZAI_CODING_PLAN_API_KEY"],
       "settings": {
