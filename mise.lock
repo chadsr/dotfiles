@@ -3,50 +3,50 @@
 lockfile_version = 5
 
 [[tools.biome]]
-version = "2.6.9"
+version = "2.6.10"
 backend = "aqua:biomejs/biome"
 specifiers = ["latest"]
 
 [tools.biome."platforms.linux-arm64"]
-checksum = "sha256:df2dc6a7c8c0d094512e96e03318154d7412d7b405bc34dcf09a4508357cfdee"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-arm64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/787684772"
+checksum = "sha256:3ffda97c1aaaf5bb7a5feb769a5ecd33abacc6bba2fd0ee78eefc97f73fdb823"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-arm64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454444"
 provenance = "github-attestations"
 
 [tools.biome."platforms.linux-arm64-musl"]
-checksum = "sha256:df2dc6a7c8c0d094512e96e03318154d7412d7b405bc34dcf09a4508357cfdee"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-arm64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/787684772"
+checksum = "sha256:3ffda97c1aaaf5bb7a5feb769a5ecd33abacc6bba2fd0ee78eefc97f73fdb823"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-arm64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454444"
 provenance = "github-attestations"
 
 [tools.biome."platforms.linux-x64"]
-checksum = "sha256:5409e32eb17b47e0d1d9bbf213b749eba1f9c35d8b18fbd2ee55971157918a57"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-x64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/787684768"
+checksum = "sha256:9a81ccc455f1705939cd3220f8b5bc77cd726e2ab81cb7e9e60ecf1b1421bfc6"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454441"
 provenance = "github-attestations"
 
 [tools.biome."platforms.linux-x64-musl"]
-checksum = "sha256:5409e32eb17b47e0d1d9bbf213b749eba1f9c35d8b18fbd2ee55971157918a57"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-x64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/787684768"
+checksum = "sha256:9a81ccc455f1705939cd3220f8b5bc77cd726e2ab81cb7e9e60ecf1b1421bfc6"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454441"
 provenance = "github-attestations"
 
 [tools.biome."platforms.macos-arm64"]
-checksum = "sha256:7c046458c6505ebb043f2e3402f17fbe185bf311e288ed51ed80cc38b102c6f5"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-darwin-arm64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/787684773"
+checksum = "sha256:2021b7210f3c6325b815ad53b2dbc6a51cad3938780968b938e992039abe24a4"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-darwin-arm64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454446"
 provenance = "github-attestations"
 
 [tools.biome."platforms.macos-x64"]
-checksum = "sha256:3613b6c703fdbbdb6353a350f245de8910dd81cf5af292b7df39054ea003a739"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-darwin-x64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/787684771"
+checksum = "sha256:9c30ff311ce77153e89357f8149fcdaf8241290269f727250a08a334e94d4fdc"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-darwin-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454443"
 provenance = "github-attestations"
 
 [tools.biome."platforms.windows-x64"]
-checksum = "sha256:12ecf4622bd324046a4e2f0f469fb7c79254d77280277082a187183fa591b48a"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-win32-x64.exe"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/787684776"
+checksum = "sha256:446814a3b7984c30b6dd97691ce5be77656f1971ca682d3d8c367d0ea09a95ff"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-win32-x64.exe"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454439"
 provenance = "github-attestations"
 
 [[tools.cljstyle]]
@@ -83,11 +83,6 @@ url_api = "https://api.github.com/repos/greglook/cljstyle/releases/assets/212214
 checksum = "sha256:fa0226a3bad13f9b76fb797b0c0771d10e7ee6adc871e1d43841281046293117"
 url = "https://github.com/greglook/cljstyle/releases/download/0.17.642/cljstyle_0.17.642_macos_amd64.zip"
 url_api = "https://api.github.com/repos/greglook/cljstyle/releases/assets/212214262"
-
-[tools.cljstyle."platforms.windows-x64"]
-checksum = "sha256:0240ae4d97835db341bb03d910c858185fe838620aab9cd50f02fcc709e3fa61"
-url = "https://github.com/greglook/cljstyle/releases/download/0.17.642/cljstyle-0.17.642.jar"
-url_api = "https://api.github.com/repos/greglook/cljstyle/releases/assets/212214222"
 
 [[tools.editorconfig-checker]]
 version = "4.0.2"
@@ -224,44 +219,44 @@ url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529
 provenance = "github-attestations"
 
 [[tools.hk]]
-version = "2.15.0"
+version = "2.16.0"
 backend = "packslip:github.com/jdx/hk"
 specifiers = ["latest"]
 unsupported_platforms = ["macos-x64"]
 
 [tools.hk."platforms.linux-arm64"]
-checksum = "sha256:5f438dbaee53997ae8caa388efb01f1e45ff41325672d4b9f5a061dfb8d4ed7b"
-url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:9085cf9a8eaaf9b29044490c61f496042fda8d154520c738e169d98b1f04bdd1"
+url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-arm64-musl"]
-checksum = "sha256:c49f8155a33ebb8829b3a7ccedf518bbe8ceb420074640e478bf0441dbb92839"
-url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:70d743e389f82e235af8a82ce6713fd476df2cf1e87f3f9205e3766bc916e2c2"
+url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-aarch64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-x64"]
-checksum = "sha256:9fb1a9b2466442cce5b3c57db3550a4a248c0566f2ba7ca4a31aa39fb23e1f08"
-url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:d6c0cc24138dadf16ac63f815316db3a7d596868f49b6ac11cde2f7c9add1a33"
+url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-x64-musl"]
-checksum = "sha256:f841b63ba59ae6e89eb425052c0cae6d6c7226f0e1ae209993b0d74701063ad3"
-url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:07c6788856b0edac082560da781104e12352521b3d020e5cde52cf40306ccd43"
+url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.macos-arm64"]
-checksum = "sha256:129615f1d6eaa9d181e0cd34f792b4993aa381523f7187096cc51d757d883e5e"
-url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:490bf2fe9746f50843066825d7b3e0d0cd66b7d9f84d3bcba74fb3d66e271aaf"
+url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.windows-x64"]
-checksum = "sha256:e0b0d9a7b95077800dcad75c46bcf29358c0ea908c9ebe151abac7b9a0cf97e9"
-url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:5b2f5ec85f960d9c25ee066a54b18351fa92e46cb6ed46f4fad21d68caa10bd0"
+url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
@@ -419,97 +414,97 @@ url = "https://github.com/apple/pkl/releases/download/0.33.1/pkl-windows-amd64.e
 url_api = "https://api.github.com/repos/apple/pkl/releases/assets/764390372"
 
 [[tools.ruff]]
-version = "0.17.6"
+version = "0.17.7"
 backend = "aqua:astral-sh/ruff"
 specifiers = ["latest"]
 
 [tools.ruff."platforms.linux-arm64"]
-checksum = "sha256:d4eea36ee6228f6c6bbcf0aea4ebf66fe0e595eedc6cffe628d7b8ba3623390f"
-url = "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768306985"
+checksum = "sha256:e89128ab7eee13d3d641b40098146ad7d4171f70bbb11a358838dc019a9dede3"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/861229926"
 provenance = "github-attestations"
 
 [tools.ruff."platforms.linux-arm64-musl"]
-checksum = "sha256:dc96feed20df78c9498106cd2483e710a4db8b00b13a75954b2a37bc9f61e65c"
-url = "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768306997"
+checksum = "sha256:884bfa9e9b31a667ae92354a9ed8726db026202dd7e4acc8796c705c288793e9"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/861229948"
 provenance = "github-attestations"
 
 [tools.ruff."platforms.linux-x64"]
-checksum = "sha256:94b33791f48cd54ab35ad673a443a5c001d3e6d87effeaba9899070b700d45f3"
-url = "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768307340"
+checksum = "sha256:1dedddb9cf7cf14b1e15192a5b8fc916a0fcab9517ada3a1a861f9cbcdd3a3cf"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/861230388"
 provenance = "github-attestations"
 
 [tools.ruff."platforms.linux-x64-musl"]
-checksum = "sha256:3c8d5a4264558df8b1587ce32409b658069b6a1ef5bfe4d279431eb1db62a183"
-url = "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768307355"
+checksum = "sha256:f1be1196d663ca7cb4809fdb9fa1739987e6b4bde5a34b3b699d489199cdc212"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/861230413"
 provenance = "github-attestations"
 
 [tools.ruff."platforms.macos-arm64"]
-checksum = "sha256:72a886253072cd1bb6a5978a33a5a7add848ee315a8b0f1589f164a11c26328d"
-url = "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768306954"
+checksum = "sha256:85eeaf4bebec0a151e030f923096612a2a4eb6b55c676a8842f407ad2fac5ccf"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/861229879"
 provenance = "github-attestations"
 
 [tools.ruff."platforms.macos-x64"]
-checksum = "sha256:5e554db9c2663e1b84911446cab0a9fd4aa6d9a14dc751a4869d2f92209dcb70"
-url = "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768307253"
+checksum = "sha256:bc02f80afc48d0ff3d07c1eab066901f5119283eda815a315ac0c6cfbfb604a3"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/861230254"
 provenance = "github-attestations"
 
 [tools.ruff."platforms.windows-x64"]
-checksum = "sha256:00c5d5793d308e8575b16b7303527110dd49bd02d46db0a8668b0eefdca14c2e"
-url = "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768307328"
+checksum = "sha256:e19951c2aaa3df1a94259d2f56e02e3e7eeffa4d275c094b559d1adf9dd0d7a1"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/861230293"
 provenance = "github-attestations"
 
 [[tools.rumdl]]
-version = "0.3.11"
+version = "0.4.1"
 backend = "aqua:rvben/rumdl"
 specifiers = ["latest"]
 
 [tools.rumdl."platforms.linux-arm64"]
-checksum = "sha256:a785d3541031cda8deda474c757ca04ae5d21ea1011a56379317adc4c7278811"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890609"
+checksum = "sha256:b73b253c8a190ad997891d5984e62723daac0f7fbf21aead6d99ee17ba239947"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.1/rumdl-v0.4.1-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/852474618"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-arm64-musl"]
-checksum = "sha256:a913ae97ed93c3e6a9423d2b97238230c5d13131ac7811e7c94d66ad0b33fdf1"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890607"
+checksum = "sha256:12ee95aea9367031de58a3801ed257ab5e9eb4fb1a84d87774630602317b5572"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.1/rumdl-v0.4.1-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/852474627"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64"]
-checksum = "sha256:5b384eb1de11941f7c4cf4fa2bb79596ecdb61e6d5cb52b1ff5efdb3efef346e"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890606"
+checksum = "sha256:0cdea597f8cf360dca0ff7fb63976d6d96cc4b072c732c7947cd2c5d8f631ce7"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.1/rumdl-v0.4.1-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/852474614"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64-musl"]
-checksum = "sha256:a6964aad640961f979b13df9a48dff7466ad8ccb38e1838ad76e303564c71f97"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890608"
+checksum = "sha256:072564aed37f4d5484f7b70a9df54ec4db0feff5588737e33041fa564858f361"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.1/rumdl-v0.4.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/852474619"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-arm64"]
-checksum = "sha256:8543fef547f3a7482b12c54d4f5bc270f59f452f142a1acca6c8d6ed38265fc8"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890612"
+checksum = "sha256:fde2dc181670bf091d2f197317aa8414c423fdbc93427c3add91466413472e5f"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.1/rumdl-v0.4.1-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/852474622"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-x64"]
-checksum = "sha256:938f1101045e5ffb5e6d1429d293217230f7a9bad59b00ae347bb0257aa0ff85"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890610"
+checksum = "sha256:90a8c0503661d54772ec9657f5d0d7675d9a410e53ff2d7643e5348bfb0b4008"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.1/rumdl-v0.4.1-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/852474626"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.windows-x64"]
-checksum = "sha256:a25fe364ad7745f230b9146301a8d92f2e6934f3e890744f83918175e748525c"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890614"
+checksum = "sha256:953ce3ef16dfea218fb0da8ce7e563d56255cf14df8a9607aaeb38dadb0c938f"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.1/rumdl-v0.4.1-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/852474621"
 provenance = "github-attestations"
 
 [[tools.shellcheck]]
