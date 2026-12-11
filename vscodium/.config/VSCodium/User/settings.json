@@ -141,6 +141,7 @@
   "go.toolsManagement.autoUpdate": true,
   "javascript.updateImportsOnFileMove.enabled": "always",
   "json.schemaDownload.trustedDomains": {
+    "https://biomejs.dev": true,
     "https://biomejs.dev/schemas/2.6.9/schema.json": true,
     "https://charm.land/crush.json": true,
     "https://developer.microsoft.com/json-schemas/": true,
