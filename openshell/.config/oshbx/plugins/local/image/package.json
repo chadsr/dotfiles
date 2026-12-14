@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@dietrichgebert/ponytail": "^5.3.3",
+    "@dietrichgebert/ponytail": "^5.4.0",
     "@tarquinen/opencode-dcp": "^3.2.2",
     "opencode-plugin-limit-retry": "^0.1.0"
   },
