@@ -4,7 +4,7 @@ type: server
 description: Playwright MCP server.
 icon: https://avatars.githubusercontent.com/u/6154722?v=4
 readme: https://desktop.docker.com/mcp/catalog/v3/readme/playwright.md
-image: mcr.microsoft.com/playwright/mcp:latest@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
+image: mcr.microsoft.com/playwright/mcp:latest@sha256:34a09f5634672531a7955a6a9ae5a4934aa014ec7afc91606c91a8c060d30c14
 longLived: true
 # Output lands in the shared folder and the reply names each file in full
 # A bare file name is saved to the server's own home instead
