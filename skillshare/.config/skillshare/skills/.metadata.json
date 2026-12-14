@@ -123,44 +123,44 @@
       "version": "1fffdf0"
     },
     "herdr-automations": {
-      "commit": "3f7b25d30d12916a75bcd881a6d9712d50775607",
+      "commit": "dbda050e322a430b61d811c8a2a06b64521c7527",
       "file_hashes": {
-        "SKILL.md": "sha256:eeb9b0f703a27806a6c1c47470eecc1f9e09603685bb8c215a795ba6ca10be49"
+        "SKILL.md": "sha256:55a4858445916a3a39a51e5fe402916c49794140dd8ed58b35e4685f7e982ca0"
       },
-      "installed_at": "2026-12-09T16:06:20.818048308+01:00",
+      "installed_at": "2026-12-14T10:33:14.596174791+01:00",
       "repo_url": "https://github.com/sheprd-labs/sheprd.git",
       "source": "https://github.com/sheprd-labs/sheprd.git/skills/herdr-automations",
       "subdir": "skills/herdr-automations",
-      "tree_hash": "7e2b2f82d580942d171fd8fc4a76333b1c64f74a",
+      "tree_hash": "3843d7af3914766a44d0ec76a3f23928077fe8a5",
       "type": "github-subdir",
-      "version": "3f7b25d"
+      "version": "dbda050"
     },
     "herdr-gpui-browser": {
-      "commit": "3f7b25d30d12916a75bcd881a6d9712d50775607",
+      "commit": "dbda050e322a430b61d811c8a2a06b64521c7527",
       "file_hashes": {
-        "examples/instagram-fetch.html": "sha256:8930f7b49a13ad4672008be854d68a25b4337e9560d5e25deb8e35632d338674",
-        "SKILL.md": "sha256:a1eb14db15606d4e349a58e36bc65532b3a813dc37f3eb60bad49228ce3688ce"
+        "examples/instagram-fetch.html": "sha256:2a30444b18a411dc9996cebb540bda8ce54d5584fd3e4f2263a9b521ac72a53e",
+        "SKILL.md": "sha256:f4bdf2236e2ec305f631217090e5d297136b2ab9915ef4a9c72f795f48e22aff"
       },
-      "installed_at": "2026-12-09T16:06:20.899620471+01:00",
+      "installed_at": "2026-12-14T10:33:16.204102233+01:00",
       "repo_url": "https://github.com/sheprd-labs/sheprd.git",
       "source": "https://github.com/sheprd-labs/sheprd.git/skills/herdr-gpui-browser",
       "subdir": "skills/herdr-gpui-browser",
-      "tree_hash": "1022de4eea49bef0e1c27f946f8e3459564330be",
+      "tree_hash": "93028893e51ce2d643a0563497f90e6661fd3350",
       "type": "github-subdir",
-      "version": "3f7b25d"
+      "version": "dbda050"
     },
     "herdr-mods": {
-      "commit": "3f7b25d30d12916a75bcd881a6d9712d50775607",
+      "commit": "dbda050e322a430b61d811c8a2a06b64521c7527",
       "file_hashes": {
-        "SKILL.md": "sha256:a5fc10754507c441d884939d03c317f5fca286d6630a1df0b50d0c811ba3b9e2"
+        "SKILL.md": "sha256:46da575e16a4687a2cc3e177bb3257987bc74f63da2d075806b4b491f44fcc4d"
       },
-      "installed_at": "2026-12-09T16:06:20.919643465+01:00",
+      "installed_at": "2026-12-14T10:33:17.763164597+01:00",
       "repo_url": "https://github.com/sheprd-labs/sheprd.git",
       "source": "https://github.com/sheprd-labs/sheprd.git/skills/herdr-mods",
       "subdir": "skills/herdr-mods",
-      "tree_hash": "32268c7ebdc3cc70e058b3187386b9fd2e4f0315",
+      "tree_hash": "a6883368128eaa313dafc3d0614876e77ebae015",
       "type": "github-subdir",
-      "version": "3f7b25d"
+      "version": "dbda050"
     },
     "langfuse": {
       "commit": "efefd931f34be4107f69350d258af7f88e9b07cd",
@@ -216,97 +216,98 @@
       "version": "b5fb5d5"
     },
     "openspec": {
-      "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
+      "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
       "file_hashes": {
-        "references/answers.md": "sha256:174dda7f6d39aba332e5bc3ef2b8b9ca6a6410f85890588d75e634d07bf99c28",
+        "references/answers.md": "sha256:859b359660cfad7f8fe3a365ee382428f4ee11e64ad4f65aa3ea891f91962de2",
+        "references/project-config.md": "sha256:e34469441c3b325a5d62378502a15970ff702e09c013427032a152fa8a76e3e9",
         "references/where-things-stand.md": "sha256:7abd5d2b62a3818a7a8e920d2207e609150564b7fd9c26043e922463380f8371",
-        "SKILL.md": "sha256:221853ca69fe269fed4c040b16a3a6343f511eb019b776d640f30b2d48fdc973"
+        "SKILL.md": "sha256:3efb997a866ba916c340a5e2f24ed7b9d0576460e13658849c8cb05d51ca6885"
       },
-      "installed_at": "2026-12-09T16:06:01.737816703+01:00",
+      "installed_at": "2026-12-14T10:33:23.997656206+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
       "source": "https://github.com/Fission-AI/OpenSpec.git/skills/openspec",
       "subdir": "skills/openspec",
-      "tree_hash": "6df4ab5cefdf3f8c47469984b483c4d6cb22d58d",
+      "tree_hash": "e26caba2ff68d750aba21dfdc33076518d51255d",
       "type": "github-subdir",
-      "version": "4c2da48"
+      "version": "57be589"
     },
     "openspec-apply-change": {
-      "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
+      "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
       "file_hashes": {
-        "SKILL.md": "sha256:ffdca79a3f7699c32087cbc9685f9f1e0b2a91db3a96dfa3c1be6eb2c042f12e"
+        "SKILL.md": "sha256:db257a5123c9552bbc37da1c16bbfd388111d3e11c967d7b734aa05216e08e64"
       },
-      "installed_at": "2026-12-09T16:06:01.764918757+01:00",
+      "installed_at": "2026-12-14T10:33:25.333007462+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
       "source": "https://github.com/Fission-AI/OpenSpec.git/skills/openspec-apply-change",
       "subdir": "skills/openspec-apply-change",
-      "tree_hash": "7664fbed0a3f22861eb94f47406fe34b9fabc731",
+      "tree_hash": "a6d101c33afebfe583f2382acb0d992676e0c7f7",
       "type": "github-subdir",
-      "version": "4c2da48"
+      "version": "57be589"
     },
     "openspec-archive-change": {
-      "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
+      "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
       "file_hashes": {
-        "SKILL.md": "sha256:c1c0cc864cb4afcd0d961050431ce729cf676c7ca8e00699e54c8d0ca324b4e7"
+        "SKILL.md": "sha256:f640747037f784e5efea61d85e6110339035480944513b50ff92301eb97e08c0"
       },
-      "installed_at": "2026-12-09T16:06:01.802467486+01:00",
+      "installed_at": "2026-12-14T10:33:26.766868222+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
       "source": "https://github.com/Fission-AI/OpenSpec.git/skills/openspec-archive-change",
       "subdir": "skills/openspec-archive-change",
-      "tree_hash": "4f511d84b0a6952dc603ee33e6e179d04f5d52c5",
+      "tree_hash": "9c820e6e8301620560e480b69289b20a9c94f93d",
       "type": "github-subdir",
-      "version": "4c2da48"
+      "version": "57be589"
     },
     "openspec-explore": {
-      "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
+      "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
       "file_hashes": {
-        "SKILL.md": "sha256:33be92cdc9ebb9a8ad03769965b2432a1bbc4dd12d0fe635f31894aa0ffe4242"
+        "SKILL.md": "sha256:a112b3b8739af80a36c27b678f0d0ebfaa9e55794729b663d7ba5b8c5a59d211"
       },
-      "installed_at": "2026-12-09T16:06:01.84758069+01:00",
+      "installed_at": "2026-12-14T10:33:28.329372312+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
       "source": "https://github.com/Fission-AI/OpenSpec.git/skills/openspec-explore",
       "subdir": "skills/openspec-explore",
-      "tree_hash": "76cc4023faa493e266c813e70d1d4b335fc970a7",
+      "tree_hash": "a122e25677ac7acd31ea5c973d5c9b5f96db6c36",
       "type": "github-subdir",
-      "version": "4c2da48"
+      "version": "57be589"
     },
     "openspec-propose": {
-      "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
+      "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
       "file_hashes": {
-        "SKILL.md": "sha256:f94b7f3e45974be8474cd2fc3229dfec7a223dcf31a4cf0b1a33312ca551a2b7"
+        "SKILL.md": "sha256:b293df391b46cc3f8e2de010d87ba6798e6a63bef90436daf6d4469f7b7e9992"
       },
-      "installed_at": "2026-12-09T16:06:01.660307704+01:00",
+      "installed_at": "2026-12-14T10:33:29.762191342+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
       "source": "https://github.com/Fission-AI/OpenSpec.git/skills/openspec-propose",
       "subdir": "skills/openspec-propose",
-      "tree_hash": "18b7d6d92035f03cc262d496f3065f2b61fc841b",
+      "tree_hash": "fb31ea4a9f7696cf9bb74d029e8249fabb8a9424",
       "type": "github-subdir",
-      "version": "4c2da48"
+      "version": "57be589"
     },
     "openspec-sync-specs": {
-      "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
+      "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
       "file_hashes": {
-        "SKILL.md": "sha256:8595696cc632d5f848afaf84a2e4f7bc89ce8d6a5961efd3f587a6c69c667743"
+        "SKILL.md": "sha256:282d66a928e6548bb70436e3dee129410a4b4a676a614934da84bda1a054a7e4"
       },
-      "installed_at": "2026-12-09T16:06:01.691989982+01:00",
+      "installed_at": "2026-12-14T10:33:31.064895433+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
       "source": "https://github.com/Fission-AI/OpenSpec.git/skills/openspec-sync-specs",
       "subdir": "skills/openspec-sync-specs",
-      "tree_hash": "f389a0b05d59a87292c9548e781f2e5256657004",
+      "tree_hash": "a1fee0ebcb41b64780fd7279eb71ae935bba8d12",
       "type": "github-subdir",
-      "version": "4c2da48"
+      "version": "57be589"
     },
     "openspec-update-change": {
-      "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
+      "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
       "file_hashes": {
-        "SKILL.md": "sha256:1343ca9264eb09f7e03835b7a59eca38f26987c447352f71330c29164701762f"
+        "SKILL.md": "sha256:1351cbf78f8662eeab888848a0f210ebddcb0bb3bbf7a94a978b4f93bff9fa6a"
       },
-      "installed_at": "2026-12-09T16:06:01.717605061+01:00",
+      "installed_at": "2026-12-14T10:33:32.450368402+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
       "source": "https://github.com/Fission-AI/OpenSpec.git/skills/openspec-update-change",
       "subdir": "skills/openspec-update-change",
-      "tree_hash": "9f29d86f0c4ee70087c9e669e683ef945412ae85",
+      "tree_hash": "97f98e4e90bcdb707a73e265531bb141a8bdd726",
       "type": "github-subdir",
-      "version": "4c2da48"
+      "version": "57be589"
     },
     "penpot-anti-slop": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
@@ -710,51 +711,51 @@
       "version": "bc58063"
     },
     "skillshare": {
-      "commit": "85e2661c3a9b17ee95c3829789e143d88e8f325b",
+      "commit": "41be242745a2a1005016de427991a5e517f3ea0d",
       "file_hashes": {
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
         "references/backup.md": "sha256:38147eb71afb6563f05122aa84d123fe6c4cb751e825ab4d4e92e378b6cfb85b",
         "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
-        "references/hooks.md": "sha256:097a3ff6cd3af76f0f175438639e17336af5b47d92fd33b3e6421dfb7e9f620f",
+        "references/hooks.md": "sha256:bf9cd07084de91dfb418b5c65f95d2171df95363eacc755ed803b606eee6854b",
         "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:639943cdf118d7d17713e48f2e8f81a8185727ab7cf27187d19e5e02319ae760",
+        "references/install.md": "sha256:dab737a19d14bdf46b5c706ae117a1e0a91855ef3b1173f1708e9280cbd2f912",
         "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:9b48c77442f9ff8ef9996613d453e563f553a00df2e9da0195c256fe0a8212bc",
+        "references/mcp.md": "sha256:1ebd55fd4050c8ed6e44b38341d1640c9e41f004b639f091ef1e31a4c31da6b3",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
         "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
-        "references/plugins.md": "sha256:c021cd252cb534078cc655387282ef371e350ed4a8a2f8e4ac823eb89a118113",
-        "references/status.md": "sha256:3e7bd3c3151a1c816626c24c0565b0e4a00407dad21f9260410b79b19cb64e5c",
+        "references/plugins.md": "sha256:d4c72d368bce8c0f5735374ccfddc116fa088e99265920da464732ed00fe5ac0",
+        "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
         "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
         "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
-        "references/targets.md": "sha256:375f8d9ab58279c3895ec82e5378b54d46a469c73d8c5f5e61f04bee9b8f8346",
+        "references/targets.md": "sha256:d5c443eb7dedbe60c641fdbe37731af5b52aa8617822708af73f5f46c8815c2b",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
-        "SKILL.md": "sha256:d52a9f7dffd540775d4c6a1f6e0a3d1e15598d363a41244f5b92d615440f19e1",
+        "SKILL.md": "sha256:958a1b044f36ae7838c79e4d85f3cc1744cd4fc83719ecf86585b7fc8b346e72",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       },
-      "installed_at": "2026-12-09T16:06:25.638796925+01:00",
+      "installed_at": "2026-12-14T10:34:00.034919974+01:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "source": "https://github.com/runkids/skillshare.git/skills/skillshare",
       "subdir": "skills/skillshare",
-      "tree_hash": "c0e98d3e8da6d3b22a6f42463d1e8d854becfd75",
+      "tree_hash": "6f18b352392d0be330494fab8d17ce74db7f23e7",
       "type": "github-subdir",
-      "version": "85e2661"
+      "version": "41be242"
     },
     "tdd": {
-      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
       "file_hashes": {
         "agents/openai.yaml": "sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
         "mocking.md": "sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
-        "SKILL.md": "sha256:5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
+        "SKILL.md": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
         "tests.md": "sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
       },
-      "installed_at": "2026-11-25T13:12:55.286189363+01:00",
+      "installed_at": "2026-12-14T10:34:01.115689951+01:00",
       "repo_url": "https://github.com/mattpocock/skills.git",
       "source": "https://github.com/mattpocock/skills.git/skills/engineering/tdd",
       "subdir": "skills/engineering/tdd",
-      "tree_hash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
+      "tree_hash": "c1721392e602fd19c205036c1e79a375ffca7690",
       "type": "github-subdir",
-      "version": "6f7f783"
+      "version": "dc4eb4d"
     },
     "web-design-reviewer": {
       "commit": "93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf",
@@ -1011,6 +1012,7 @@
         "skills/copilot-pr-autopilot",
         "skills/copilot-sdk",
         "skills/copilot-spaces",
+        "skills/copilot-studio-agent-review",
         "skills/copilot-usage-metrics",
         "skills/cosmosdb-datamodeling",
         "skills/create-agentsmd",
@@ -1038,6 +1040,7 @@
         "skills/csharp-tunit",
         "skills/csharp-xunit",
         "skills/cypress-flake-fixer",
+        "skills/d2-erd-to-entities",
         "skills/d365-solution-blueprint",
         "skills/daily-focus-board",
         "skills/daily-prep",
@@ -1322,7 +1325,6 @@
         "skills/salesforce-component-standards",
         "skills/salesforce-flow-design",
         "skills/sandbox-npm-install",
-        "skills/sap-cloud-integration",
         "skills/scaffolding-oracle-to-postgres-migration-test-project",
         "skills/scout-issue",
         "skills/scoutqa-test",
@@ -1460,7 +1462,8 @@
       "skills": [
         "skills/herdr-automations",
         "skills/herdr-gpui-browser",
-        "skills/herdr-mods"
+        "skills/herdr-mods",
+        "skills/sheprd-review-services"
       ]
     },
     {
