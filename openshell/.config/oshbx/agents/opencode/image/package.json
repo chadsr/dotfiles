@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "@dietrichgebert/ponytail": "^5.3.3",
-    "@tarquinen/opencode-dcp": "^3.2.1",
+    "@tarquinen/opencode-dcp": "^3.2.2",
     "opencode-plugin-limit-retry": "^0.1.0"
   },
   "name": "openshell-opencode"
