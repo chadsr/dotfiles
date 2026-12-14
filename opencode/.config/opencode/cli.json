@@ -26,7 +26,8 @@
   },
   "tabs": {
     "indicators": "status",
-    "layout": "horizontal"
+    "layout": "horizontal",
+    "mode": "on"
   },
   "theme": {
     "mode": "system",
