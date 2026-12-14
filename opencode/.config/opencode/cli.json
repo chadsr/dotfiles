@@ -21,7 +21,7 @@
     "image_preview": true,
     "permissions": "prompt",
     "scrollbar": true,
-    "thinking": "hide",
+    "thinking": "show",
     "verbosity": "high"
   },
   "tabs": {
