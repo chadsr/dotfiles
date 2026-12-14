@@ -171,11 +171,13 @@ fi
 echo "Updating package databases & packages"
 "$package_manager" -Syu || {
   echo "failed to update package databases"
-  exit 1
 }
 
 # Install the bare minimum packages for this script to work
-install_packages "${script_pkgs[@]}"
+install_packages "${script_pkgs[@]}" || {
+  echo "failed to install required packages"
+  exit 1
+}
 
 echo "Setting up GPG/SSH"
 gpg --list-keys >/dev/null
@@ -364,7 +366,9 @@ fi
 if [[ -s "$pkglist_path" ]]; then
   declare -a pkgs=()
   readarray -t pkgs <"$pkglist_path"
-  install_packages "${pkgs[@]}"
+  install_packages "${pkgs[@]}" || {
+    echo "failed to install packages"
+  }
 else
   echo "pkglist ${pkglist_path} is missing or empty; skipping package installation."
 fi
