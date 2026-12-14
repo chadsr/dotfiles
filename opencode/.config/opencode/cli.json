@@ -29,6 +29,9 @@
     "layout": "horizontal",
     "mode": "on"
   },
+  "terminal": {
+    "copy": "select"
+  },
   "theme": {
     "mode": "system",
     "name": "catppuccin"
