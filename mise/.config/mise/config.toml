@@ -3,6 +3,9 @@ go = "latest"
 hk = "latest"
 node = "lts"
 
+[tool_config]
+locked = true
+
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
 lockfile = true
