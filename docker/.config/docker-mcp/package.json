@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "chrome-devtools-mcp": "^1.15.0"
+    "chrome-devtools-mcp": "^1.16.0"
   },
   "name": "docker-mcp-servers",
   "private": true

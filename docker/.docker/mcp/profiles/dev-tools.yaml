@@ -1852,12 +1852,12 @@ servers:
       - browse_session_snapshot
       - browse_session_start
       - camoufox_status
-    image: followthewhit3rabbit/camoufox-mcp:2.7.3@sha256:45b9174530074eb70d4d5194604fbf4a4eb9d1176909496006d050fb2bcb7bdc
+    image: followthewhit3rabbit/camoufox-mcp:2.8.0@sha256:82b32b15de62ffa9951ea109e6378c761a599926efbce55eda6889da5a01355b
     snapshot:
       server:
         name: camoufox
         type: server
-        image: followthewhit3rabbit/camoufox-mcp:2.7.3@sha256:45b9174530074eb70d4d5194604fbf4a4eb9d1176909496006d050fb2bcb7bdc
+        image: followthewhit3rabbit/camoufox-mcp:2.8.0@sha256:82b32b15de62ffa9951ea109e6378c761a599926efbce55eda6889da5a01355b
         description: MCP server for browser automation using Camoufox - a privacy-focused Firefox fork with advanced anti-detection features
         title: Camoufox
         longLived: true
