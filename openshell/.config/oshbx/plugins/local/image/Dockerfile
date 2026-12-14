@@ -1,9 +1,6 @@
 # syntax=docker/dockerfile:1
 ARG BASE
 
-FROM ghcr.io/anomalyco/opencode:2.5.1@sha256:74533198ef795e10c1c9ba5379cf3df6c4ca7368574560c5cddfb0d926803f7e \
-  AS opencode
-
 FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS plugins
 
 # hadolint ignore=DL3018
@@ -26,20 +23,29 @@ RUN --mount=type=cache,target=/var/cache/apk \
   cargo rustup go nodejs npm pnpm yarn python3 uv \
   rsvg-convert imagemagick
 
-RUN install -d -o sandbox -g sandbox /sandbox/.config/opencode /sandbox/.cache/opencode /sandbox/.opencode/plan \
+RUN install -d -o sandbox -g sandbox \
+    /sandbox/.config/opencode /sandbox/.cache/opencode \
+    /sandbox/.opencode /sandbox/.opencode/plan \
   && install -d -o sandbox -g sandbox -m 700 /tmp/opencode
 
 # Root-owned under /etc so the agent cannot modify it.
-COPY sandbox.AGENTS.md /etc/opencode/sandbox.AGENTS.md
-COPY sandbox.jsonc /etc/opencode/opencode.jsonc
-COPY opencode.jsonc package.json /tmp/
+COPY opencode.jsonc package.json providers.json /tmp/
 # hadolint ignore=DL4006
-RUN sed -E 's#^[[:space:]]*//.*$##' /tmp/opencode.jsonc | jq -e --slurpfile pkg /tmp/package.json \
-    '{plugins: ["-*", "opencode.*"] + ($pkg[0].dependencies | keys), policies} | select(.policies)' \
-    > /etc/opencode/opencode.json \
-  && rm /tmp/opencode.jsonc /tmp/package.json
+RUN cur=/tmp/cur.json \
+  && if [ -f /etc/opencode/opencode.json ]; then \
+      cp /etc/opencode/opencode.json "$cur"; \
+    else printf '{}\n' > "$cur"; fi \
+  && sed -E 's#^[[:space:]]*//.*$##' /tmp/opencode.jsonc \
+    | jq -e --slurpfile cur "$cur" --slurpfile pkg /tmp/package.json --slurpfile prov /tmp/providers.json ' \
+      select(.policies) \
+      | ($cur[0] * { \
+          plugins: (["-*", "opencode.*"] + ($pkg[0].dependencies | keys)), \
+          providers: $prov[0].providers \
+        }) \
+      + {policies: (($cur[0].policies // []) + .policies)} \
+    ' > /etc/opencode/opencode.json \
+  && rm /tmp/opencode.jsonc /tmp/package.json /tmp/providers.json "$cur"
 
-COPY --from=opencode /usr/local/bin/ /usr/local/bin/
 COPY --from=plugins /stage/ /usr/local/
 COPY --chown=1000:1000 --from=plugins /cache/sandbox/ /sandbox/
 

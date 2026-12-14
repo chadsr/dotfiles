@@ -1,2 +1,0 @@
-- When saving files with an MCP tool, give an absolute path under `/mnt/mcp-downloads`
-- You run in a snapshot of the user's git tree

@@ -1,0 +1,21 @@
+{
+  "mcp": {
+    "servers": {
+      "MCP_GATEWAY": {
+        "headers": {
+          "Authorization": "Bearer {env:MCP_GATEWAY_AUTH_TOKEN}"
+        },
+        "oauth": false,
+        "type": "remote",
+        "url": "http://host.openshell.internal:8811/mcp"
+      }
+    }
+  },
+  "policies": [
+    {
+      "action": "mcp.use",
+      "effect": "allow",
+      "resource": "MCP_GATEWAY"
+    }
+  ]
+}

@@ -1,23 +1,7 @@
-  sandbox_mcp:
-    name: Sandbox OpenCode egress
+  local_docs:
+    name: Sandbox OpenCode documentation egress
     endpoints:
-      - host: models.opencode.ai
-        port: 443
-        protocol: rest
-        access: read-only
-        enforcement: enforce
-      - host: registry.npmjs.org
-        port: 443
-        protocol: rest
-        access: read-only
-        enforcement: enforce
-        allow_encoded_slash: true
       - host: docs.nvidia.com
-        port: 443
-        protocol: rest
-        access: read-only
-        enforcement: enforce
-      - host: github.com
         port: 443
         protocol: rest
         access: read-only

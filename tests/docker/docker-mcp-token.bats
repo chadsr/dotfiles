@@ -66,3 +66,23 @@ token() { bash "${TESTS_DIR%/*}/docker/.local/bin/docker-mcp-token" "$@"; }
   assert_equal 78 "$status"
   assert_output --partial 'could not generate'
 }
+
+@test "docker-mcp plugin warns on token drift and restarts gateway when token rotates" {
+  write_token old-tok
+  mkdir -p -- "$XDG_STATE_HOME/oshbx-sync"
+  sha256sum "$TOKEN_FILE" >"$XDG_STATE_HOME/oshbx-sync/docker-mcp.token.sha256"
+  write_token rotated-tok
+
+  MOCK_TOKEN_OUT=changed MOCK_SYSTEMCTL_ACTIVE=1 MOCK_SYSTEMCTL_RESTART_FAIL=1 run bash -c '
+    CMD=session STATE_DIR="$1"
+    oshbx_mount() { :; }
+    log() { echo "$*"; }
+    source "$2"
+    docker_mcp_token
+  ' _ "$XDG_STATE_HOME/oshbx-sync" "${TESTS_DIR%/*}/openshell/plugins/docker-mcp/plugin.sh"
+  assert_success
+  assert_output --partial 'gateway token changed: run oshbx setup'
+  assert_output --partial 'restarting docker-mcp-gateway.service'
+  assert_output --partial 'WARNING: docker-mcp-gateway.service did not restart'
+  assert_output --partial 'the gateway token differs from the one oshbx setup passed'
+}

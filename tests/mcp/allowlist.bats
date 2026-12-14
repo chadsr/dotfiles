@@ -5,7 +5,7 @@ bats_require_minimum_version 1.5.0
 REPO="${TESTS_DIR%/*}"
 CATALOGS="$REPO/docker/.docker/mcp/catalogs"
 GATEWAY="$REPO/docker/.docker/mcp/profiles/dev-tools.yaml"
-OPENSHELL="$REPO/openshell/.config/openshell/profiles/mcp-gateway.yaml"
+OPENSHELL="$REPO/openshell/plugins/docker-mcp/mcp-gateway.yaml"
 
 @test "no allowlist lets a browser upload files, run code, or install a browser" {
   deny_from=$(grep -n 'deny_rules:' "$OPENSHELL" | cut -d: -f1)

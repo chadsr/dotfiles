@@ -2,8 +2,9 @@
 
 > Run OpenCode for a git repository inside an OpenShell sandbox via [oshbx](https://github.com/chadsr/oshbx).
 
-`setup.sh` clones `oshbx` into `.git_submodules/oshbx` and links the `oshbx` command, the `alpine` base,
-and the bundled `mise`, `openspec`, `pass`, and `skills` plugins into this package before stowing.
+`setup.sh` clones `oshbx` into `.git_submodules/oshbx` and links the `oshbx` command, the `opencode` agent,
+and the bundled `mise`, `openspec`, `pass`, `skills`, and (when Docker is installed) `docker` plugins before stowing.
+When `docker mcp` is available, it also links the optional `docker-mcp` plugin and its `mcp-gateway.yaml` profile.
 
 ## Quick start
 
@@ -15,13 +16,13 @@ oshbx                                          # from inside a git repository
 
 ## Configuration
 
-| To change                        | Edit                                                     | Then          |
-| -------------------------------- | -------------------------------------------------------- | ------------- |
-| The MCP tool allowlist           | `.config/openshell/profiles/mcp-gateway.yaml`            | `oshbx setup` |
-| Allowed network access           | `.config/oshbx/agents/opencode/network.yaml`             | `oshbx`       |
-| The sandbox image                | `.config/oshbx/agents/opencode/image/`                   | `oshbx`       |
-| MCP servers the sandbox may load | `.config/oshbx/agents/opencode/image/sandbox.jsonc`      | `oshbx`       |
-| Docker MCP plugin                | `.config/oshbx/plugins/docker-mcp/`                      | `oshbx`       |
+| To change                        | Edit                                               | Then          |
+| -------------------------------- | -------------------------------------------------- | ------------- |
+| The MCP tool allowlist           | `plugins/docker-mcp/mcp-gateway.yaml`              | `oshbx setup` |
+| Allowed network access           | `.config/oshbx/plugins/local/network.yaml`         | `oshbx`       |
+| The sandbox image                | `.config/oshbx/plugins/local/image/`               | `oshbx`       |
+| MCP servers the sandbox may load | `plugins/docker-mcp/image/opencode.json`           | `oshbx`       |
+| Docker MCP plugin                | `plugins/docker-mcp/`                              | `oshbx`       |
 
 - **Secrets** come from `pass` (except `MCP_GATEWAY_AUTH_TOKEN`, from `docker-mcp`).
   Rotate a secret and run `oshbx setup`.
@@ -32,7 +33,7 @@ oshbx                                          # from inside a git repository
 
 - **`no gateway token`**: stow `docker` and run `systemctl --user enable --now docker-mcp-gateway.socket`.
 - **`MCP 403`**: `openshell logs <sandbox> --source sandbox | grep DENIED` shows what to allow in
-  `.config/openshell/profiles/mcp-gateway.yaml`, then run `oshbx setup`.
+  `plugins/docker-mcp/mcp-gateway.yaml`, then run `oshbx setup`.
 - **OpenCode database mismatch after downgrade:** `docker volume rm <sandbox>-data <sandbox>-state`.
 
 ## Limits
