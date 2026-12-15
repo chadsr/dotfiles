@@ -376,6 +376,7 @@ repository = "github.com/stylelint/stylelint-config-standard"
 version = "0.33.1"
 backend = "aqua:apple/pkl"
 specifiers = ["latest"]
+unsupported_platforms = ["macos-x64"]
 
 [tools.pkl."platforms.linux-arm64"]
 checksum = "sha256:4a752096dab13d7432e1f0a4f1219833df95e1e36ce0b8d424b0edb2cd5436f9"
@@ -667,7 +668,6 @@ url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875
 
 [tools.stylua."platforms.linux-x64"]
 checksum = "sha256:aabe53d02e8f13a8a105a4d440f0352cb6eb4f22989f337c79bc5ef659277856"
-checksum_source = "mise-versions"
 url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64-musl.zip"
 url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875065107"
 

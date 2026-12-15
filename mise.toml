@@ -10,16 +10,16 @@ hk = "latest"
 jactionlint = "latest"
 jq = "latest"
 pkl = "latest"
-rumdl = "latest"
 ruff = "latest"
+rumdl = "latest"
 shellcheck = "latest"
 shellharden = "latest"
 shfmt = "latest"
 stylua = "latest"
 taplo = "latest"
+typos = "latest"
 yamlfmt = "latest"
 zizmor = "latest"
-typos = "latest"
 
 [settings]
 lockfile = true
