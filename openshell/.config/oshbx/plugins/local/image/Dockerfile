@@ -20,7 +20,7 @@ RUN --mount=type=cache,target=/var/cache/apk \
   curl wget grep sed gawk \
   ripgrep diffutils coreutils findutils jq \
   just make pkgconf build-base libxml2-utils \
-  cargo rustup go nodejs npm pnpm yarn python3 uv \
+  cargo rustup go nodejs npm pnpm yarn python3 python3-dev uv \
   rsvg-convert imagemagick
 
 RUN install -d -o sandbox -g sandbox \
