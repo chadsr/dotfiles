@@ -2,6 +2,41 @@
 
 lockfile_version = 5
 
+[[tools.bats]]
+version = "1.14.0"
+backend = "aqua:bats-core/bats-core"
+specifiers = ["latest"]
+
+[tools.bats."platforms.linux-arm64"]
+checksum = "sha256:bb537b70b15b732f6d8827dd6578e3d8ce166636ce1f18ea9a074184fcce9177"
+url = "https://github.com/bats-core/bats-core/archive/refs/tags/v1.14.0.tar.gz"
+url_api = "https://api.github.com/repos/bats-core/bats-core/tarball/refs/tags/v1.14.0"
+
+[tools.bats."platforms.linux-arm64-musl"]
+checksum = "sha256:bb537b70b15b732f6d8827dd6578e3d8ce166636ce1f18ea9a074184fcce9177"
+url = "https://github.com/bats-core/bats-core/archive/refs/tags/v1.14.0.tar.gz"
+url_api = "https://api.github.com/repos/bats-core/bats-core/tarball/refs/tags/v1.14.0"
+
+[tools.bats."platforms.linux-x64"]
+checksum = "sha256:bb537b70b15b732f6d8827dd6578e3d8ce166636ce1f18ea9a074184fcce9177"
+url = "https://github.com/bats-core/bats-core/archive/refs/tags/v1.14.0.tar.gz"
+url_api = "https://api.github.com/repos/bats-core/bats-core/tarball/refs/tags/v1.14.0"
+
+[tools.bats."platforms.linux-x64-musl"]
+checksum = "sha256:bb537b70b15b732f6d8827dd6578e3d8ce166636ce1f18ea9a074184fcce9177"
+url = "https://github.com/bats-core/bats-core/archive/refs/tags/v1.14.0.tar.gz"
+url_api = "https://api.github.com/repos/bats-core/bats-core/tarball/refs/tags/v1.14.0"
+
+[tools.bats."platforms.macos-arm64"]
+checksum = "sha256:bb537b70b15b732f6d8827dd6578e3d8ce166636ce1f18ea9a074184fcce9177"
+url = "https://github.com/bats-core/bats-core/archive/refs/tags/v1.14.0.tar.gz"
+url_api = "https://api.github.com/repos/bats-core/bats-core/tarball/refs/tags/v1.14.0"
+
+[tools.bats."platforms.macos-x64"]
+checksum = "sha256:bb537b70b15b732f6d8827dd6578e3d8ce166636ce1f18ea9a074184fcce9177"
+url = "https://github.com/bats-core/bats-core/archive/refs/tags/v1.14.0.tar.gz"
+url_api = "https://api.github.com/repos/bats-core/bats-core/tarball/refs/tags/v1.14.0"
+
 [[tools.biome]]
 version = "2.6.11"
 backend = "aqua:biomejs/biome"
@@ -259,6 +294,105 @@ checksum = "sha256:5b2f5ec85f960d9c25ee066a54b18351fa92e46cb6ed46f4fad21d68caa10
 url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
+
+[[tools."http:bats-assert"]]
+version = "2.2.4"
+backend = "http:bats-assert"
+specifiers = ["2.2.4"]
+
+[tools."http:bats-assert"."platforms.linux-arm64"]
+checksum = "sha256:e305df20c4c36cba4570e10f1cd824efb1ae71d88b5ef474550781ebee04192f"
+url = "https://github.com/bats-core/bats-assert/archive/refs/tags/v2.2.4.tar.gz"
+
+[tools."http:bats-assert"."platforms.linux-arm64-musl"]
+checksum = "sha256:e305df20c4c36cba4570e10f1cd824efb1ae71d88b5ef474550781ebee04192f"
+url = "https://github.com/bats-core/bats-assert/archive/refs/tags/v2.2.4.tar.gz"
+
+[tools."http:bats-assert"."platforms.linux-x64"]
+checksum = "blake3:fbabbf30a0fad7458ff5c8570c6e508f4a385d8b0a7cb607373bc452b1a16082"
+url = "https://github.com/bats-core/bats-assert/archive/refs/tags/v2.2.4.tar.gz"
+
+[tools."http:bats-assert"."platforms.linux-x64-musl"]
+checksum = "sha256:e305df20c4c36cba4570e10f1cd824efb1ae71d88b5ef474550781ebee04192f"
+url = "https://github.com/bats-core/bats-assert/archive/refs/tags/v2.2.4.tar.gz"
+
+[tools."http:bats-assert"."platforms.macos-arm64"]
+checksum = "sha256:e305df20c4c36cba4570e10f1cd824efb1ae71d88b5ef474550781ebee04192f"
+url = "https://github.com/bats-core/bats-assert/archive/refs/tags/v2.2.4.tar.gz"
+
+[tools."http:bats-assert"."platforms.macos-x64"]
+checksum = "sha256:e305df20c4c36cba4570e10f1cd824efb1ae71d88b5ef474550781ebee04192f"
+url = "https://github.com/bats-core/bats-assert/archive/refs/tags/v2.2.4.tar.gz"
+
+[tools."http:bats-assert"."platforms.windows-x64"]
+checksum = "sha256:e305df20c4c36cba4570e10f1cd824efb1ae71d88b5ef474550781ebee04192f"
+url = "https://github.com/bats-core/bats-assert/archive/refs/tags/v2.2.4.tar.gz"
+
+[[tools."http:bats-file"]]
+version = "0.4.0"
+backend = "http:bats-file"
+specifiers = ["0.4.0"]
+
+[tools."http:bats-file"."platforms.linux-arm64"]
+checksum = "sha256:9b69043241f3af1c2d251f89b4fcafa5df3f05e97b89db18d7c9bdf5731bb27a"
+url = "https://github.com/bats-core/bats-file/archive/refs/tags/v0.4.0.tar.gz"
+
+[tools."http:bats-file"."platforms.linux-arm64-musl"]
+checksum = "sha256:9b69043241f3af1c2d251f89b4fcafa5df3f05e97b89db18d7c9bdf5731bb27a"
+url = "https://github.com/bats-core/bats-file/archive/refs/tags/v0.4.0.tar.gz"
+
+[tools."http:bats-file"."platforms.linux-x64"]
+checksum = "blake3:d17d822ccb96bb3fdaf97a487fa61d0be8f67e0c73b13a657f7754683b35cad3"
+url = "https://github.com/bats-core/bats-file/archive/refs/tags/v0.4.0.tar.gz"
+
+[tools."http:bats-file"."platforms.linux-x64-musl"]
+checksum = "sha256:9b69043241f3af1c2d251f89b4fcafa5df3f05e97b89db18d7c9bdf5731bb27a"
+url = "https://github.com/bats-core/bats-file/archive/refs/tags/v0.4.0.tar.gz"
+
+[tools."http:bats-file"."platforms.macos-arm64"]
+checksum = "sha256:9b69043241f3af1c2d251f89b4fcafa5df3f05e97b89db18d7c9bdf5731bb27a"
+url = "https://github.com/bats-core/bats-file/archive/refs/tags/v0.4.0.tar.gz"
+
+[tools."http:bats-file"."platforms.macos-x64"]
+checksum = "sha256:9b69043241f3af1c2d251f89b4fcafa5df3f05e97b89db18d7c9bdf5731bb27a"
+url = "https://github.com/bats-core/bats-file/archive/refs/tags/v0.4.0.tar.gz"
+
+[tools."http:bats-file"."platforms.windows-x64"]
+checksum = "sha256:9b69043241f3af1c2d251f89b4fcafa5df3f05e97b89db18d7c9bdf5731bb27a"
+url = "https://github.com/bats-core/bats-file/archive/refs/tags/v0.4.0.tar.gz"
+
+[[tools."http:bats-support"]]
+version = "0.3.0"
+backend = "http:bats-support"
+specifiers = ["0.3.0"]
+
+[tools."http:bats-support"."platforms.linux-arm64"]
+checksum = "sha256:7815237aafeb42ddcc1b8c698fc5808026d33317d8701d5ec2396e9634e2918f"
+url = "https://github.com/bats-core/bats-support/archive/refs/tags/v0.3.0.tar.gz"
+
+[tools."http:bats-support"."platforms.linux-arm64-musl"]
+checksum = "sha256:7815237aafeb42ddcc1b8c698fc5808026d33317d8701d5ec2396e9634e2918f"
+url = "https://github.com/bats-core/bats-support/archive/refs/tags/v0.3.0.tar.gz"
+
+[tools."http:bats-support"."platforms.linux-x64"]
+checksum = "blake3:9d0b9617bc224ed7ce9d7032392fb4f04cfc0cfd89a61e9c506544215c5c3904"
+url = "https://github.com/bats-core/bats-support/archive/refs/tags/v0.3.0.tar.gz"
+
+[tools."http:bats-support"."platforms.linux-x64-musl"]
+checksum = "sha256:7815237aafeb42ddcc1b8c698fc5808026d33317d8701d5ec2396e9634e2918f"
+url = "https://github.com/bats-core/bats-support/archive/refs/tags/v0.3.0.tar.gz"
+
+[tools."http:bats-support"."platforms.macos-arm64"]
+checksum = "sha256:7815237aafeb42ddcc1b8c698fc5808026d33317d8701d5ec2396e9634e2918f"
+url = "https://github.com/bats-core/bats-support/archive/refs/tags/v0.3.0.tar.gz"
+
+[tools."http:bats-support"."platforms.macos-x64"]
+checksum = "sha256:7815237aafeb42ddcc1b8c698fc5808026d33317d8701d5ec2396e9634e2918f"
+url = "https://github.com/bats-core/bats-support/archive/refs/tags/v0.3.0.tar.gz"
+
+[tools."http:bats-support"."platforms.windows-x64"]
+checksum = "sha256:7815237aafeb42ddcc1b8c698fc5808026d33317d8701d5ec2396e9634e2918f"
+url = "https://github.com/bats-core/bats-support/archive/refs/tags/v0.3.0.tar.gz"
 
 [[tools.jactionlint]]
 version = "2.7.2"

@@ -2,6 +2,7 @@ __pycache__
 .DS_Store
 .git_submodules/oshbx
 .vscode/
+.bats
 alacritty/.config/alacritty/themes/*
 android/.android/keystores/*
 android/.config/Google/**/*.db
