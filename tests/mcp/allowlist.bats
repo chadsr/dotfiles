@@ -34,17 +34,59 @@ OPENSHELL="$REPO/openshell/plugins/docker-mcp/mcp-gateway.yaml"
   run ! grep -qw CAMOUFOX_MCP_ALLOWED_PRIVATE_HOSTS "$CATALOGS/camoufox.yaml" "$GATEWAY"
 }
 
-@test "each browser's tools are allowed under the name they are served as, prefix included" {
-  for server in playwright chrome-devtools camoufox; do
-    prefix=$(sed -n 's/^prefix: //p' "$CATALOGS/$server.yaml")
+# The tools the profile serves, as the gateway names them; with "unserved", those a `tools` list excludes.
+profile_tools() {
+  awk -v mode="$1" '
+    function out(name) { print prefix ? prefix "__" name : name }
+    function emit(   name) {
+      if (mode == "unserved") { for (name in all) if (n && !(name in listed)) out(name) }
+      else if (n) { for (name in listed) out(name) }
+      else { for (name in all) out(name) }
+    }
+    /^  - type: / {
+      emit()
+      for (name in all) delete all[name]
+      for (name in listed) delete listed[name]
+      n = 0
+      prefix = ""
+    }
+    $0 == "    tools:" { picking = 1; next }
+    picking && /^      - / { listed[substr($0, 9)] = 1; n++; next }
+    picking && !NF { next }
+    picking { picking = 0 }
+    $0 == "        tools:" { dumping = 1; next }
+    dumping && /^          - name: / { all[substr($0, 19)] = 1; next }
+    dumping && !/^          / && NF { dumping = 0 }
+    /^        prefix: / { prefix = substr($0, 17) }
+    END { emit() }
+  ' "$2"
+}
+
+# The tools the policy's allow rules name.
+allowed() {
+  awk '/^    rules:/ { on = 1 } /^    deny_rules:/ { on = 0 } on && /^ +tool: / { sub(/^ +tool: /, ""); print }' "$1"
+}
+
+@test "every catalog prefix reaches the gateway profile" {
+  local catalog prefix
+  for catalog in "$CATALOGS"/*.yaml; do
+    prefix=$(sed -n 's/^prefix: //p' "$catalog")
+    [[ -n "$prefix" ]] || continue
     grep -qx "        prefix: $prefix" "$GATEWAY"
-    names=$(awk -v s="$server" '$0 == "    tools:" { n = 0; next }
-      /^      - / { t[++n] = substr($0, 9); next }
-      $0 == "        name: " s { for (i = 1; i <= n; i++) print t[i]; exit }' "$GATEWAY")
-    [[ -n "$names" ]]
-    mapfile -t tools <<<"$names"
-    for name in "${tools[@]}"; do
-      grep -qx "          tool: ${prefix}__$name" "$OPENSHELL"
-    done
   done
+}
+
+@test "every tool the gateway profile serves is allowed, under the name it is served as" {
+  run comm -23 <(profile_tools served "$GATEWAY" | sort) <(allowed "$OPENSHELL" | sort)
+  assert_output ""
+}
+
+@test "nothing is allowed that the profile keeps a server from serving" {
+  run comm -12 <(profile_tools unserved "$GATEWAY" | sort) <(allowed "$OPENSHELL" | sort)
+  assert_output ""
+}
+
+@test "no allow rule outlives the tool it names" {
+  run comm -13 <(profile_tools served "$GATEWAY" | sort) <(allowed "$OPENSHELL" | sort)
+  assert_output ""
 }

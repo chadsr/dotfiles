@@ -572,6 +572,9 @@ servers:
           owner: brave
   - type: remote
     secrets: default
+    tools:
+      - query-docs
+      - resolve-library-id
     endpoint: https://mcp.context7.com/mcp
     catalog_ref: mcp/docker-mcp-catalog:latest
     snapshot:
@@ -1719,6 +1722,11 @@ servers:
         remote: {}
   - type: image
     secrets: default
+    tools:
+      - execute_code
+      - export_shape
+      - high_level_overview
+      - penpot_api_info
     image: ghcr.io/astral-sh/uv:0.13.15-python3.14-trixie-slim@sha256:7e6ab7c586d3c3f04c87402afbd6ff91173fc7b127f4ee76e89c57e95a7cfca6
     snapshot:
       server:
@@ -1747,6 +1755,11 @@ servers:
           - host.docker.internal:host-gateway
   - type: image
     secrets: default
+    tools:
+      - inspect
+      - outline
+      - read
+      - search
     image: ghcr.io/sylphxai/anymd:8.5.19@sha256:9928810850b66b417af6e5f835a20db9adcfdaf6cc618c962c842085e656b523
     snapshot:
       server:
@@ -2098,7 +2111,6 @@ servers:
       - firecrawl_check_crawl_status
       - firecrawl_crawl
       - firecrawl_developer_search
-      - firecrawl_feedback
       - firecrawl_find_tools
       - firecrawl_gov_search
       - firecrawl_interact
@@ -2106,19 +2118,14 @@ servers:
       - firecrawl_map
       - firecrawl_monitor_check
       - firecrawl_monitor_checks
-      - firecrawl_monitor_create
-      - firecrawl_monitor_delete
       - firecrawl_monitor_get
       - firecrawl_monitor_list
-      - firecrawl_monitor_run
-      - firecrawl_monitor_update
       - firecrawl_research_inspect_paper
       - firecrawl_research_read_paper
       - firecrawl_research_related_papers
       - firecrawl_research_search_papers
       - firecrawl_scrape
       - firecrawl_search
-      - firecrawl_search_feedback
     image: mcp/firecrawl@sha256:3b22a74af1986ba36dd3480359c78b8813cd561bcfe0930fe1f759dcf813014f
     catalog_ref: mcp/docker-mcp-catalog:latest
     snapshot:
