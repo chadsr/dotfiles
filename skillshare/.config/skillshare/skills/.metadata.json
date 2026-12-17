@@ -95,18 +95,18 @@
       "version": "b5fb5d5"
     },
     "generate-sandbox-policy": {
-      "commit": "b5fb5d59dc52281760a2020e07d075256890ced9",
+      "commit": "5b3454c32118f574609fac1e5f15a61ff86c3c7e",
       "file_hashes": {
         "examples.md": "sha256:60a3912debe46b70f2a7ec38ae88275223db1d312f21646194d580cbc4c8dc02",
-        "SKILL.md": "sha256:04867dbc45a9552fb42357d4484368cfb279092a89799f3a858e3947fded12fc"
+        "SKILL.md": "sha256:bf9336b99693b7d4a5209e106150cd7a5773dbf8fc7e69a4f4370040829c27c0"
       },
-      "installed_at": "2026-12-09T16:05:59.586348902+01:00",
+      "installed_at": "2026-12-16T18:34:53.054041962+01:00",
       "repo_url": "https://github.com/ai-openshell/OpenShell.git",
       "source": "https://github.com/ai-openshell/OpenShell.git/skills/generate-sandbox-policy",
       "subdir": "skills/generate-sandbox-policy",
-      "tree_hash": "243e2cf1566a59752268e4b949e16eac3e2e396c",
+      "tree_hash": "c20f86ae185a4bc7f7a987f381faed129a81a13f",
       "type": "github-subdir",
-      "version": "b5fb5d5"
+      "version": "5b3454c"
     },
     "grilling": {
       "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
@@ -136,18 +136,18 @@
       "version": "dbda050"
     },
     "herdr-gpui-browser": {
-      "commit": "dbda050e322a430b61d811c8a2a06b64521c7527",
+      "commit": "86d585298206ecbc45808fdfb4eeb67fb67c3f3f",
       "file_hashes": {
         "examples/instagram-fetch.html": "sha256:2a30444b18a411dc9996cebb540bda8ce54d5584fd3e4f2263a9b521ac72a53e",
-        "SKILL.md": "sha256:f4bdf2236e2ec305f631217090e5d297136b2ab9915ef4a9c72f795f48e22aff"
+        "SKILL.md": "sha256:871f3c4fa3b454f9b7c573af8e9750d5a0f894477200dd296b89baa8158ed5b1"
       },
-      "installed_at": "2026-12-14T10:33:16.204102233+01:00",
+      "installed_at": "2026-12-16T18:34:28.833748888+01:00",
       "repo_url": "https://github.com/sheprd-labs/sheprd.git",
       "source": "https://github.com/sheprd-labs/sheprd.git/skills/herdr-gpui-browser",
       "subdir": "skills/herdr-gpui-browser",
-      "tree_hash": "93028893e51ce2d643a0563497f90e6661fd3350",
+      "tree_hash": "279a7c6915ad8d2ae3fadb58d3bd4bb916fcef0a",
       "type": "github-subdir",
-      "version": "dbda050"
+      "version": "86d5852"
     },
     "herdr-mods": {
       "commit": "dbda050e322a430b61d811c8a2a06b64521c7527",
@@ -163,31 +163,31 @@
       "version": "dbda050"
     },
     "langfuse": {
-      "commit": "efefd931f34be4107f69350d258af7f88e9b07cd",
+      "commit": "b13934f961e51e99d291770901d7c2be52b29635",
       "file_hashes": {
         "references/ci-cd.md": "sha256:5edb2bd3d6be5cca67d52a403be6ca3763182ac0473ae9a91ea43de7b5306264",
-        "references/cli.md": "sha256:6cf4b1bb2fcb7eb84408d76efe55b3c3e36b4a7fabfaa33f058a03c3c23b4dda",
+        "references/cli.md": "sha256:c83a7d48aae80b93bafd2decb53fdd4112f22b57026624374e9ec99d89f819a5",
         "references/cost-optimization.md": "sha256:4e046ff992158272ba17c6dc50adea3585440cedd1af7cf43b12f0745eb791c5",
         "references/create-dataset.md": "sha256:583e4b4391d0c593233e6b2b899194046c40afd1f5755b7cf39b51ecf9996542",
-        "references/dashboards.md": "sha256:64676c77e3d6fb801954ff6d151d8dba245f2d9cac5491f3951201dea59c1010",
+        "references/dashboards.md": "sha256:14524defe18413e39c511375278930bfc9efca588d9c94417a2083eba47f88ca",
         "references/error-analysis.md": "sha256:9af27e709256d11b78e7cb123f0f6476eb53b7b3e893dc3a40aed54f6afbd197",
-        "references/instrumentation.md": "sha256:91300b8573e70798d712f6c748f360913b7d21b408ef04e6f0baa01fca2dbadc",
+        "references/instrumentation.md": "sha256:445c76af6d9e277ecba19cd086e544bb1640c2d3e44eca2b53ea48dec6bf558d",
         "references/judge-calibration.md": "sha256:95edd5f90aae53218cff3e696484079b14a1dba1fa0779940abcb4782285efda",
         "references/prompt-engineering.md": "sha256:671c6ff54febec23fe5200408e56410b1e4d42bc7d8bd592cf60d112ae991c5e",
         "references/prompt-migration.md": "sha256:c194a0df3614bf8ebfabab5a1729538d276fad8d6ba89fac3b2cfed38a3ff5bc",
-        "references/setting-up-evals.md": "sha256:bb17bd66132bd05d43f234c820cd12d19403d53bb657ab441c0039248cd61c3a",
+        "references/setting-up-evals.md": "sha256:969002c77bd9e2c89ea2fef57d1c7ef6e6759c5f760fcbc41790a1695c85ee63",
         "references/skill-feedback.md": "sha256:4a95834cdaacfd4248bdd1a079550981472803a461f824a0b2cc506e055f50c7",
         "references/user-feedback.md": "sha256:1111706198dad1adeea04fd700688b44b8a16ed9459b77198d6ce6a04556f2d6",
         "references/v4-project-migration.md": "sha256:5c90d77d5b2ced9fd9e4b3110eb666a77be5f2193eb2880ead1f14bc2efd1c46",
-        "SKILL.md": "sha256:dff539d8112a9303024bf27a0f69a3b3d961f055e88b330b84e13e620fcb296f"
+        "SKILL.md": "sha256:b62bdd955cb4e8d7719d5c54f02cbb226803e13b09e69d352dcc274a7e585c23"
       },
-      "installed_at": "2026-12-04T21:31:49.443562731+01:00",
+      "installed_at": "2026-12-17T14:12:09.739013873+01:00",
       "repo_url": "https://github.com/langfuse/skills.git",
       "source": "https://github.com/langfuse/skills.git/skills/langfuse",
       "subdir": "skills/langfuse",
-      "tree_hash": "57a2a63b3f329b56f8e3e0ef401fcda1290b6d21",
+      "tree_hash": "58168e6c272a3f6fb3a42289a4ffe672f1018042",
       "type": "github-subdir",
-      "version": "efefd93"
+      "version": "b13934f"
     },
     "libs": {
       "commit": "ed1a6accc148a58cd19d8a4d2cac94bf3879a99c",
@@ -269,17 +269,17 @@
       "version": "93fc8b9"
     },
     "openshell-cli": {
-      "commit": "b5fb5d59dc52281760a2020e07d075256890ced9",
+      "commit": "5b3454c32118f574609fac1e5f15a61ff86c3c7e",
       "file_hashes": {
-        "SKILL.md": "sha256:0ede94ede2cf4c35d7588fab272b51c5d5190a49a6f30c5ace017369ff7a44d8"
+        "SKILL.md": "sha256:48da101f6809a60a4a114ac53fcd755a3f84cc216ba39edb8b18762a9d8b324a"
       },
-      "installed_at": "2026-12-09T16:05:59.685335902+01:00",
+      "installed_at": "2026-12-16T18:34:53.149977952+01:00",
       "repo_url": "https://github.com/ai-openshell/OpenShell.git",
       "source": "https://github.com/ai-openshell/OpenShell.git/skills/openshell-cli",
       "subdir": "skills/openshell-cli",
-      "tree_hash": "bc1c918ce6cd0c5118fffd8bfff31ec56da07546",
+      "tree_hash": "5a8b17a9d4b3bd47cce66d74b4600e7851e9bdbc",
       "type": "github-subdir",
-      "version": "b5fb5d5"
+      "version": "5b3454c"
     },
     "openspec": {
       "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
@@ -777,15 +777,15 @@
       "version": "bc58063"
     },
     "skillshare": {
-      "commit": "41be242745a2a1005016de427991a5e517f3ea0d",
+      "commit": "af41742ec9cbcae2645daa439f2faaa3491c0ec0",
       "file_hashes": {
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
-        "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
+        "references/audit.md": "sha256:9fda8f70080703c9fe19d4b560fde6c5b332caf0993f47f8efafb726d1827e55",
         "references/backup.md": "sha256:38147eb71afb6563f05122aa84d123fe6c4cb751e825ab4d4e92e378b6cfb85b",
         "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
         "references/hooks.md": "sha256:bf9cd07084de91dfb418b5c65f95d2171df95363eacc755ed803b606eee6854b",
         "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:dab737a19d14bdf46b5c706ae117a1e0a91855ef3b1173f1708e9280cbd2f912",
+        "references/install.md": "sha256:d87a43f76607ee12503021a6c81a2b3ff70b091ffc85b8f2db829d8ef51b5653",
         "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
         "references/mcp.md": "sha256:1ebd55fd4050c8ed6e44b38341d1640c9e41f004b639f091ef1e31a4c31da6b3",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
@@ -794,18 +794,18 @@
         "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
         "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
         "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
-        "references/targets.md": "sha256:d5c443eb7dedbe60c641fdbe37731af5b52aa8617822708af73f5f46c8815c2b",
+        "references/targets.md": "sha256:4e955b5e1db2668c30961df919bacff8d7e75610c15374423cec8e6a3b19a39a",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "SKILL.md": "sha256:958a1b044f36ae7838c79e4d85f3cc1744cd4fc83719ecf86585b7fc8b346e72",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       },
-      "installed_at": "2026-12-14T10:34:00.034919974+01:00",
+      "installed_at": "2026-12-17T14:12:36.334617323+01:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "source": "https://github.com/runkids/skillshare.git/skills/skillshare",
       "subdir": "skills/skillshare",
-      "tree_hash": "6f18b352392d0be330494fab8d17ce74db7f23e7",
+      "tree_hash": "761f1e8a44cca132bbba23aff6785d80769de078",
       "type": "github-subdir",
-      "version": "41be242"
+      "version": "af41742"
     },
     "tdd": {
       "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
@@ -1055,6 +1055,7 @@
         "skills/caption-qa",
         "skills/centos-linux-triage",
         "skills/chrome-devtools",
+        "skills/chromium-tab-visibility",
         "skills/cli-mastery",
         "skills/cloud-design-patterns",
         "skills/code-exemplars-blueprint-generator",
@@ -1502,8 +1503,8 @@
         "skills/engineering/triage",
         "skills/engineering/wayfinder",
         "skills/engineering/wizard",
-        "skills/in-progress/chief-of-staff",
         "skills/in-progress/claude-handoff",
+        "skills/in-progress/ea",
         "skills/in-progress/loop-me",
         "skills/in-progress/perfect-docs",
         "skills/in-progress/setup-ts-deep-modules",
@@ -1514,7 +1515,6 @@
         "skills/misc/git-guardrails-claude-code",
         "skills/misc/migrate-to-shoehorn",
         "skills/misc/scaffold-exercises",
-        "skills/misc/setup-pre-commit",
         "skills/productivity/grill-me",
         "skills/productivity/grilling",
         "skills/productivity/handoff",
