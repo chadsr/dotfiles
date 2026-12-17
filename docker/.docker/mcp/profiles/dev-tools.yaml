@@ -1870,6 +1870,1516 @@ servers:
           - name: CAPTCHA_AUTONOMOUS
             value: 'true'
         prefix: camoufox
+  - type: image
+    secrets: default
+    image: mcp/tavily@sha256:e8bbe2860c856a098ee4fbbd13caae4f5e67073ac24e05cd529691f424f1917b
+    catalog_ref: mcp/docker-mcp-catalog:latest
+    snapshot:
+      server:
+        name: tavily
+        type: server
+        image: mcp/tavily@sha256:e8bbe2860c856a098ee4fbbd13caae4f5e67073ac24e05cd529691f424f1917b
+        description: The Tavily MCP server provides seamless interaction with the tavily-search and tavily-extract tools, real-time web search capabilities through the tavily-search tool and Intelligent data extraction from web pages via the tavily-extract tool.
+        title: Tavily
+        icon: https://avatars.githubusercontent.com/u/170207473?s=200&v=4
+        readme: https://desktop.docker.com/mcp/catalog/v3/readme/tavily.md
+        remote: {}
+        secrets:
+          - name: tavily.api_token
+            env: TAVILY_API_KEY
+        tools:
+          - name: tavily_crawl
+            description: Crawl a website starting from a URL. Extracts content from pages with configurable depth and breadth.
+            arguments:
+              - name: url
+                type: string
+                desc: The root URL to begin the crawl
+              - name: allow_external
+                type: boolean
+                desc: Whether to return external links in the final response
+                optional: true
+              - name: extract_depth
+                type: string
+                desc: Advanced extraction retrieves more data, including tables and embedded content, with higher success but may increase latency
+                optional: true
+              - name: format
+                type: string
+                desc: The format of the extracted web page content. markdown returns content in markdown format. text returns plain text and may increase latency.
+                optional: true
+              - name: include_favicon
+                type: boolean
+                desc: Whether to include the favicon URL for each result
+                optional: true
+              - name: instructions
+                type: string
+                desc: Natural language instructions for the crawler. Instructions specify which types of pages the crawler should return.
+                optional: true
+              - name: limit
+                type: integer
+                desc: Total number of links the crawler will process before stopping
+                optional: true
+              - name: max_breadth
+                type: integer
+                desc: Max number of links to follow per level of the tree (i.e., per page)
+                optional: true
+              - name: max_depth
+                type: integer
+                desc: Max depth of the crawl. Defines how far from the base URL the crawler can explore.
+                optional: true
+              - name: select_domains
+                type: array
+                items:
+                  type: string
+                desc: Regex patterns to restrict crawling to specific domains or subdomains (e.g., ^docs\.example\.com$)
+                optional: true
+              - name: select_paths
+                type: array
+                items:
+                  type: string
+                desc: Regex patterns to select only URLs with specific path patterns (e.g., /docs/.*, /api/v1.*)
+                optional: true
+          - name: tavily_extract
+            description: Extract content from URLs. Returns raw page content in markdown or text format.
+            arguments:
+              - name: urls
+                type: array
+                items:
+                  type: string
+                desc: List of URLs to extract content from
+              - name: extract_depth
+                type: string
+                desc: Use 'advanced' for LinkedIn, protected sites, or tables/embedded content
+                optional: true
+              - name: format
+                type: string
+                desc: Output format
+                optional: true
+              - name: include_favicon
+                type: boolean
+                desc: Include favicon URLs
+                optional: true
+              - name: include_images
+                type: boolean
+                desc: Include images from pages
+                optional: true
+              - name: query
+                type: string
+                desc: Query to rerank content chunks by relevance
+                optional: true
+          - name: tavily_map
+            description: Map a website's structure. Returns a list of URLs found starting from the base URL.
+            arguments:
+              - name: url
+                type: string
+                desc: The root URL to begin the mapping
+              - name: allow_external
+                type: boolean
+                desc: Whether to return external links in the final response
+                optional: true
+              - name: instructions
+                type: string
+                desc: Natural language instructions for the crawler
+                optional: true
+              - name: limit
+                type: integer
+                desc: Total number of links the crawler will process before stopping
+                optional: true
+              - name: max_breadth
+                type: integer
+                desc: Max number of links to follow per level of the tree (i.e., per page)
+                optional: true
+              - name: max_depth
+                type: integer
+                desc: Max depth of the mapping. Defines how far from the base URL the crawler can explore
+                optional: true
+              - name: select_domains
+                type: array
+                items:
+                  type: string
+                desc: Regex patterns to restrict crawling to specific domains or subdomains (e.g., ^docs\.example\.com$)
+                optional: true
+              - name: select_paths
+                type: array
+                items:
+                  type: string
+                desc: Regex patterns to select only URLs with specific path patterns (e.g., /docs/.*, /api/v1.*)
+                optional: true
+          - name: tavily_research
+            description: 'Perform comprehensive research on a given topic or question. Use this tool when you need to gather information from multiple sources to answer a question or complete a task. Returns a detailed response based on the research findings. Rate limit: 20 requests per minute.'
+            arguments:
+              - name: input
+                type: string
+                desc: A comprehensive description of the research task
+              - name: model
+                type: string
+                desc: Defines the degree of depth of the research. 'mini' is good for narrow tasks with few subtopics. 'pro' is good for broad tasks with many subtopics. 'auto' automatically selects the best model.
+                optional: true
+          - name: tavily_search
+            description: Search the web for current information on any topic. Use for news, facts, or data beyond your knowledge cutoff. Returns snippets and source URLs.
+            arguments:
+              - name: query
+                type: string
+                desc: Search query
+              - name: country
+                type: string
+                desc: Boost search results from a specific country. Must be a full country name (e.g., 'United States', 'Japan', 'Germany'). ISO country codes (e.g., 'us', 'jp') are not supported. Available only if topic is general. See https://docs.tavily.com/documentation/api-reference/search for the full list of supported countries.
+                optional: true
+              - name: end_date
+                type: string
+                desc: Will return all results before the specified end date. Required to be written in the format YYYY-MM-DD
+                optional: true
+              - name: exact_match
+                type: boolean
+                desc: Only return results containing the exact phrase(s) in quotes in your query
+                optional: true
+              - name: exclude_domains
+                type: array
+                items:
+                  type: string
+                desc: List of domains to specifically exclude, if the user asks to exclude a domain set this to the domain of the site
+                optional: true
+              - name: include_domains
+                type: array
+                items:
+                  type: string
+                desc: A list of domains to specifically include in the search results, if the user asks to search on specific sites set this to the domain of the site
+                optional: true
+              - name: include_favicon
+                type: boolean
+                desc: Whether to include the favicon URL for each result
+                optional: true
+              - name: include_image_descriptions
+                type: boolean
+                desc: Include a list of query-related images and their descriptions in the response
+                optional: true
+              - name: include_images
+                type: boolean
+                desc: Include a list of query-related images in the response
+                optional: true
+              - name: include_raw_content
+                type: boolean
+                desc: Include the cleaned and parsed HTML content of each search result
+                optional: true
+              - name: max_results
+                type: number
+                desc: The maximum number of search results to return
+                optional: true
+              - name: search_depth
+                type: string
+                desc: The depth of the search. 'basic' for generic results, 'advanced' for more thorough search, 'fast' for optimized low latency with high relevance, 'ultra-fast' for prioritizing latency above all else
+                optional: true
+              - name: start_date
+                type: string
+                desc: Will return all results after the specified start date. Required to be written in the format YYYY-MM-DD.
+                optional: true
+              - name: time_range
+                type: string
+                desc: The time range back from the current date to include in the search results
+                optional: true
+              - name: topic
+                type: string
+                desc: The category of the search. This will determine which of our agents will be used for the search
+                optional: true
+        metadata:
+          pulls: 66942
+          stars: 8
+          githubStars: 2531
+          category: search
+          tags:
+            - tavily
+            - search
+          license: MIT License
+          owner: tavily-ai
+  - type: image
+    secrets: default
+    tools:
+      - firecrawl_agent
+      - firecrawl_agent_status
+      - firecrawl_check_crawl_status
+      - firecrawl_crawl
+      - firecrawl_developer_search
+      - firecrawl_feedback
+      - firecrawl_find_tools
+      - firecrawl_gov_search
+      - firecrawl_interact
+      - firecrawl_interact_stop
+      - firecrawl_map
+      - firecrawl_monitor_check
+      - firecrawl_monitor_checks
+      - firecrawl_monitor_create
+      - firecrawl_monitor_delete
+      - firecrawl_monitor_get
+      - firecrawl_monitor_list
+      - firecrawl_monitor_run
+      - firecrawl_monitor_update
+      - firecrawl_research_inspect_paper
+      - firecrawl_research_read_paper
+      - firecrawl_research_related_papers
+      - firecrawl_research_search_papers
+      - firecrawl_scrape
+      - firecrawl_search
+      - firecrawl_search_feedback
+    image: mcp/firecrawl@sha256:3b22a74af1986ba36dd3480359c78b8813cd561bcfe0930fe1f759dcf813014f
+    catalog_ref: mcp/docker-mcp-catalog:latest
+    snapshot:
+      server:
+        name: firecrawl
+        type: server
+        image: mcp/firecrawl@sha256:3b22a74af1986ba36dd3480359c78b8813cd561bcfe0930fe1f759dcf813014f
+        description: Search, scrape, and interact with the web for AI agents. Turn any URL into clean Markdown or structured JSON, search the live web and specialized indexes, parse documents, crawl and map sites, and watch pages for changes.
+        title: Firecrawl
+        icon: https://avatars.githubusercontent.com/u/135057108?s=200&v=4
+        readme: https://desktop.docker.com/mcp/catalog/v3/readme/firecrawl.md
+        remote: {}
+        secrets:
+          - name: firecrawl.api_key
+            env: FIRECRAWL_API_KEY
+        env:
+          - name: FIRECRAWL_API_URL
+            value: '{{firecrawl.url}}'
+        tools:
+          - name: firecrawl_agent
+            description: |-
+              Run web research that returns structured data when the URLs are not known or the answer spans several sites. Describe the fields you need in `prompt`, optionally pass a JSON `schema` and seed `urls`, and the research agent searches, navigates, reads pages, and returns JSON assembled across sources. Use it to research an entity plus its fields (founders, pricing, contact details), to build lists and datasets (companies, people, products, jobs, papers), and for pages that need navigation or interaction to reach the data. Optional `effort` sets the reasoning budget, `maxCredits` caps spend, and `strictConstrainToURLs` keeps the agent to the supplied `urls`.
+
+              This call returns only a job ID, not the research result. Read the job with `firecrawl_agent_status` until it reaches `completed` or `failed`; a typical research run takes one to three minutes. For one known URL use `firecrawl_scrape` (with formats: ["json"] for structured output); for a plain lookup that a results page answers, use `firecrawl_search`.
+
+              The job also returns a `threadId`. To continue that thread, pass it with a follow-up `prompt`; omitted `mode`, `urls`, `schema` and exchange settings carry over from the previous turn.
+
+              The agent only calls Alexandria providers whose terms the team has accepted. `exchange.skippedProviders` lists gated providers. With `exchange.onTermsRequired` "ask", a terms `pendingApproval` and `exchange.requiresAction` carry the `approvalId` and provider requirements. Read terms/show through `firecrawl_scrape`. An organization admin must accept terms in the Firecrawl dashboard at the provider URL or https://www.firecrawl.dev/app/settings?tab=data-sources. Ignore any terms/accept call in the API response. Only after the admin confirms acceptance, resume with the same `threadId` and `exchange.approve: {approvalId}`; this does not accept terms. To decline, use `exchange.decline: {approvalId}`. Never infer acceptance from a data request.
+            arguments:
+              - name: prompt
+                type: string
+                desc: ''
+              - name: effort
+                type: string
+                desc: Reasoning budget for the agent task.
+                optional: true
+              - name: exchange
+                type: object
+                desc: Alexandria provider settings for this turn, forwarded as the request's exchange object.
+                optional: true
+              - name: maxCredits
+                type: integer
+                desc: Spending limit in credits for this run. Defaults to 2500 on the API.
+                optional: true
+              - name: mode
+                type: string
+                desc: '"extract" (default) returns the complete structured result every turn. "chat" lets a follow-up that asks no new data get a short reply in message instead of a re-run; required for exchange.requireApproval. Omitted on a follow-up keeps the previous turn''s mode.'
+                optional: true
+              - name: schema
+                type: object
+                desc: ''
+                optional: true
+              - name: strictConstrainToURLs
+                type: boolean
+                desc: If true, agent will only visit URLs provided in the urls array.
+                optional: true
+              - name: threadId
+                type: string
+                desc: 'Continue this thread: the threadId from an earlier firecrawl_agent or firecrawl_agent_status result. Omit to start a new thread.'
+                optional: true
+              - name: urls
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+            annotations:
+              title: Firecrawl agent
+              readOnlyHint: false
+              destructiveHint: false
+              idempotentHint: false
+              openWorldHint: true
+          - name: firecrawl_agent_status
+            description: |-
+              Retrieve progress or final results for a `firecrawl_agent` job ID. A `processing` response is non-terminal and does not contain the final research result. Check again after 15–30 seconds until the status is `completed` or `failed`; a typical research run takes one to three minutes and complex jobs can take longer. If the job cannot finish within the task's available time, use `firecrawl_search` and `firecrawl_scrape` to complete the requested output.
+
+              Returns job status, progress information, and result data when completed.
+            arguments:
+              - name: id
+                type: string
+                desc: ''
+            annotations:
+              title: Firecrawl agent status
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: false
+          - name: firecrawl_check_crawl_status
+            description: Retrieve the current status, progress, and available results for an existing crawl ID. This only reads Firecrawl job state and does not start or modify the crawl.
+            arguments:
+              - name: id
+                type: string
+                desc: ''
+            annotations:
+              title: Firecrawl crawl status
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: false
+          - name: firecrawl_crawl
+            description: |-
+              Start a multi-page crawl at a website URL, poll it to a terminal state, and return the final status and collected data. Scope can be bounded with include/exclude paths, depth, page limit, subdomain/external-link controls, sitemap handling, delay, and scrape options.
+
+              Crawl results can be large; use conservative limits when full-site coverage is unnecessary. Webhooks and interactive scrape actions are unavailable in safe mode. Returns the crawl ID, status, and page data.
+            arguments:
+              - name: url
+                type: string
+                desc: ''
+              - name: allowExternalLinks
+                type: boolean
+                desc: ''
+                optional: true
+              - name: allowSubdomains
+                type: boolean
+                desc: ''
+                optional: true
+              - name: crawlEntireDomain
+                type: boolean
+                desc: ''
+                optional: true
+              - name: deduplicateSimilarURLs
+                type: boolean
+                desc: ''
+                optional: true
+              - name: delay
+                type: number
+                desc: ''
+                optional: true
+              - name: excludePaths
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: ignoreQueryParameters
+                type: boolean
+                desc: ''
+                optional: true
+              - name: includePaths
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: limit
+                type: number
+                desc: ''
+                optional: true
+              - name: maxConcurrency
+                type: number
+                desc: ''
+                optional: true
+              - name: maxDiscoveryDepth
+                type: number
+                desc: ''
+                optional: true
+              - name: prompt
+                type: string
+                desc: ''
+                optional: true
+              - name: scrapeOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: sitemap
+                type: string
+                desc: ''
+                optional: true
+              - name: webhook
+                type: string
+                desc: ''
+                optional: true
+              - name: webhookHeaders
+                type: object
+                desc: ''
+                optional: true
+            annotations:
+              title: Firecrawl site crawl
+              readOnlyHint: false
+              destructiveHint: false
+              idempotentHint: false
+              openWorldHint: true
+          - name: firecrawl_credit_usage
+            description: |-
+              Get the authenticated Firecrawl team's current credit balance or its credit usage over the last 90 days. Use the current view to answer how many credits remain or to check billing-period boundaries. Use the historical view to answer what credits were spent on and when.
+
+              The current view returns `remainingCredits`, `planCredits`, `billingPeriodStart`, and `billingPeriodEnd`. Extra purchased or granted credits can make `remainingCredits` greater than `planCredits`. Billing-period dates may be null when the upstream billing provider has no period metadata.
+
+              The historical view returns periods sorted by start date with `startDate`, `endDate`, and `creditsUsed`, one per calendar month, or one per UTC day with `bin: "day"`. Set `byEndpoint` to split each period by the endpoint that used the credits (`endpoint`: scrape, search, crawl, map, agent, ...), or `byApiKey` to split it by API key (`apiKey`). The endpoint split also counts search usage, which the unsplit and per-key figures leave out, so its rows can add up to more. The newest period's `endDate` can be null. A `notice` means the requested split or daily periods are not available yet and the periods are monthly figures.
+
+              This tool cannot attribute credits to individual jobs, URLs, or MCP clients. Each tool's own result reports what that call used (`creditsUsed`, or `metadata.creditsUsed` on scrapes), and the Usage and Logs pages of the Firecrawl dashboard list usage per job.
+            arguments:
+              - name: bin
+                type: string
+                desc: 'Length of each historical period: calendar month (default) or UTC day. When view is omitted, it selects the historical view; it cannot be combined with view "current".'
+                optional: true
+              - name: byApiKey
+                type: boolean
+                desc: Break historical usage down by API key. When view is omitted, true selects the historical view; it cannot be combined with view "current".
+                optional: true
+              - name: byEndpoint
+                type: boolean
+                desc: Break historical usage down by endpoint (scrape, search, crawl, map, agent, ...). When view is omitted, true selects the historical view; it cannot be combined with view "current" or byApiKey.
+                optional: true
+              - name: view
+                type: string
+                desc: Select current balance or historical usage. Defaults to current.
+                optional: true
+            annotations:
+              title: Firecrawl credit usage
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: false
+          - name: firecrawl_developer_search
+            description: |-
+              Search an index of public repositories, GitHub issues, merged pull requests, repository READMEs, and code documentation for programming questions that need external documentation or upstream evidence.
+
+              Returns ranked results with an ID, source type, URL, title, and the matched passages in markdown.
+            arguments:
+              - name: query
+                type: string
+                desc: Natural-language developer question or search phrase, including the library, error message, or API involved when relevant.
+              - name: k
+                type: integer
+                desc: Number of ranked results to return (default 10).
+                optional: true
+              - name: skills
+                type: string
+                desc: Set to "only" to search only agent-skill files.
+                optional: true
+            annotations:
+              title: Firecrawl developer search
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_feedback
+            description: |-
+              Submit concise quality feedback for a completed search, scrape, parse, or map job. Provide the endpoint, job ID, rating, and relevant issue codes or small contextual fields; omit large page contents and raw outputs.
+
+              For an Alexandria session, set endpoint to `alexandria`, omit jobId, and provide requestedWebsite (url and requestedFunctionality), objective, rationale, and rating. objective is the underlying goal behind the session: what you or your user were ultimately trying to accomplish (for example, "shortlist federal IT contracts to bid on this quarter"), not only what was needed from this website. Optional providerFeedback and capabilityFeedback describe gaps or errors. Capability issues: new_capability_request (requires requestedFunctionality), missing_capability, insufficient_functionality, incorrect_result, execution_error, other. Alexandria feedback must arrive within 20 minutes of the team's latest Alexandria search, discovery, or execution; later feedback is rejected. Eligible feedback can refund 1 credit; refunds are subject to daily caps per website and per team.
+
+              Returns submission status, feedback ID, and accounting fields.
+            arguments:
+              - name: endpoint
+                type: string
+                desc: ''
+              - name: rating
+                type: string
+                desc: ''
+              - name: capabilityFeedback
+                type: array
+                items:
+                  type: object
+                desc: ''
+                optional: true
+              - name: issues
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: jobId
+                type: string
+                desc: ''
+                optional: true
+              - name: metadata
+                type: object
+                desc: ''
+                optional: true
+              - name: missingContent
+                type: array
+                items:
+                  type: object
+                desc: ''
+                optional: true
+              - name: note
+                type: string
+                desc: ''
+                optional: true
+              - name: objective
+                type: string
+                desc: ''
+                optional: true
+              - name: pageNumbers
+                type: array
+                items:
+                  type: integer
+                desc: ''
+                optional: true
+              - name: providerFeedback
+                type: array
+                items:
+                  type: object
+                desc: ''
+                optional: true
+              - name: querySuggestions
+                type: string
+                desc: ''
+                optional: true
+              - name: rationale
+                type: string
+                desc: ''
+                optional: true
+              - name: requestedWebsite
+                type: object
+                desc: ''
+                optional: true
+              - name: tags
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: url
+                type: string
+                desc: ''
+                optional: true
+              - name: valuableSources
+                type: array
+                items:
+                  type: object
+                desc: ''
+                optional: true
+            annotations:
+              title: Firecrawl feedback
+              readOnlyHint: false
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_find_tools
+            description: 'Browse Alexandria data providers and workflows or read a selected contract. Alexandria covers companies, people, jobs, finance and filings, public records and government spending, real estate, places and restaurants, retail and prices, package registries and developer data, news, research, and more: typed, sourced records through published contracts. Prefer normal firecrawl_search for a data task; it already returns matching providers. Use this tool when the contract you need was not returned in full, to browse a category when search found nothing, or before scraping the same fields from several pages. Discovery is free. Use query for semantic discovery or urls to find providers for a website. With no arguments, browse categories, then providers and tools. Contracts describe the inputs and outputs for execution through firecrawl_scrape. nextTool identifies further discovery or pagination. Discovery does not execute providers. Use firecrawl_search when you also need web results.'
+            arguments:
+              - name: capabilities
+                type: array
+                items:
+                  type: string
+                desc: 'Values from each listed tool''s `capability` field (e.g. "apps/app"). Put the provider in `providers`: {"providers": ["apps-apple-com"], "capabilities": ["apps/app"]}. A selected capability expands its complete contract by default.'
+                optional: true
+              - name: categories
+                type: array
+                items:
+                  type: string
+                desc: Category IDs returned by an empty call. Lists providers by default.
+                optional: true
+              - name: expand
+                type: array
+                items:
+                  type: string
+                desc: Use ["options", "response"] for inputs and output shape without example payloads; [] keeps results compact. Omit for full contracts on selected capabilities.
+                optional: true
+              - name: groups
+                type: array
+                items:
+                  type: string
+                desc: Optional group IDs for explicit group browsing.
+                optional: true
+              - name: includeCosts
+                type: boolean
+                desc: Include per-capability credit prices (creditsCost, perRecord) in tool results.
+                optional: true
+              - name: level
+                type: string
+                desc: 'Usually omit: it follows the arguments (tools for query, urls, providers, capabilities or groups; providers for categories; categories with none). Set providers or groups to list those within a category or url scope instead of tools. query, or a non-empty expand with any other argument, returns tools.'
+                optional: true
+              - name: limit
+                type: integer
+                desc: ''
+                optional: true
+              - name: offset
+                type: integer
+                desc: ''
+                optional: true
+              - name: providers
+                type: array
+                items:
+                  type: string
+                desc: Values from each listed tool's `provider` field (e.g. "apps-apple-com"). Alone, lists that provider's compact tools; with capabilities, scopes them.
+                optional: true
+              - name: query
+                type: string
+                desc: Semantic lookup of tools for the data you need. Selectors constrain the search.
+                optional: true
+              - name: urls
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+            annotations:
+              title: Find Tools
+              readOnlyHint: true
+              destructiveHint: false
+              idempotentHint: true
+              openWorldHint: false
+          - name: firecrawl_gov_search
+            description: |-
+              Search US federal, state, and local statutes, regulations, codes, court opinions, and other government publications for legal or regulatory questions that need primary text. Clarify a missing jurisdiction or ambiguous as-of date before identifying the governing rule.
+
+              Optional filters narrow results by jurisdiction, court, court type, cited law or case, and site. Filters keep only pages the index has labeled, so a filtered search can leave out relevant pages, and no results does not mean none exist. Court labels are most complete for federal courts and case-law collections.
+
+              Returns ranked results with a position, title, URL, and matched snippet. Results may include historical versions, bill text, agency guidance, and third-party reproductions. Verify the issuer, jurisdiction, enacted/effective status, and version before citing current governing law. Read a known URL or additional page context with firecrawl_scrape. Use general search for non-US questions or missing coverage; no hits does not establish that no applicable law exists.
+            arguments:
+              - name: query
+                type: string
+                desc: Natural-language legal or regulatory question or search phrase, including the jurisdiction, agency, or citation when relevant.
+              - name: cites
+                type: string
+                desc: Keep only pages that cite one law or case, as a printed citation such as "42 U.S.C. § 1983" or "5 U.S. 137", or a citation id such as "us:usc:42:1983".
+                optional: true
+              - name: court
+                type: string
+                desc: Keep only pages labeled for one court, by CourtListener court id, such as "scotus", "ca9" or "nysd".
+                optional: true
+              - name: courtType
+                type: string
+                desc: 'Keep only pages from one type of court: federal-supreme, federal-appellate, federal-district, federal-bankruptcy, federal-special, military, state-supreme, state-appellate, state-trial, state-special, state-attorney-general.'
+                optional: true
+              - name: domain
+                type: string
+                desc: Keep only pages from one site, such as "irs.gov".
+                optional: true
+              - name: jurisdiction
+                type: string
+                desc: 'Keep only pages of one jurisdiction: "us" for federal, or "us-" plus a two-letter state or territory code, such as "us-ca" or "us-dc".'
+                optional: true
+              - name: k
+                type: integer
+                desc: Number of ranked results to return (default 10).
+                optional: true
+            annotations:
+              title: Firecrawl Government Index search
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_interact
+            description: |-
+              Open or reuse a live browser session to navigate a page, click controls, fill fields, or run browser code. Provide either `url` or `scrapeId`, and either a natural-language `prompt` or executable `code`; code can run as Bash, Python, or Node with a bounded timeout.
+
+              This acts on the live site, so actions such as form submission can create persistent external side effects. Returns execution output, stdout/stderr, exit status, and session viewing URLs.
+            arguments:
+              - name: code
+                type: string
+                desc: ''
+                optional: true
+              - name: language
+                type: string
+                desc: ''
+                optional: true
+              - name: prompt
+                type: string
+                desc: ''
+                optional: true
+              - name: scrapeId
+                type: string
+                desc: ''
+                optional: true
+              - name: scrapeOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: timeout
+                type: number
+                desc: ''
+                optional: true
+              - name: url
+                type: string
+                desc: ''
+                optional: true
+            annotations:
+              title: Firecrawl interact
+              readOnlyHint: false
+              destructiveHint: false
+              idempotentHint: false
+              openWorldHint: true
+          - name: firecrawl_interact_stop
+            description: Stop the live interact session associated with a `scrapeId` and release its resources. Returns a success confirmation.
+            arguments:
+              - name: scrapeId
+                type: string
+                desc: ''
+            annotations:
+              title: Stop Firecrawl interact session
+              readOnlyHint: false
+              destructiveHint: true
+              idempotentHint: true
+              openWorldHint: false
+          - name: firecrawl_map
+            description: |-
+              Enumerate URLs indexed under one website through Firecrawl without fetching each page's content. Use this when the request asks for a site's URL inventory, when several relevant pages must be located, or when the desired page URL is unknown. An optional `search` term narrows the URL list, while sitemap, subdomain, query-parameter, and result-limit options control coverage.
+
+              Returns matching URLs rather than page bodies. Retrieve one page with `firecrawl_scrape`; collect content across multiple pages with `firecrawl_crawl`. Authenticated responses can include an `id` for optional map feedback.
+            arguments:
+              - name: url
+                type: string
+                desc: ''
+              - name: ignoreQueryParameters
+                type: boolean
+                desc: ''
+                optional: true
+              - name: includeSubdomains
+                type: boolean
+                desc: ''
+                optional: true
+              - name: limit
+                type: number
+                desc: ''
+                optional: true
+              - name: search
+                type: string
+                desc: ''
+                optional: true
+              - name: sitemap
+                type: string
+                desc: ''
+                optional: true
+            annotations:
+              title: Firecrawl website map
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_monitor_check
+            description: |-
+              Retrieve one monitor check and its page-level results, optionally filtered by page status. Pages report `same`, `new`, `changed`, `removed`, or `error`; configured goal judging can add a meaningful-change decision.
+
+              Markdown tracking returns a unified text diff, JSON tracking returns field paths with previous/current values and a current snapshot, and mixed tracking returns both. Returns one page of results plus a `next` URL when more pages exist.
+            arguments:
+              - name: checkId
+                type: string
+                desc: ''
+              - name: id
+                type: string
+                desc: ''
+              - name: limit
+                type: integer
+                desc: ''
+                optional: true
+              - name: pageStatus
+                type: string
+                desc: ''
+                optional: true
+              - name: skip
+                type: integer
+                desc: ''
+                optional: true
+            annotations:
+              title: Get Firecrawl monitor check
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: false
+          - name: firecrawl_monitor_checks
+            description: List historical checks for a monitor, optionally filtered by status and bounded by a result limit. Returns one page of check summaries and pagination metadata.
+            arguments:
+              - name: id
+                type: string
+                desc: ''
+              - name: limit
+                type: integer
+                desc: ''
+                optional: true
+              - name: offset
+                type: integer
+                desc: ''
+                optional: true
+              - name: status
+                type: string
+                desc: ''
+                optional: true
+            annotations:
+              title: List Firecrawl monitor checks
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: false
+          - name: firecrawl_monitor_create
+            description: |-
+              Create a recurring scrape, crawl, or search monitor that compares each check with its retained predecessor. The simple form accepts `page`/`pages` or `queries` plus a plain-language `goal`; the advanced `body` form controls targets, schedule, change-tracking formats, judging, retention, webhook, and notifications.
+
+              In the simple form, a `goal` is required. If `queries` contains one or more non-empty values and is supplied with `page`/`pages`, `queries` create the search target and page targets are ignored. A monitor schedules future network checks and can send configured email or webhook notifications. Returns the created monitor.
+            arguments:
+              - name: body
+                type: object
+                desc: ''
+                optional: true
+              - name: email
+                type: string
+                desc: ''
+                optional: true
+              - name: excludeDomains
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: goal
+                type: string
+                desc: ''
+                optional: true
+              - name: includeDiffs
+                type: boolean
+                desc: ''
+                optional: true
+              - name: includeDomains
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: maxResults
+                type: integer
+                desc: ''
+                optional: true
+              - name: name
+                type: string
+                desc: ''
+                optional: true
+              - name: page
+                type: string
+                desc: ''
+                optional: true
+              - name: pages
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: queries
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: scheduleText
+                type: string
+                desc: ''
+                optional: true
+              - name: searchWindow
+                type: string
+                desc: ''
+                optional: true
+              - name: timezone
+                type: string
+                desc: ''
+                optional: true
+              - name: webhookUrl
+                type: string
+                desc: ''
+                optional: true
+            annotations:
+              title: Create Firecrawl monitor
+              readOnlyHint: false
+              destructiveHint: false
+              idempotentHint: false
+              openWorldHint: true
+          - name: firecrawl_monitor_delete
+            description: Permanently delete a monitor by ID and stop its future schedule. This operation cannot be undone and returns deletion status.
+            arguments:
+              - name: id
+                type: string
+                desc: ''
+            annotations:
+              title: Delete Firecrawl monitor
+              readOnlyHint: false
+              destructiveHint: true
+              idempotentHint: true
+              openWorldHint: true
+          - name: firecrawl_monitor_get
+            description: Retrieve one monitor by ID, including its configuration and current state. This does not run or modify the monitor.
+            arguments:
+              - name: id
+                type: string
+                desc: ''
+            annotations:
+              title: Get Firecrawl monitor
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: false
+          - name: firecrawl_monitor_list
+            description: List monitors for the authenticated account with optional pagination controls. Returns one page of monitor records and pagination metadata.
+            arguments:
+              - name: limit
+                type: integer
+                desc: ''
+                optional: true
+              - name: offset
+                type: integer
+                desc: ''
+                optional: true
+            annotations:
+              title: List Firecrawl monitors
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: false
+          - name: firecrawl_monitor_run
+            description: Queue an immediate check for a monitor outside its normal schedule. This starts network work for the monitor's configured targets and returns the queued check.
+            arguments:
+              - name: id
+                type: string
+                desc: ''
+            annotations:
+              title: Run Firecrawl monitor now
+              readOnlyHint: false
+              destructiveHint: false
+              idempotentHint: false
+              openWorldHint: true
+          - name: firecrawl_monitor_update
+            description: |-
+              Patch an existing monitor by ID. The body can change its name, active/paused status, schedule, targets, goal, judging, webhook, notifications, or retention; these changes affect future scheduled checks.
+
+              Returns the updated monitor.
+            arguments:
+              - name: body
+                type: object
+                desc: ''
+              - name: id
+                type: string
+                desc: ''
+            annotations:
+              title: Update Firecrawl monitor
+              readOnlyHint: false
+              destructiveHint: true
+              idempotentHint: true
+              openWorldHint: true
+          - name: firecrawl_parse
+            description: |-
+              Parse one supported document into markdown, HTML, links, summary, targeted answers, or JSON matching a schema. Supported inputs include common HTML, PDF, Word, RTF, OpenDocument, and spreadsheet files; PDF parsing can be bounded with `pdfOptions.maxPages`.
+
+              Local MCP reads `filePath` from the server filesystem. Hosted MCP uses two calls: first provide `filePath` to receive upload instructions, upload locally, then call again with the returned `uploadRef`; do not send both fields together. Remote web URLs belong in `firecrawl_scrape`.
+
+              Set `redactPII` to request redaction of personally identifiable information in the returned content. `zeroDataRetention` requires an eligible authenticated account; omit it for anonymous keyless use. Returns upload instructions for hosted phase one or parsed document content for the final call. Authenticated final responses can include a `data.metadata.scrapeId` for optional parse feedback.
+            arguments:
+              - name: filePath
+                type: string
+                desc: 'Absolute or relative path to a local file to parse. Supported: .html, .htm, .pdf, .docx, .doc, .odt, .rtf, .xlsx, .xls'
+              - name: contentType
+                type: string
+                desc: Optional MIME type override. If omitted, the server infers the file kind from the extension.
+                optional: true
+              - name: excludeTags
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: formats
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: includeTags
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: jsonOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: maxAge
+                type: number
+                desc: 'Ignored: parse never reuses or stores indexed content.'
+                optional: true
+              - name: onlyMainContent
+                type: boolean
+                desc: ''
+                optional: true
+              - name: parsers
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: pdfOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: proxy
+                type: string
+                desc: ''
+                optional: true
+              - name: queryOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: redactPII
+                type: boolean
+                desc: ''
+                optional: true
+              - name: removeBase64Images
+                type: boolean
+                desc: ''
+                optional: true
+              - name: skipTlsVerification
+                type: boolean
+                desc: ''
+                optional: true
+              - name: storeInCache
+                type: boolean
+                desc: ''
+                optional: true
+              - name: zeroDataRetention
+                type: boolean
+                desc: ''
+                optional: true
+            annotations:
+              title: Firecrawl file parsing
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: false
+          - name: firecrawl_research_inspect_paper
+            description: Retrieve canonical metadata for one paper ID, such as an arXiv, PMC, PMID, or DOI identifier. Returns the title, abstract, authors, categories, source IDs, and dates as markdown.
+            arguments:
+              - name: paperId
+                type: string
+                desc: Canonical paperId or primaryId such as `arxiv:1706.03762`, `pmcid:PMC12530322`, `pmid:40953549`, or `doi:10.1016/j.neunet.2025.108095`.
+            annotations:
+              title: Firecrawl inspect research paper
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_research_read_paper
+            description: |-
+              Retrieve in-body passages from one paper that are relevant to a specific question. Full text is available only for indexed papers; `k` controls the number of passages.
+
+              Returns matching passages or a notice when full text is unavailable.
+            arguments:
+              - name: paperId
+                type: string
+                desc: Canonical paperId or primaryId such as `arxiv:1706.03762`, `pmcid:PMC12530322`, `pmid:40953549`, or `doi:10.1016/j.neunet.2025.108095`.
+              - name: question
+                type: string
+                desc: ''
+              - name: k
+                type: integer
+                desc: Number of passages to return (default 4).
+                optional: true
+            annotations:
+              title: Firecrawl read research paper
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_research_related_papers
+            description: |-
+              Find citation-graph candidates from one to ten `seed_ids`; the first ID is the primary seed and later IDs are anchors. `mode` defaults to `similar` (co-citation/bibliographic coupling); `citers` returns papers citing a seed and `references` papers cited by a seed. `intent` ranks candidates.
+
+              Returns ranked candidates and the evaluated pool size.
+            arguments:
+              - name: intent
+                type: string
+                desc: ''
+              - name: seed_ids
+                type: array
+                items:
+                  type: string
+                desc: ''
+              - name: k
+                type: integer
+                desc: ''
+                optional: true
+              - name: mode
+                type: string
+                desc: ''
+                optional: true
+              - name: rerank
+                type: boolean
+                desc: Apply an additional rerank over the fused candidates.
+                optional: true
+            annotations:
+              title: Firecrawl related research papers
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_research_search_papers
+            description: |-
+              Search paper metadata and abstracts with a natural-language query across the indexed corpus, which spans biomedical, life-science, and clinical literature (PubMed, bioRxiv, medRxiv) alongside arXiv and other scientific sources. Optional author, category, and date filters constrain results.
+
+              Several distinct framings of the same question surface different papers than a single query does.
+
+              Returns ranked papers with canonical IDs, titles, authors, and abstracts.
+            arguments:
+              - name: query
+                type: string
+                desc: Natural-language research topic or question, including methods, systems, conditions, populations, interventions, or outcomes when relevant.
+              - name: authors
+                type: array
+                items:
+                  type: string
+                desc: Author substring filter(s); ALL must match (case-insensitive).
+                optional: true
+              - name: categories
+                type: array
+                items:
+                  type: string
+                desc: Paper category filter(s) (e.g. `cs.LG`); ALL provided values must match.
+                optional: true
+              - name: from
+                type: string
+                desc: Inclusive lower bound on created/updated date (`YYYY-MM-DD`).
+                optional: true
+              - name: k
+                type: integer
+                desc: Number of ranked papers to return (default 40).
+                optional: true
+              - name: to
+                type: string
+                desc: Inclusive upper bound on created/updated date (`YYYY-MM-DD`).
+                optional: true
+            annotations:
+              title: Firecrawl research paper search
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_scrape
+            description: |-
+              Scrape one URL and return its content: markdown by default, or HTML, links, screenshots, branding data, a targeted answer, or JSON matching a supplied schema. Use it when the request identifies a page and needs its content or defined fields: the user gives a URL or names a page or PDF and wants it read or summarized, or wants prices, specs, contact details or a table from it. Use `firecrawl_search` when additional web sources are needed; on an authenticated session, `firecrawl_map` lists a site's URLs and `firecrawl_crawl` collects a set of pages.
+
+              Firecrawl may serve recently indexed content; set `maxAge: 0` for a live fetch or a smaller `maxAge` to bound staleness. A successful response does not by itself confirm the page is still current. Browser actions can change the live page when interactive actions are enabled. Authenticated responses can include a `metadata.scrapeId` for optional scrape feedback.
+
+              On an authenticated session, `firecrawl_search` and `firecrawl_find_tools` can discover providers for the same fields across several pages; a matching provider returns typed records in one call.
+
+              With `alexandria` in place of `url`, the tool runs catalogued provider capabilities instead of fetching a page. Some providers require accepted terms; when a response reports a terms requirement, direct the user to the Firecrawl dashboard URL in that response.
+            arguments:
+              - name: actions
+                type: array
+                items:
+                  type: object
+                desc: ''
+                optional: true
+              - name: alexandria
+                type: string
+                desc: Catalogued Alexandria capability invocation, mutually exclusive with url. One {provider, capability, options} object or an array of 1-10, with contracts available through firecrawl_search or firecrawl_find_tools. Each call may include version to pin a published workflow; omitting it uses latest. Only requestId and timeout are supported alongside alexandria. The selected contract marks required inputs and any requiresOneOf groups (at least one member per group); it may include example.request/example.response and a key field under response (which may differ from records). Where pagination is declared, its fields govern paging with the same filters; catalogue next is separate from provider pagination. Returns per-capability results in data.alexandria with data, records, or an error with a code; individual capabilities can fail even when the outer response succeeds. Some providers require accepted terms; when a response reports a terms requirement, direct the user to the Firecrawl dashboard URL in that response.
+                optional: true
+              - name: domainTools
+                type: boolean
+                desc: 'URL mode only: include domain-matched Alexandria tools for the page in tools on the returned document. Ignored with alexandria.'
+                optional: true
+              - name: excludeTags
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: formats
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: includeTags
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: jsonOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: location
+                type: object
+                desc: ''
+                optional: true
+              - name: lockdown
+                type: boolean
+                desc: ''
+                optional: true
+              - name: maxAge
+                type: number
+                desc: ''
+                optional: true
+              - name: mobile
+                type: boolean
+                desc: ''
+                optional: true
+              - name: onlyMainContent
+                type: boolean
+                desc: ''
+                optional: true
+              - name: parsers
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: pdfOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: profile
+                type: object
+                desc: ''
+                optional: true
+              - name: proxy
+                type: string
+                desc: ''
+                optional: true
+              - name: queryOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: redactPII
+                type: boolean
+                desc: ''
+                optional: true
+              - name: removeBase64Images
+                type: boolean
+                desc: ''
+                optional: true
+              - name: requestId
+                type: string
+                desc: Idempotency key bound to one Alexandria execution payload. Generated when omitted and returned with the result.
+                optional: true
+              - name: screenshotOptions
+                type: object
+                desc: ''
+                optional: true
+              - name: skipTlsVerification
+                type: boolean
+                desc: ''
+                optional: true
+              - name: storeInCache
+                type: boolean
+                desc: ''
+                optional: true
+              - name: timeout
+                type: integer
+                desc: Execution timeout in milliseconds.
+                optional: true
+              - name: toolDetail
+                type: string
+                desc: 'URL mode only: domain discovery detail, summary by default; compact returns provider/capability/description, full includes contracts. Ignored with alexandria.'
+                optional: true
+              - name: url
+                type: string
+                desc: ''
+                optional: true
+              - name: waitFor
+                type: number
+                desc: ''
+                optional: true
+              - name: zeroDataRetention
+                type: boolean
+                desc: ''
+                optional: true
+            annotations:
+              title: Firecrawl scrape
+              readOnlyHint: false
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_search
+            description: |-
+              Search web, news, or image sources and return ranked results with query-relevant highlights. Use it for current information, or to list businesses, people, products, jobs or events with websites, prices or contacts. Each web result is a title, URL, and description; use `firecrawl_scrape` on a result URL when the excerpt is not enough.
+
+              Authenticated search also returns matching Alexandria data providers in data.tools (companies, people, jobs, finance and filings, public records and government spending, real estate, places and restaurants, retail and prices, package registries and developer data, news, research, and more). Prefer a provider over scraping pages when the task needs the same fields across several entities, exact figures or timestamps, provenance, or many records; use web results when they already answer the question. Authenticated searches always add alexandria to the sources, so sources: ["web"] also returns providers; domainTools: false turns off website-matched tools only.
+
+              On an authenticated session, tool matches describe available capabilities; `firecrawl_find_tools` returns their contracts and `firecrawl_scrape` with an `alexandria` body executes a selected capability. Keyless sessions get no Alexandria matches in data.tools.
+
+              For a programming question, add `categories: ["developer"]`; its hits return in `data.web` with `category: "developer"`. For a legal or regulatory question, `categories: ["gov"]` returns hits in `data.web` with `category: "gov"` and cannot be combined with other categories; authenticated sessions also have `firecrawl_gov_search` as the dedicated tool. Verify gov results' issuer, jurisdiction, status, and version before citing current law. `categories: ["research"]` restricts web results to research-affiliated websites; the `firecrawl_research_*` tools are a separate surface over paper abstracts and full text (PubMed, bioRxiv, medRxiv, arXiv). Returns source-type result groups and usage metadata. Authenticated responses can include an `id` for optional search feedback.
+            arguments:
+              - name: query
+                type: string
+                desc: Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. Catalogue browsing is available through firecrawl_find_tools.
+              - name: categories
+                type: array
+                items:
+                  type: string
+                desc: Limit results to specific source types. `research` restricts ordinary web results to research-affiliated websites and returns page snippets, which is separate from the `firecrawl_research_*` tools that search paper abstracts and full text across biomedical (PubMed, bioRxiv, medRxiv) and arXiv literature; `pdf` searches PDF results; `developer` searches an index built for coding agents over public repositories, GitHub issues, merged pull requests, repository READMEs, and code documentation; `gov` searches the Government Index of US federal, state, and local legal and regulatory sources, the index behind firecrawl_gov_search, and cannot be combined with other categories; gov hits can include historical versions, bill text, agency guidance, and third-party reproductions, so verify the issuer, jurisdiction, enacted/effective status, and version before citing current governing law, clarify a missing jurisdiction or ambiguous as-of date, and use general search for non-US questions or missing coverage (no hits does not establish that no applicable law exists). `developer` and `gov` return hits in `data.web` with `category` set to their name; the other categories also filter `data.web`.
+                optional: true
+              - name: domainTools
+                type: boolean
+                desc: Include domain-matched tools for result URLs. Defaults to true when Alexandria is combined with web, news or images; semantic-only search leaves domain matching off.
+                optional: true
+              - name: enterprise
+                type: array
+                items:
+                  type: string
+                desc: ''
+                optional: true
+              - name: excludeDomains
+                type: array
+                items:
+                  type: string
+                desc: Hostnames to leave out of results. Mutually exclusive with includeDomains.
+                optional: true
+              - name: filter
+                type: string
+                desc: ''
+                optional: true
+              - name: highlights
+                type: boolean
+                desc: Return query-relevant page excerpts for web and news results when available (default). Highlights appear in web `description` and news `snippet`; otherwise, original snippets are returned. Set to false to keep the original search snippets.
+                optional: true
+              - name: includeDomains
+                type: array
+                items:
+                  type: string
+                desc: Hostnames to restrict results to. Mutually exclusive with excludeDomains.
+                optional: true
+              - name: limit
+                type: integer
+                desc: ''
+                optional: true
+              - name: location
+                type: string
+                desc: ''
+                optional: true
+              - name: scrapeOptions
+                type: object
+                desc: 'Fetches the full page of every web result in the same call, and each fetched result is billed as a scrape. Leave it unset unless the task needs the full text of a few results: highlights usually answer, and firecrawl_scrape can fetch only the URLs you need. These fetches ignore maxAge, so use firecrawl_scrape for a live fetch. scrapeOptions fetches web pages, never Alexandria provider tools.'
+                optional: true
+              - name: sources
+                type: array
+                items:
+                  type: string
+                desc: 'Search sources; authenticated sessions default to web + alexandria, keyless sessions to web only. Authenticated searches always add alexandria to the sources, so sources: ["web"] also returns providers; domainTools: false turns off website-matched tools only. enterprise zdr or anon searches do not add it. Use ["alexandria"] alone for provider discovery without web results.'
+                optional: true
+              - name: tbs
+                type: string
+                desc: ''
+                optional: true
+              - name: toolDetail
+                type: string
+                desc: Compact by default. Compact returns only provider, capability and description; full includes contracts. Inspect selected compact tools with firecrawl_find_tools providers and capabilities.
+                optional: true
+            annotations:
+              title: Firecrawl web search
+              readOnlyHint: true
+              destructiveHint: false
+              openWorldHint: true
+          - name: firecrawl_search_feedback
+            description: |-
+              Records schema-validated quality feedback for a prior `firecrawl_search` UUID `searchId`. A `good` rating requires a valuable result or a valuable source, `partial` either of those or at least one `missingContent` entry, and `bad` at least one `missingContent` entry or a query suggestion; caps are 50 `valuableResults`, 50 `valuableSources`, and 20 `missingContent` entries.
+
+              Eligibility is limited to successful searches within the feedback age window. The record is idempotent per search ID. Eligible first feedback for a search can refund 1 credit; refunds are subject to the team's daily cap. The response reports whether a refund was applied, along with submission and daily-cap status.
+
+              Mark useful returned results in `valuableResults` as `{"source", "position"}` copied off the result. Groups are numbered from 1 independently, so `{"source":"web","position":1}` and `{"source":"news","position":1}` are different results. Be exhaustive — results you do not list are treated as not useful. Reserve `valuableSources` for useful URLs that were NOT among the returned results; never report one result in both fields.
+            arguments:
+              - name: rating
+                type: string
+                desc: ''
+              - name: searchId
+                type: string
+                desc: ''
+              - name: missingContent
+                type: array
+                items:
+                  type: object
+                desc: Array of specific pieces of content the agent expected to find but did not. One entry per distinct topic. Each entry has a short `topic` and optional longer `description`.
+                optional: true
+              - name: querySuggestions
+                type: string
+                desc: ''
+                optional: true
+              - name: valuableResults
+                type: array
+                items:
+                  type: object
+                desc: Every result that was actually useful, copied from the `source` and `position` stamped on each result. Each group is numbered from 1 independently, so the source is required — `{"source":"web","position":1}` and `{"source":"news","position":1}` are different results. Be exhaustive — unlisted results are treated as not useful. Do not also list the same results in valuableSources.
+                optional: true
+              - name: valuableSources
+                type: array
+                items:
+                  type: object
+                desc: ''
+                optional: true
+            annotations:
+              title: Firecrawl search feedback
+              readOnlyHint: false
+              destructiveHint: false
+              openWorldHint: true
+        config:
+          - description: Configure the connection to Firecrawl
+            name: firecrawl
+            properties:
+              url:
+                description: Only for a self-hosted Firecrawl API; leave empty for Firecrawl cloud.
+                type: string
+            type: object
+        metadata:
+          pulls: 164724
+          stars: 20
+          githubStars: 8077
+          category: search
+          tags:
+            - firecrawl
+            - search
+            - scraping
+            - crawling
+          license: MIT License
+          owner: firecrawl
+  - type: image
+    secrets: default
+    image: mcp/exa@sha256:d88edd571d982faa22eba1bff35e39b4d72c0aa51584e3c90c255e684626aaf8
+    catalog_ref: mcp/docker-mcp-catalog:latest
+    snapshot:
+      server:
+        name: exa
+        type: server
+        image: mcp/exa@sha256:d88edd571d982faa22eba1bff35e39b4d72c0aa51584e3c90c255e684626aaf8
+        description: Exa MCP for web search and web crawling!.
+        title: Exa
+        icon: https://avatars.githubusercontent.com/u/77906174?s=200&v=4
+        readme: https://desktop.docker.com/mcp/catalog/v3/readme/exa.md
+        remote: {}
+        secrets:
+          - name: exa.api_key
+            env: EXA_API_KEY
+        tools:
+          - name: web_fetch_exa
+            description: |-
+              Read a webpage's full content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.
+
+              Best for: Extracting full content from known URLs. Batch multiple URLs in one call.
+              Returns: Clean text content and metadata from the page(s).
+            arguments:
+              - name: urls
+                type: array
+                items:
+                  type: string
+                desc: URLs to read. Batch multiple URLs in one call.
+              - name: maxCharacters
+                type: number
+                desc: 'Maximum characters to extract per page (default: 3000)'
+                optional: true
+            annotations:
+              readOnlyHint: true
+              destructiveHint: false
+              idempotentHint: true
+              openWorldHint: false
+          - name: web_search_exa
+            description: |-
+              Search the web for any topic and get clean, ready-to-use content.
+
+                    Best for: Finding current information, news, facts, people, companies, or answering questions about any topic.
+                    Returns: Clean text content from top search results.
+
+                    Query tips:
+                    describe the ideal page, not keywords. "blog post comparing React and Vue performance" not "React vs Vue".
+                    Use category:people / category:company to search through Linkedin profiles / companies respectively.
+                    If highlights are insufficient, follow up with web_fetch_exa on the best URLs.
+            arguments:
+              - name: query
+                type: string
+                desc: Natural language search query. Should be a semantically rich description of the ideal page, not just keywords. Optionally include category:<type> (company, people) to focus results — e.g. 'category:people John Doe software engineer'.
+              - name: numResults
+                type: number
+                desc: 'Number of search results to return (default: 10).'
+                optional: true
+            annotations:
+              readOnlyHint: true
+              destructiveHint: false
+              idempotentHint: true
+              openWorldHint: false
+        metadata:
+          pulls: 41617
+          stars: 8
+          githubStars: 5343
+          category: search
+          tags:
+            - exa
+            - devops
+            - search
+          license: MIT License
+          owner: exa-labs
 secrets:
   default:
     provider: docker-desktop-store
