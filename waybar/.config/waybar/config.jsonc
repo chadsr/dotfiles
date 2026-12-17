@@ -422,7 +422,7 @@
   "systemd-failed-units": {
     "format": " {nr_failed_system}  {nr_failed_user} ",
     "hide-on-ok": true,
-    "on-click": "ghostty --class=ghostty.floattui -e systemctl-tui",
+    "on-click": "ghostty --class=ghostty.floattui -e systemctl-tui --filter failed",
     "system": true,
     "user": true
   },
