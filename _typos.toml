@@ -11,8 +11,9 @@ extend-exclude = [
 ]
 
 [default.extend-words]
-edn = "edn" # Clojure
-hda = "hda" # snd_hda_intel module
-wrk = "wrk" # opencode workspace ID
-cna = "cna" # Alibaba cookie
-mis = "mis" # ISO 639-2
+edn = "edn"         # Clojure
+hda = "hda"         # snd_hda_intel module
+wrk = "wrk"         # opencode workspace ID
+cna = "cna"         # Alibaba cookie
+mis = "mis"         # ISO 639-2
+arbitre = "arbitre" # action lint tool
