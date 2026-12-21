@@ -632,13 +632,13 @@ servers:
       - search_repositories
       - search_users
       - ui_get
-    image: ghcr.io/github/github-mcp-server@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6
+    image: ghcr.io/github/github-mcp-server@sha256:7eae7f2c66ead4304e5695676cdcb17469fbf3eaa557c1fcb664adb934af7bf6
     catalog_ref: mcp/docker-mcp-catalog:latest
     snapshot:
       server:
         name: github-official
         type: server
-        image: ghcr.io/github/github-mcp-server@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6
+        image: ghcr.io/github/github-mcp-server@sha256:7eae7f2c66ead4304e5695676cdcb17469fbf3eaa557c1fcb664adb934af7bf6
         description: Official GitHub MCP Server, by GitHub. Provides seamless integration with GitHub APIs, enabling advanced automation and interaction capabilities for developers and tools.
         title: GitHub Official
         icon: https://avatars.githubusercontent.com/u/9919?s=200&v=4
@@ -1657,12 +1657,12 @@ servers:
     tools:
       - browser_evaluate
       - browser_navigate
-    image: mcr.microsoft.com/playwright/mcp:latest@sha256:34a09f5634672531a7955a6a9ae5a4934aa014ec7afc91606c91a8c060d30c14
+    image: mcr.microsoft.com/playwright/mcp:latest@sha256:e2b408bd18452f9fcdbdda0d00c8377c430aaa6525cdc647e06557e4ec240fd3
     snapshot:
       server:
         name: playwright
         type: server
-        image: mcr.microsoft.com/playwright/mcp:latest@sha256:34a09f5634672531a7955a6a9ae5a4934aa014ec7afc91606c91a8c060d30c14
+        image: mcr.microsoft.com/playwright/mcp:latest@sha256:e2b408bd18452f9fcdbdda0d00c8377c430aaa6525cdc647e06557e4ec240fd3
         description: Playwright MCP server.
         title: Playwright
         icon: https://avatars.githubusercontent.com/u/6154722?v=4
@@ -1727,12 +1727,12 @@ servers:
       - export_shape
       - high_level_overview
       - penpot_api_info
-    image: ghcr.io/astral-sh/uv:0.13.15-python3.14-trixie-slim@sha256:7e6ab7c586d3c3f04c87402afbd6ff91173fc7b127f4ee76e89c57e95a7cfca6
+    image: ghcr.io/astral-sh/uv:0.14.0-python3.14-trixie-slim@sha256:e77ac878fd4efce2e1def4c187ce5c96b81ad57ef7a744adb29e668650479e02
     snapshot:
       server:
         name: penpot
         type: server
-        image: ghcr.io/astral-sh/uv:0.13.15-python3.14-trixie-slim@sha256:7e6ab7c586d3c3f04c87402afbd6ff91173fc7b127f4ee76e89c57e95a7cfca6
+        image: ghcr.io/astral-sh/uv:0.14.0-python3.14-trixie-slim@sha256:e77ac878fd4efce2e1def4c187ce5c96b81ad57ef7a744adb29e668650479e02
         description: Bridge to a remote Penpot MCP streamable-http endpoint via mcp-proxy.
         title: Penpot
         longLived: true
@@ -1808,12 +1808,12 @@ servers:
       - take_snapshot
       - type_text
       - wait_for
-    image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+    image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     snapshot:
       server:
         name: chrome-devtools
         type: server
-        image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+        image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
         description: MCP server for Chrome DevTools
         title: Chrome DevTools MCP
         longLived: true
