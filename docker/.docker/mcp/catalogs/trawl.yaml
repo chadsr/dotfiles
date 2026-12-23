@@ -1,0 +1,39 @@
+name: trawl
+title: Trawl
+type: server
+description: Self-hosted scrape and read MCP server that gets past bot challenges and returns clean markdown, no API key
+image: ghcr.io/germondai/trawl:2.0.1@sha256:75f2a84f57b366666cfa27b641927308312c8348f7b7531ca17cfe7c20e0f6d9
+longLived: true
+user: '1000:1000'
+env:
+  - name: MCP_ENABLED
+    value: 'true'
+  # Only the bridge below talks to the API.
+  - name: HOST
+    value: 127.0.0.1
+  - name: PORT
+    value: '8191'
+  # Two requests through a browser at a time, each browser takes about 0.5 GB
+  - name: BROWSER_POOL_SIZE
+    value: '2'
+  # The clearance a site handed out stays in memory, an hour, for every client alike
+  - name: SESSION_CACHE_DRIVER
+    value: memory
+# Trawl blocks the host's addresses itself, in its outbound policy.
+# The browser's shared memory is a volume, which the install service opened to this user.
+command:
+  - sh
+  - -c
+  - |
+    bun run apps/api/src/index.ts >&2 &
+    n=0
+    until curl -s -o /dev/null http://127.0.0.1:8191/health; do
+      n=$((n+1))
+      [ "$n" -lt 180 ] || exit 1
+      sleep 1
+    done
+    exec bun /opt/mcp/supergateway/dist/index.js --streamableHttp http://127.0.0.1:8191/mcp --logLevel none
+volumes:
+  - docker-mcp-shm-trawl:/dev/shm
+  - docker-mcp-npm-trawl-bridge:/opt/mcp:ro
+prefix: trawl
