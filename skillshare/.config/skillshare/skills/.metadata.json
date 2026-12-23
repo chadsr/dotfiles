@@ -68,17 +68,17 @@
       "version": "93fc8b9"
     },
     "debug-inference": {
-      "commit": "9f7cc51329c775441b953499633ab765831cff38",
+      "commit": "b6052a17635092513eced8573c75310377bdf6a6",
       "file_hashes": {
-        "SKILL.md": "sha256:48d3a74f5fc6ec81de4aa8dacd6d2fd8b2cd84a4894c3c1e6f9059b5cfed3a3b"
+        "SKILL.md": "sha256:c1f7d06b7d278365f99457578da7e931b0ff7edd6565fe3ed70f08b2885d468a"
       },
-      "installed_at": "2026-11-25T13:11:42.557741208+01:00",
+      "installed_at": "2026-12-23T15:19:34.641452201+01:00",
       "repo_url": "https://github.com/ai-openshell/OpenShell.git",
-      "source": "https://github.com/ai-openshell/OpenShell/skills/debug-inference",
+      "source": "https://github.com/ai-openshell/OpenShell.git/skills/debug-inference",
       "subdir": "skills/debug-inference",
-      "tree_hash": "7b735982d0cba724a89b7b38eb1cf757f789599f",
+      "tree_hash": "66c36d426940a451d2b42f93f554c18f26d997f9",
       "type": "github-subdir",
-      "version": "9f7cc51"
+      "version": "b6052a1"
     },
     "debug-openshell-cluster": {
       "commit": "b5fb5d59dc52281760a2020e07d075256890ced9",
@@ -136,18 +136,18 @@
       "version": "dbda050"
     },
     "herdr-gpui-browser": {
-      "commit": "86d585298206ecbc45808fdfb4eeb67fb67c3f3f",
+      "commit": "bad7323bb8e28436bfe7662cbfa0e0d1d18edab3",
       "file_hashes": {
         "examples/instagram-fetch.html": "sha256:2a30444b18a411dc9996cebb540bda8ce54d5584fd3e4f2263a9b521ac72a53e",
-        "SKILL.md": "sha256:871f3c4fa3b454f9b7c573af8e9750d5a0f894477200dd296b89baa8158ed5b1"
+        "SKILL.md": "sha256:bb16c88eda39a6f2ba2fd03942e3972e3880fad0d1234647446f264e611275f4"
       },
-      "installed_at": "2026-12-16T18:34:28.833748888+01:00",
+      "installed_at": "2026-12-23T15:19:57.903089594+01:00",
       "repo_url": "https://github.com/sheprd-labs/sheprd.git",
       "source": "https://github.com/sheprd-labs/sheprd.git/skills/herdr-gpui-browser",
       "subdir": "skills/herdr-gpui-browser",
-      "tree_hash": "279a7c6915ad8d2ae3fadb58d3bd4bb916fcef0a",
+      "tree_hash": "30ff32ce3a790bbe3703566683fcf2e84ab8ef88",
       "type": "github-subdir",
-      "version": "86d5852"
+      "version": "bad7323b"
     },
     "herdr-mods": {
       "commit": "dbda050e322a430b61d811c8a2a06b64521c7527",
@@ -163,10 +163,10 @@
       "version": "dbda050"
     },
     "langfuse": {
-      "commit": "b13934f961e51e99d291770901d7c2be52b29635",
+      "commit": "e2b82c9d6b83520c1cba5476c98b3f9973f0d42d",
       "file_hashes": {
         "references/ci-cd.md": "sha256:5edb2bd3d6be5cca67d52a403be6ca3763182ac0473ae9a91ea43de7b5306264",
-        "references/cli.md": "sha256:c83a7d48aae80b93bafd2decb53fdd4112f22b57026624374e9ec99d89f819a5",
+        "references/cli.md": "sha256:3af0d050f06ebec90d5f427145e08ccccda451d184500d86441589c3726d73cf",
         "references/cost-optimization.md": "sha256:4e046ff992158272ba17c6dc50adea3585440cedd1af7cf43b12f0745eb791c5",
         "references/create-dataset.md": "sha256:583e4b4391d0c593233e6b2b899194046c40afd1f5755b7cf39b51ecf9996542",
         "references/dashboards.md": "sha256:14524defe18413e39c511375278930bfc9efca588d9c94417a2083eba47f88ca",
@@ -175,19 +175,21 @@
         "references/judge-calibration.md": "sha256:95edd5f90aae53218cff3e696484079b14a1dba1fa0779940abcb4782285efda",
         "references/prompt-engineering.md": "sha256:671c6ff54febec23fe5200408e56410b1e4d42bc7d8bd592cf60d112ae991c5e",
         "references/prompt-migration.md": "sha256:c194a0df3614bf8ebfabab5a1729538d276fad8d6ba89fac3b2cfed38a3ff5bc",
-        "references/setting-up-evals.md": "sha256:969002c77bd9e2c89ea2fef57d1c7ef6e6759c5f760fcbc41790a1695c85ee63",
+        "references/setting-up-evals.md": "sha256:814c25ee25aecc4ef9ab6e37f8d85077344b9b975e4296b6fa28e7a691055b3b",
         "references/skill-feedback.md": "sha256:4a95834cdaacfd4248bdd1a079550981472803a461f824a0b2cc506e055f50c7",
+        "references/topic-facet-prompts.md": "sha256:f57072b9a131ba90b913b26b1c5c80db766f1b9a2885f71bfc697ada14a52d86",
+        "references/topics.md": "sha256:1488cd2ad12414a8b89c32f5039b180e284a26e4680fee8d44443d64c55b0763",
         "references/user-feedback.md": "sha256:1111706198dad1adeea04fd700688b44b8a16ed9459b77198d6ce6a04556f2d6",
         "references/v4-project-migration.md": "sha256:5c90d77d5b2ced9fd9e4b3110eb666a77be5f2193eb2880ead1f14bc2efd1c46",
-        "SKILL.md": "sha256:b62bdd955cb4e8d7719d5c54f02cbb226803e13b09e69d352dcc274a7e585c23"
+        "SKILL.md": "sha256:6b3cbbf99a49dc8ee152b118409bda22b8d480bebb7f5111e8c2d8e3ba9f84ac"
       },
-      "installed_at": "2026-12-17T14:12:09.739013873+01:00",
+      "installed_at": "2026-12-20T12:35:46.539015625+01:00",
       "repo_url": "https://github.com/langfuse/skills.git",
       "source": "https://github.com/langfuse/skills.git/skills/langfuse",
       "subdir": "skills/langfuse",
-      "tree_hash": "58168e6c272a3f6fb3a42289a4ffe672f1018042",
+      "tree_hash": "9fc33af366753bf50820f451b45b451bcaf2faee",
       "type": "github-subdir",
-      "version": "b13934f"
+      "version": "e2b82c9"
     },
     "libs": {
       "commit": "ed1a6accc148a58cd19d8a4d2cac94bf3879a99c",
@@ -269,17 +271,17 @@
       "version": "93fc8b9"
     },
     "openshell-cli": {
-      "commit": "5b3454c32118f574609fac1e5f15a61ff86c3c7e",
+      "commit": "b6052a17635092513eced8573c75310377bdf6a6",
       "file_hashes": {
-        "SKILL.md": "sha256:48da101f6809a60a4a114ac53fcd755a3f84cc216ba39edb8b18762a9d8b324a"
+        "SKILL.md": "sha256:4b16d32430c958a5f736d4ea4ccc51cff69c01253f459528db702798b3300f58"
       },
-      "installed_at": "2026-12-16T18:34:53.149977952+01:00",
+      "installed_at": "2026-12-23T15:19:34.737254439+01:00",
       "repo_url": "https://github.com/ai-openshell/OpenShell.git",
       "source": "https://github.com/ai-openshell/OpenShell.git/skills/openshell-cli",
       "subdir": "skills/openshell-cli",
-      "tree_hash": "5a8b17a9d4b3bd47cce66d74b4600e7851e9bdbc",
+      "tree_hash": "e43870dd93e3d85bab9e791b56fd01f037359a7f",
       "type": "github-subdir",
-      "version": "5b3454c"
+      "version": "b6052a1"
     },
     "openspec": {
       "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
@@ -324,17 +326,19 @@
       "version": "57be589"
     },
     "openspec-explore": {
-      "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
+      "commit": "cbd4eddfba9997ad58bdc51c69b3f1d39013a239",
       "file_hashes": {
-        "SKILL.md": "sha256:a112b3b8739af80a36c27b678f0d0ebfaa9e55794729b663d7ba5b8c5a59d211"
+        "references/create-change.md": "sha256:d98c74f6977ca213ed0fa13c992377744dab1d69a654cde29e9946dca1d6baa5",
+        "references/project-recovery.md": "sha256:72dbd6da8398e7bea1166e148b983c2ca851ab8acebb025bf0f998a92f9f8552",
+        "SKILL.md": "sha256:6a0a3c069f4b5e1b84ec260933a1d00e2998bb7562ad62fb9a77f13450b24440"
       },
-      "installed_at": "2026-12-14T10:33:28.329372312+01:00",
+      "installed_at": "2026-12-23T15:19:28.531016575+01:00",
       "repo_url": "https://github.com/Fission-AI/OpenSpec.git",
       "source": "https://github.com/Fission-AI/OpenSpec.git/skills/openspec-explore",
       "subdir": "skills/openspec-explore",
-      "tree_hash": "a122e25677ac7acd31ea5c973d5c9b5f96db6c36",
+      "tree_hash": "b68b733cd49ab8e188dfded2e6ad6a286ddaea19",
       "type": "github-subdir",
-      "version": "57be589"
+      "version": "cbd4edd"
     },
     "openspec-propose": {
       "commit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
@@ -376,26 +380,26 @@
       "version": "57be589"
     },
     "penpot-anti-slop": {
-      "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
+      "commit": "42546263807873e7fda240d1bf01505fde238b68",
       "file_hashes": {
-        "references/01-penpot-mapping.md": "sha256:add33c820e7715827214980f6ce04ec4c9aba76abbb1d4a067cb48d44ae89175",
-        "references/02-direction-playbook.md": "sha256:89fb1bc6eceee675e656957eda1ce6072c62a9ca356314b05aceee2049e16cad",
-        "references/03-exam-protocol.md": "sha256:48d8ae6e03deb45fe3ad6406d642ad71152daba2d867bb5aeb56e05c0b33b75b",
+        "references/01-penpot-mapping.md": "sha256:88aefe310002f759b6ebe3fc44848985108f5e35c885aa11f69ac910e3513749",
+        "references/02-direction-playbook.md": "sha256:fd64ed9197d3aef55d6ffbf3e08fc012a3df15909de277c0b667012227ee36b1",
+        "references/03-exam-protocol.md": "sha256:1aa3ca56e7a9265ec496d459298a91fd3a44e39299494fbd17f35d502c7223f1",
         "references/04-deck-tells.md": "sha256:7f100adb603912b995992d76785d72d86a7f8efcd000b5a587dadb7d597d32c4",
-        "references/05-anti-rationalization.md": "sha256:5b73b42e484a7bf5457eab1f6a16ce651113c1695ccac00c42d9b9e0b8014def",
-        "SKILL.md": "sha256:d84d9d73a8d5e3895f927eeaa859ec0dff671bccb1515736471791f4bfd1d76e",
+        "references/05-anti-rationalization.md": "sha256:04279a68254836c43e09aa43dbbde22517f9d32e65b2fa33c316ee6e109e494b",
+        "SKILL.md": "sha256:fd537dbc8c943ebf9062d7bbeac25ae389bb00fc2ba807425c7758acc9aa4f2c",
         "scripts/antiSlopPrefs.js": "sha256:ed1d088e380df8e2db74681b8dfa3ecf5a27bc577c42c5fa53fd9b51e0a4b642",
         "scripts/listFontCandidates.js": "sha256:b486decaec5432b151f91757799f8d901bd34e5a9d5ab0f64d1082c65377b6f6",
         "scripts/scanSlopProbes.js": "sha256:f4ccdafe2805365e4ad7a69a860c1588edf175c3916c414a40bf8d1095e23650",
-        "scripts/slopScore.js": "sha256:f042d004c9c87a2ea9e841d173f3915f20a1d3b785e92cc76eea6c3a32f2b7c2"
+        "scripts/slopScore.js": "sha256:1af4a0895da915aaa8425d634002e9a22cf6c56d427d6005ca9a9a54d1b256a9"
       },
-      "installed_at": "2026-11-27T23:40:26.05987779+01:00",
+      "installed_at": "2026-12-20T12:35:48.522119932+01:00",
       "repo_url": "https://github.com/penpot/penpot-ai-kit.git",
-      "source": "https://github.com/penpot/penpot-ai-kit/skills/penpot-anti-slop",
+      "source": "https://github.com/penpot/penpot-ai-kit.git/skills/penpot-anti-slop",
       "subdir": "skills/penpot-anti-slop",
-      "tree_hash": "8b7c3d68e6aa980cec6352f4a90c7ed678abc73a",
+      "tree_hash": "d7c166de89aee8007268b7a1e9129377b7d4ab3f",
       "type": "github-subdir",
-      "version": "31f6bda"
+      "version": "4254626"
     },
     "penpot-audit-accessibility": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
@@ -440,7 +444,7 @@
       "version": "31f6bda"
     },
     "penpot-build-deck": {
-      "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
+      "commit": "42546263807873e7fda240d1bf01505fde238b68",
       "file_hashes": {
         "references/01-deck-brief-analysis.md": "sha256:21f880d3eec0a2b837a97ac97305d62dbc433f567db8d52fd7ab92b4a1d1a818",
         "references/02-deck-styles.md": "sha256:cda09167b1e7003adddd95f5c1ce0f175cee964a626dc64bcb7a03f87f326383",
@@ -451,7 +455,7 @@
         "references/07-critique-framework.md": "sha256:670c28544b1c636a6e6ec04235948427da66c4ebe61703b62ecbc54afb26aaf4",
         "references/08-anti-rationalization.md": "sha256:37ac5082f63a5bf4cfcb6490acf8f8fb1161c60b65792bf8b8a279d161be483d",
         "references/09-error-recovery.md": "sha256:4bb3bdc4366e5a133e115314569adbdeba90460f3b23dba6b237bd2aea0329f8",
-        "SKILL.md": "sha256:5127dac60f57c4b3a74cb8527d1514824641bfde751a753e7a644aff8507ae4d",
+        "SKILL.md": "sha256:f7d5b367fa8b27b8ac9a3b8eb634ca148f0bf20255b89efa4398fb00dda99cf6",
         "scripts/applyDeckEffects.js": "sha256:848bc4c962dfbcacc94ec448f6f491913223532a22aaaf66f75fe480183f1145",
         "scripts/auditDeckQuality.js": "sha256:3422042128517bb7b21ed01ec8b5a19fbf8a382a1aff4bb580df5437db28a389",
         "scripts/buildSlide.js": "sha256:f8855ffab3720409d5557e0c384f1e95f0147b84e8712f9b1d1dac8a35390f67",
@@ -459,13 +463,13 @@
         "scripts/setupDeckSystem.js": "sha256:9514dbe0730e535d8cd5319dae56b792d2d17961592c80f0abbee015afc1a25d",
         "scripts/wireDeckFlow.js": "sha256:786e9d48f4609b4fb03c8783280cbfde47450c5570d25955adc57e1971188adf"
       },
-      "installed_at": "2026-11-27T23:40:31.504094082+01:00",
+      "installed_at": "2026-12-20T12:35:48.77455426+01:00",
       "repo_url": "https://github.com/penpot/penpot-ai-kit.git",
-      "source": "https://github.com/penpot/penpot-ai-kit/skills/penpot-build-deck",
+      "source": "https://github.com/penpot/penpot-ai-kit.git/skills/penpot-build-deck",
       "subdir": "skills/penpot-build-deck",
-      "tree_hash": "d54aeba8d71630dbf1f59026586bb7d6d7adecd1",
+      "tree_hash": "8b343938ebe57eb915e5f639863ae204a55e6d82",
       "type": "github-subdir",
-      "version": "31f6bda"
+      "version": "4254626"
     },
     "penpot-build-from-code": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
@@ -491,7 +495,7 @@
       "version": "31f6bda"
     },
     "penpot-build-screen": {
-      "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
+      "commit": "42546263807873e7fda240d1bf01505fde238b68",
       "file_hashes": {
         "references/01-brief-analysis.md": "sha256:20d9630385517aac33200e721745fec4a23c4edbad87deaeda3b2e9f896f35ea",
         "references/02-style-profiles.md": "sha256:d7c151acbf4b1cfb99addcf2aa69627b83597db2662a90d98019987ae1661e84",
@@ -500,20 +504,20 @@
         "references/05-critique-framework.md": "sha256:9234baf7ec9893c17e7efe2f901113651a1504232b0ed5184370d919da927b1b",
         "references/06-anti-rationalization.md": "sha256:d1d979ddf76cc873142f1d6e02bd1e4b9c1850f3ca7ec5f65cf796d55381c474",
         "references/07-error-recovery.md": "sha256:3d67963414d3bdaffbced802670be0029b4c2a747eb9addbdf11b750fbb0ab32",
-        "SKILL.md": "sha256:69cdec95a4a351eadcb3ca22e7778c65b864a404a3b04afb258e6cf44eea8bbd",
+        "SKILL.md": "sha256:988b5bc7ff193c01eaa3d2e1a30949ec637fca1ede04aa139b8b88cae72ad3a3",
         "scripts/assembleScreen.js": "sha256:b7ef27046d41c627a2d86dd8f301bd37eec90b7d8f4f32e63dfcea972f6d1751",
         "scripts/auditScreenQuality.js": "sha256:1c864f90e933f4fdcda8f224b48728ee3f3739f95777fbdacfc8aad87329e8a5",
         "scripts/buildSection.js": "sha256:b293b09ad6b8b30546bd5f4e6cc2ea6c51aaf39310310de018f655361180c405",
         "scripts/createScreenFrame.js": "sha256:c8ce1bf9cbad4864c3f781ad109202c185f1e1ae7263ac2913bef86219cba964",
         "scripts/setupOrReuseSystem.js": "sha256:b99c01e49ab2813066ec07a869f5e79aaf13144070dd59131b4cce04f3a5e848"
       },
-      "installed_at": "2026-11-27T23:40:35.132410262+01:00",
+      "installed_at": "2026-12-20T12:35:48.591198211+01:00",
       "repo_url": "https://github.com/penpot/penpot-ai-kit.git",
-      "source": "https://github.com/penpot/penpot-ai-kit/skills/penpot-build-screen",
+      "source": "https://github.com/penpot/penpot-ai-kit.git/skills/penpot-build-screen",
       "subdir": "skills/penpot-build-screen",
-      "tree_hash": "51d2d10979c74796156f3503b04b8ba223f7d81b",
+      "tree_hash": "1244510014018be1de17bcacfacf72b3cac32ca7",
       "type": "github-subdir",
-      "version": "31f6bda"
+      "version": "4254626"
     },
     "penpot-component-factory": {
       "commit": "31f6bdaf106d7afa8424b6fb6916663d732215af",
@@ -679,19 +683,19 @@
       "version": "31f6bda"
     },
     "penpot-router": {
-      "commit": "0f0e2b88b02246292f4db8eae8b4ecc42bf2ea9a",
+      "commit": "42546263807873e7fda240d1bf01505fde238b68",
       "file_hashes": {
-        "references/01-intent-taxonomy.md": "sha256:c8b14934cb54e6217d7173e6e7b744d7fb48358ed336234ee4cc669ae810eeed",
+        "references/01-intent-taxonomy.md": "sha256:f3c74446a48dda06ba079146541be9db82d895bdb5a5ddfe5fb194f972c69988",
         "references/02-preflight-overview.md": "sha256:9c99e1e7ceedb2c0e0daa446289350e3e6770ddfe8d09ae3c713a52196879c54",
-        "SKILL.md": "sha256:ad5edb29e0fa33c25648fc81af016a0f7d66340b697c83a529dfe53dba408033"
+        "SKILL.md": "sha256:22f120ae78272cfef6db38c70d52493322bab73c02b6c82812754281399e3c08"
       },
-      "installed_at": "2026-11-30T13:11:26.082323261+01:00",
+      "installed_at": "2026-12-20T12:35:48.824417588+01:00",
       "repo_url": "https://github.com/penpot/penpot-ai-kit.git",
       "source": "https://github.com/penpot/penpot-ai-kit.git/skills/penpot-router",
       "subdir": "skills/penpot-router",
-      "tree_hash": "12c22b96410f6e9edc4e03d5b534eaeab4c2b64b",
+      "tree_hash": "5f00708a07d53ae0c8bbc9f07e2f0f155d5dd28e",
       "type": "github-subdir",
-      "version": "0f0e2b8"
+      "version": "4254626"
     },
     "policy-advisor": {
       "commit": "9f7cc51329c775441b953499633ab765831cff38",
@@ -777,35 +781,35 @@
       "version": "bc58063"
     },
     "skillshare": {
-      "commit": "af41742ec9cbcae2645daa439f2faaa3491c0ec0",
+      "commit": "7276f2392c478584a8fc55480bd91427b1a6f7f6",
       "file_hashes": {
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
-        "references/audit.md": "sha256:9fda8f70080703c9fe19d4b560fde6c5b332caf0993f47f8efafb726d1827e55",
-        "references/backup.md": "sha256:38147eb71afb6563f05122aa84d123fe6c4cb751e825ab4d4e92e378b6cfb85b",
-        "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
+        "references/audit.md": "sha256:375f09967510280d184a91f637a68555bcf609e61b338165bc8aef70a3010a82",
+        "references/backup.md": "sha256:6a59b1165724c0044251274b7f71be585777b983412627598797eae15b2efb5b",
+        "references/extras.md": "sha256:fa3f51039ecfff95ac2305a3af2603c82eb9a4cd17dcf53d6735114e5f8a8286",
         "references/hooks.md": "sha256:bf9cd07084de91dfb418b5c65f95d2171df95363eacc755ed803b606eee6854b",
-        "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:d87a43f76607ee12503021a6c81a2b3ff70b091ffc85b8f2db829d8ef51b5653",
-        "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:1ebd55fd4050c8ed6e44b38341d1640c9e41f004b639f091ef1e31a4c31da6b3",
+        "references/init.md": "sha256:3e233975be6aebe06cc89041c9bedf739b7ad216c33c48b04f706cf79a6149a5",
+        "references/install.md": "sha256:6857474d283585509b167dc8d8ce0a5e7a22e9da0634a65605a33a4de08cdc2e",
+        "references/log.md": "sha256:7243529c2492a48021f65eba12d201ed3f1a4527f9d5b9ae4db6f12a69a23f83",
+        "references/mcp.md": "sha256:8696f92dff5c9276172b69fa7532cd28b2b75b6a04d024fdea3ea329ae7ed0aa",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
         "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
-        "references/plugins.md": "sha256:d4c72d368bce8c0f5735374ccfddc116fa088e99265920da464732ed00fe5ac0",
-        "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
-        "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
+        "references/plugins.md": "sha256:bdb08a5c687c35f01b2f0849a70efa29efeed230d7d57b2a07a3e860d5af3336",
+        "references/status.md": "sha256:1b7df47684537a5f7298ab22b732369d7fc46ed45f6963db00864dc739f9dea3",
+        "references/sync.md": "sha256:b9e74f83001d83d271224e3b64b4c8d8c7cbdf8536973aa9c831720096176d5b",
         "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
-        "references/targets.md": "sha256:4e955b5e1db2668c30961df919bacff8d7e75610c15374423cec8e6a3b19a39a",
+        "references/targets.md": "sha256:478365cbf2ba487d280be5545338fe4e8d7990e473185a8aa990d0f68e585a2c",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
-        "SKILL.md": "sha256:958a1b044f36ae7838c79e4d85f3cc1744cd4fc83719ecf86585b7fc8b346e72",
+        "SKILL.md": "sha256:17146157a665fcda631eb06a5057de278d718b3578a26eae3b4269d802cabc9b",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       },
-      "installed_at": "2026-12-17T14:12:36.334617323+01:00",
+      "installed_at": "2026-12-23T15:20:08.934197726+01:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "source": "https://github.com/runkids/skillshare.git/skills/skillshare",
       "subdir": "skills/skillshare",
-      "tree_hash": "761f1e8a44cca132bbba23aff6785d80769de078",
+      "tree_hash": "1622365cf5ace1fad4b22482303b7f95ee5335e6",
       "type": "github-subdir",
-      "version": "af41742"
+      "version": "7276f23"
     },
     "tdd": {
       "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
@@ -869,6 +873,7 @@
         "skills/secret-serialization",
         "skills/security-model",
         "skills/security-review",
+        "skills/seer-pointer",
         "skills/skill-scanner",
         "skills/skill-writer",
         "skills/sred-project-organizer",
@@ -977,6 +982,7 @@
     {
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "skills": [
+        "skills/3d-printing",
         "skills/acquire-codebase-knowledge",
         "skills/acreadiness-assess",
         "skills/acreadiness-generate-instructions",
@@ -1213,6 +1219,11 @@
         "skills/ingress-nginx-security-backport",
         "skills/integrate-context-matic",
         "skills/intent-drift",
+        "skills/ios-accessibility-localization",
+        "skills/ios-app-architecture",
+        "skills/ios-platform-features",
+        "skills/ios-testing-debugging",
+        "skills/ios-version-upgrades",
         "skills/issue-fields-migration",
         "skills/java-add-graalvm-native-image-support",
         "skills/java-debugging",
@@ -1371,6 +1382,7 @@
         "skills/react19-test-patterns",
         "skills/readme-blueprint-generator",
         "skills/rebase-current-branch",
+        "skills/receipts",
         "skills/refactor",
         "skills/refactor-method-complexity-reduce",
         "skills/refactor-plan",
@@ -1427,7 +1439,11 @@
         "skills/suggest-awesome-github-copilot-instructions",
         "skills/suggest-awesome-github-copilot-skills",
         "skills/supabase-rls-policies",
+        "skills/swift-concurrency",
+        "skills/swift-language",
         "skills/swift-mcp-server-generator",
+        "skills/swiftdata",
+        "skills/swiftui",
         "skills/system-commandline-cli",
         "skills/technical-job-search",
         "skills/technology-stack-blueprint-generator",
@@ -1587,7 +1603,8 @@
         "skills/penpot-migrate",
         "skills/penpot-rename-layers",
         "skills/penpot-router",
-        "skills/penpot-sync"
+        "skills/penpot-sync",
+        "skills/penpot-trends"
       ]
     },
     {
