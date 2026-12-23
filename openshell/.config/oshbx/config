@@ -1,0 +1,4 @@
+# Off: github, podman (oshbx refuses two drivers), and every provider without a key in pass.
+plugins=docker docker-mcp keychain-macos mise openspec opencode pass user secret-service-linux skills zai-coding-plan
+harness=opencode
+credential=pass

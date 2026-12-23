@@ -1,4 +1,4 @@
-# Provider profile for the host's docker MCP gateway: bearer token and MCP tool allowlist. Run `oshbx setup` after an edit.
+# The docker-mcp plugin's profile, in place of the bundled one: bearer token and MCP tool allowlist. Run `oshbx setup` after an edit.
 id: mcp-gateway
 display_name: Docker MCP Gateway
 description: Bearer token for the host-local docker-mcp-gateway (dev-tools)
@@ -440,6 +440,25 @@ endpoints:
       - allow:
           method: tools/call
           tool: web_search_exa
+      # trawl: allowed.
+      - allow:
+          method: tools/call
+          tool: trawl__extract
+      - allow:
+          method: tools/call
+          tool: trawl__inspect
+      - allow:
+          method: tools/call
+          tool: trawl__read
+      - allow:
+          method: tools/call
+          tool: trawl__scrape
+      - allow:
+          method: tools/call
+          tool: trawl__scrape_url
+      - allow:
+          method: tools/call
+          tool: trawl__screenshot
     deny_rules:
       # gateway-internal: denied
       - method: tools/call

@@ -35,6 +35,10 @@ else
   echo "starship not installed!" >&2
 fi
 
+if command -v oshbx >/dev/null; then
+  fpath=("${commands[oshbx]:A:h}/completions" $fpath)
+fi
+
 #############
 #  Plugins  #
 #############

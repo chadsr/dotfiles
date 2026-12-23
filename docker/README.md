@@ -9,13 +9,14 @@
   The token service runs at the start of a graphical session.
 - `.docker/mcp/profiles/dev-tools.yaml` is the profile the gateway serves.
   The server definitions it uses are in `.docker/mcp/catalogs/`.
-- `.config/docker-mcp/` installs the `chrome-devtools` and `penpot` servers into volumes, pinned by its lockfiles.
+- `.config/docker-mcp/` installs into volumes what the `chrome-devtools` and `penpot` servers run,
+  pinned by its lockfiles, and what the `trawl` server runs, pinned by the digest of its image there.
 - `.local/bin/` holds the scripts the units run: `docker-mcp-gateway-run`,
   `docker-mcp-gateway-wait` and `docker-mcp-token`.
 
 ## Setup
 
-`setup.sh` enables the socket and the token service, runs the two installs and imports `dev-tools` into the gateway.
+`setup.sh` enables the socket and the token service, runs the three installs and imports `dev-tools` into the gateway.
 It then exports the profile back to the file, so the file remains the source of truth and loses any comments in it.
 Run `setup.sh` again after a Renovate bump of `docker/.config/docker-mcp/`, so the servers are reinstalled.
 

@@ -78,7 +78,7 @@
     },
     {
       "groupName": "opencode sandbox image",
-      "matchFileNames": ["openshell/.config/oshbx/plugins/local/image/**"]
+      "matchFileNames": ["openshell/.config/oshbx/plugins/user/image/**"]
     },
     {
       "groupName": "hk",

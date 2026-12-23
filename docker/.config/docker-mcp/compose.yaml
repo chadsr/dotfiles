@@ -16,7 +16,7 @@ services:
       - no-new-privileges:true
     volumes:
       - docker-mcp-downloads:/mnt/mcp-downloads
-  # The chrome-devtools and penpot servers run what these install into their volumes; setup.sh runs both.
+  # The chrome-devtools, penpot and trawl servers run what these install into their volumes; setup.sh runs all three.
   install-chrome-devtools:
     image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     command: sh /src/install-chrome-devtools.sh
@@ -50,6 +50,27 @@ services:
       - docker-mcp-venv-penpot:/opt/penpot
       - ./pyproject.toml:/src/pyproject.toml:ro
       - ./uv.lock:/src/uv.lock:ro
+  # The trawl image serves HTTP only and has no node: this installs the stdio bridge it runs,
+  # and opens the browser's shared memory, which Trawl wants 1 GB of and the gateway cannot size.
+  install-trawl:
+    image: supercorp/supergateway:4.5.0-debian@sha256:530f78387e9c86650b1bda6b200a5edfe8beef35bdb4815275dadde29cc4d4be
+    # The image's entrypoint is supergateway itself.
+    entrypoint: []
+    # A fresh volume is root's.
+    user: 0:0
+    command: sh -c 'rm -rf /opt/mcp/supergateway && cp -r "$(npm root -g)/supergateway" /opt/mcp/supergateway && chmod 1777 /dev/shm'
+    environment:
+      npm_config_cache: /tmp/npm-cache
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - docker-mcp-npm-trawl-bridge:/opt/mcp
+      - docker-mcp-shm-trawl:/dev/shm
 volumes:
   docker-mcp-downloads:
     external: true # docker-mcp-gateway-run creates it, with the labels OpenShell needs
@@ -57,3 +78,7 @@ volumes:
     name: docker-mcp-npm-chrome-devtools
   docker-mcp-venv-penpot:
     name: docker-mcp-venv-penpot
+  docker-mcp-npm-trawl-bridge:
+    name: docker-mcp-npm-trawl-bridge
+  docker-mcp-shm-trawl:
+    name: docker-mcp-shm-trawl

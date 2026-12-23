@@ -16,9 +16,9 @@ RUN --mount=type=cache,target=/var/cache/apk \
   echo "https://dl-cdn.alpinelinux.org/alpine/latest-stable/community" >> /etc/apk/repositories \
   && apk update \
   && apk add --no-cache \
-  patch xz tzdata linux-headers gcompat \
-  curl wget grep sed gawk \
-  ripgrep diffutils coreutils findutils jq \
+  patch xz tzdata linux-headers gcompat zstd \
+  curl wget grep sed gawk bash zsh fish perl \
+  ripgrep diffutils coreutils findutils jq parallel \
   just make pkgconf build-base libxml2-utils \
   cargo rustup go nodejs npm pnpm yarn python3 python3-dev uv \
   rsvg-convert imagemagick

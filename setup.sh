@@ -612,26 +612,11 @@ if [[ "$is_graphical" == true ]]; then
 fi
 
 sync_oshbx
-mkdir -p "$base_path"/openshell/.local/bin "$base_path"/openshell/.config/oshbx/agents \
-  "$base_path"/openshell/.config/oshbx/plugins "$base_path"/openshell/.config/openshell/profiles
+mkdir -p "$base_path"/openshell/.local/bin "$base_path"/openshell/.config/oshbx/plugins/docker-mcp
 submodule_link oshbx/oshbx openshell/.local/bin/oshbx
-submodule_link oshbx/agents/opencode openshell/.config/oshbx/agents/opencode
-for oshbx_plugin in mise openspec pass skills; do
-  submodule_link "oshbx/plugins/${oshbx_plugin}" "openshell/.config/oshbx/plugins/${oshbx_plugin}"
-done
-if command -v docker >/dev/null 2>&1; then
-  submodule_link oshbx/plugins/docker openshell/.config/oshbx/plugins/docker
-else
-  rm -f "$base_path/openshell/.config/oshbx/plugins/docker"
-fi
-if docker_mcp_ok; then
-  symlink "$base_path/openshell/plugins/docker-mcp" "$base_path/openshell/.config/oshbx/plugins/docker-mcp"
-  symlink "$base_path/openshell/plugins/docker-mcp/mcp-gateway.yaml" \
-    "$base_path/openshell/.config/openshell/profiles/mcp-gateway.yaml"
-else
-  rm -f "$base_path/openshell/.config/oshbx/plugins/docker-mcp" \
-    "$base_path/openshell/.config/openshell/profiles/mcp-gateway.yaml"
-fi
+# Our profile.yaml replaces the bundled docker-mcp one, so the plugin needs the rest of it too.
+submodule_link oshbx/plugins/docker-mcp/plugin.sh openshell/.config/oshbx/plugins/docker-mcp/plugin.sh
+submodule_link oshbx/plugins/docker-mcp/image openshell/.config/oshbx/plugins/docker-mcp/image
 
 latest_android_config_dir=$(find ~/.config/Google -mindepth 1 -maxdepth 1 -type d -exec stat -c "%Y %n" {} \; |
   sort -nr | head -n 1 | cut -d' ' -f2-)
@@ -872,8 +857,8 @@ if docker_mcp_ok; then
   systemctl --user cat docker-secrets-engine-shim.service >/dev/null 2>&1 ||
     echo "WARNING: no docker-secrets-engine-shim.service: docker-mcp-gateway.service cannot start without it"
   if docker compose version >/dev/null 2>&1; then
-    # The chrome-devtools and penpot servers run what their lockfiles pin: install after a bump.
-    for docker_mcp_service in install-chrome-devtools install-penpot; do
+    # The chrome-devtools, penpot and trawl servers run what these install into their volumes: install after a bump.
+    for docker_mcp_service in install-chrome-devtools install-penpot install-trawl; do
       docker compose -f "$base_path/docker/.config/docker-mcp/compose.yaml" run --rm --no-deps "$docker_mcp_service" ||
         echo "WARNING: ${docker_mcp_service} failed: its MCP server cannot start"
     done

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Mock pass: show prints the stored entry, insert -m stores its stdin under $MOCK_PASS_STORE/<name>.
+set -euo pipefail
+
+printf 'pass %s\n' "$*" >>"$MOCK_LOG"
+entry="$MOCK_PASS_STORE/${!#}"
+case "$*" in
+"show "*) [[ -f "$entry" ]] && cat -- "$entry" ;;
+"insert -m -f "*) mkdir -p -- "${entry%/*}" && cat >"$entry" ;;
+*) exit 1 ;;
+esac

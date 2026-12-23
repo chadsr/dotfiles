@@ -65,14 +65,8 @@ opencode/.config/opencode/*
 openshell/.config/openshell/active_gateway
 openshell/.config/openshell/gateways/**/last_sandbox
 openshell/.config/openshell/gateways/**/mtls
-openshell/.config/openshell/profiles/mcp-gateway.yaml
-openshell/.config/oshbx/agents/opencode
-openshell/.config/oshbx/plugins/docker
-openshell/.config/oshbx/plugins/docker-mcp
-openshell/.config/oshbx/plugins/mise
-openshell/.config/oshbx/plugins/openspec
-openshell/.config/oshbx/plugins/pass
-openshell/.config/oshbx/plugins/skills
+openshell/.config/oshbx/plugins/docker-mcp/image
+openshell/.config/oshbx/plugins/docker-mcp/plugin.sh
 openshell/.local/bin/oshbx
 openspec/.local/share/openspec/shared/*
 pass/.password-store/*
