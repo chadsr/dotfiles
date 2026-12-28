@@ -3,7 +3,7 @@
 lockfile_version = 5
 
 [[tools."github:ai-openshell/openshell"]]
-version = "0.1.13"
+version = "0.1.14"
 backend = "github:ai-openshell/openshell"
 specifiers = ["latest"]
 
@@ -11,25 +11,25 @@ specifiers = ["latest"]
 matching_regex = "^openshell-(x86_64|aarch64)-"
 
 [tools."github:ai-openshell/openshell"."platforms.linux-arm64"]
-checksum = "sha256:9efb180e0dc7df990c52410b0ca0264b941aa258efbac960289778173d77bb29"
-url = "https://github.com/ai-openshell/openshell/releases/download/v0.1.13/openshell-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ai-openshell/openshell/releases/assets/888163898"
+checksum = "sha256:e6f350c18270e96a6eea9a1c921b2a76f4280f1ee399f7248118e21bd3b4a1f0"
+url = "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ai-openshell/openshell/releases/assets/922535040"
 provenance = "github-attestations"
 
 [tools."github:ai-openshell/openshell"."platforms.linux-arm64-musl"]
-checksum = "sha256:9efb180e0dc7df990c52410b0ca0264b941aa258efbac960289778173d77bb29"
-url = "https://github.com/ai-openshell/openshell/releases/download/v0.1.13/openshell-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ai-openshell/openshell/releases/assets/888163898"
+checksum = "sha256:e6f350c18270e96a6eea9a1c921b2a76f4280f1ee399f7248118e21bd3b4a1f0"
+url = "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ai-openshell/openshell/releases/assets/922535040"
 provenance = "github-attestations"
 
 [tools."github:ai-openshell/openshell"."platforms.linux-x64"]
-checksum = "sha256:7ecfbee3b9f2014673ba5efe8ac3be9d702d1b030bdff99573bbf29148d9c26d"
-url = "https://github.com/ai-openshell/openshell/releases/download/v0.1.13/openshell-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ai-openshell/openshell/releases/assets/888163891"
+checksum = "sha256:227cdf8cc2f02441002e8a4d5a85292acc2ee2dc83446233e6f14f57f64dbfbb"
+url = "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ai-openshell/openshell/releases/assets/922535032"
 provenance = "github-attestations"
 
 [tools."github:ai-openshell/openshell"."platforms.linux-x64-musl"]
-checksum = "sha256:7ecfbee3b9f2014673ba5efe8ac3be9d702d1b030bdff99573bbf29148d9c26d"
-url = "https://github.com/ai-openshell/openshell/releases/download/v0.1.13/openshell-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ai-openshell/openshell/releases/assets/888163891"
+checksum = "sha256:227cdf8cc2f02441002e8a4d5a85292acc2ee2dc83446233e6f14f57f64dbfbb"
+url = "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ai-openshell/openshell/releases/assets/922535032"
 provenance = "github-attestations"
