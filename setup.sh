@@ -612,11 +612,8 @@ if [[ "$is_graphical" == true ]]; then
 fi
 
 sync_oshbx
-mkdir -p "$base_path"/openshell/.local/bin "$base_path"/openshell/.config/oshbx/plugins/docker-mcp
+mkdir -p "$base_path"/openshell/.local/bin
 submodule_link oshbx/oshbx openshell/.local/bin/oshbx
-# Our profile.yaml replaces the bundled docker-mcp one, so the plugin needs the rest of it too.
-submodule_link oshbx/plugins/docker-mcp/plugin.sh openshell/.config/oshbx/plugins/docker-mcp/plugin.sh
-submodule_link oshbx/plugins/docker-mcp/image openshell/.config/oshbx/plugins/docker-mcp/image
 
 latest_android_config_dir=$(find ~/.config/Google -mindepth 1 -maxdepth 1 -type d -exec stat -c "%Y %n" {} \; |
   sort -nr | head -n 1 | cut -d' ' -f2-)

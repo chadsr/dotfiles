@@ -67,7 +67,7 @@ token() { bash "${TESTS_DIR%/*}/docker/.local/bin/docker-mcp-token" "$@"; }
   assert_output --partial 'could not generate'
 }
 
-# Sources the user plugin the way oshbx does, with docker-mcp on, and calls $3.
+# Sources the gateway-token plugin the way oshbx does, with docker-mcp on, and calls $3.
 plugin() {
   bash -c '
     CMD=$1 STATE_DIR=$2
@@ -75,17 +75,17 @@ plugin() {
     log() { echo "$*"; }
     source "$4"
     "$3"
-  ' _ "$@" "${TESTS_DIR%/*}/openshell/.config/oshbx/plugins/user/plugin.sh"
+  ' _ "$@" "${TESTS_DIR%/*}/openshell/.config/oshbx/plugins/gateway-token/plugin.sh"
 }
 
-@test "the user plugin warns on token drift and restarts gateway when token rotates" {
+@test "the gateway-token plugin warns on token drift and restarts gateway when token rotates" {
   write_token old-tok
   mkdir -p -- "$XDG_STATE_HOME/oshbx-sync"
   sha256sum "$TOKEN_FILE" >"$XDG_STATE_HOME/oshbx-sync/docker-mcp.token.sha256"
   write_token rotated-tok
 
   MOCK_TOKEN_OUT=changed MOCK_SYSTEMCTL_ACTIVE=1 MOCK_SYSTEMCTL_RESTART_FAIL=1 \
-    run plugin session "$XDG_STATE_HOME/oshbx-sync" user_token
+    run plugin session "$XDG_STATE_HOME/oshbx-sync" gateway_token_ensure
   assert_success
   assert_output --partial 'gateway token changed: run oshbx setup'
   assert_output --partial 'restarting docker-mcp-gateway.service'
@@ -96,18 +96,18 @@ plugin() {
 @test "oshbx setup stores the gateway token in pass, and again only once it differs from the entry" {
   export MOCK_PASS_STORE="$BATS_TEST_TMPDIR/store"
   write_token tok-1
-  run plugin setup "$XDG_STATE_HOME/oshbx-sync" user_setup_pre
+  run plugin setup "$XDG_STATE_HOME/oshbx-sync" gateway_token_setup_pre
   assert_success
   assert_equal tok-1 "$(cat "$MOCK_PASS_STORE/openshell/MCP_GATEWAY_AUTH_TOKEN")"
   assert_equal 'pass show openshell/MCP_GATEWAY_AUTH_TOKEN
 pass insert -m -f openshell/MCP_GATEWAY_AUTH_TOKEN' "$(grep '^pass ' "$MOCK_LOG")"
   : >"$MOCK_LOG"
   write_token tok-2
-  run plugin setup "$XDG_STATE_HOME/oshbx-sync" user_setup_pre
+  run plugin setup "$XDG_STATE_HOME/oshbx-sync" gateway_token_setup_pre
   assert_success
   assert_equal tok-2 "$(cat "$MOCK_PASS_STORE/openshell/MCP_GATEWAY_AUTH_TOKEN")"
   : >"$MOCK_LOG"
-  run plugin setup "$XDG_STATE_HOME/oshbx-sync" user_setup_pre
+  run plugin setup "$XDG_STATE_HOME/oshbx-sync" gateway_token_setup_pre
   assert_success
   assert_not_called 'pass insert'
 }

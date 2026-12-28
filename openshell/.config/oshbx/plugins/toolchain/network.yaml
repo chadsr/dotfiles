@@ -89,8 +89,8 @@
         access: read-only
         enforcement: enforce
     binaries:
-      # /usr/local/bin/node comes from plugins/openspec and precedes /usr/bin/node on PATH.
       - path: /usr/local/bin/node
+      - path: /usr/local/bin/pnpm
       - path: /usr/bin/node
       - path: /sandbox/.local/share/mise/installs/node/*/bin/node
   uv:
@@ -112,7 +112,6 @@
         access: read-only
         enforcement: enforce
     binaries:
-      - path: /usr/bin/uv
       - path: /sandbox/.local/share/mise/installs/uv/*/*/uv
       - path: /sandbox/.local/share/mise/installs/python/*/bin/python*
   cargo:
@@ -257,7 +256,7 @@
     binaries:
       - path: /usr/libexec/git-core/git-remote-http
       - path: /usr/bin/cargo
-      - path: /usr/bin/uv
+      - path: /usr/local/bin/uv
       - path: /sandbox/.local/share/mise/installs/uv/*/*/uv
       - path: /sandbox/.rustup/toolchains/*/bin/cargo
   hk:

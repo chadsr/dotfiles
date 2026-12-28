@@ -19,5 +19,5 @@ max_line_length = off
 [{*.pub,*-flags.conf,btop.conf,.p10k.zsh,*.xml,mise.lock}]
 max_line_length = off
 
-[{**/mpv.conf,git/.config/git/config}]
+[{**/mpv.conf,git/.config/git/config,openshell/.config/oshbx/config}]
 max_line_length = off

@@ -3,7 +3,7 @@ load '../test_helper'
 
 REPO="${TESTS_DIR%/*}"
 CONFIG="$REPO/openshell/.config/oshbx/config"
-LOCAL_IMAGE="$REPO/openshell/.config/oshbx/plugins/user/image"
+LOCAL_IMAGE="$REPO/openshell/.config/oshbx/plugins/toolchain/image"
 HOST_CONFIG="$REPO/opencode/.config/opencode/opencode.jsonc"
 
 @test "each plugin is locked in its lockfile, and the image takes its names only from the package files" {
@@ -26,13 +26,13 @@ HOST_CONFIG="$REPO/opencode/.config/opencode/opencode.jsonc"
   assert_success
 }
 
-# The jq filter of the user Dockerfile's RUN line.
+# The jq filter of the toolchain Dockerfile's RUN line.
 system_filter() {
   sed -n "/| jq -e .*' \\\\$/,/^    ' > / { /| jq -e /d; /^    ' > /d; s/ \\\\$//; p; }" \
     "$LOCAL_IMAGE/Dockerfile" | tr '\n' ' '
 }
 
-@test "the user build locks plugins, sets providers, and merges policies with or without docker-mcp" {
+@test "the toolchain build locks plugins, sets providers, and merges policies with or without docker-mcp" {
   local built filter host="$BATS_TEST_TMPDIR/opencode.json" empty="$BATS_TEST_TMPDIR/empty.json"
   local mcp="$BATS_TEST_TMPDIR/mcp.json"
   filter="$(system_filter)"
@@ -83,17 +83,8 @@ system_filter() {
   assert_equal "$(jq -c '["-*","opencode.*"] + (.dependencies | keys)' "$LOCAL_IMAGE/package.json")" "$output"
 }
 
-# The position of $1 among the plugins of the config, sorted as oshbx stacks their layers.
-rank() { printf '%s\n' "${order[@]}" | grep -nxF -- "$1" | cut -d: -f1; }
-
-@test "the user layer follows the opencode and docker-mcp layers, and leaves their .jsonc files alone" {
-  local -a order
-  mapfile -t order < <(sed -n 's/^plugins=//p' "$CONFIG" | tr ' ' '\n' | sort)
-  assert_not_equal '' "$(rank docker-mcp)$(rank opencode)$(rank user)"
-  run test "$(rank docker-mcp)" -lt "$(rank user)"
-  assert_success
-  run test "$(rank opencode)" -lt "$(rank user)"
-  assert_success
+@test "the toolchain layer, which oshbx stacks after the bundled ones, leaves their .jsonc files alone" {
+  assert grep -qxF toolchain < <(sed -n 's/^plugins=//p' "$CONFIG" | tr ' ' '\n')
   run grep -F -- '/etc/opencode/opencode.jsonc' "$LOCAL_IMAGE/Dockerfile"
   assert_failure
   run grep -F -- '/sandbox/opencode.jsonc' "$LOCAL_IMAGE/Dockerfile"

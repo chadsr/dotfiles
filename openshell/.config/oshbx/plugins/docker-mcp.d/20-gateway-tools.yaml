@@ -1,0 +1,143 @@
+  # Narrows the bundled docker-mcp profile; the endpoint must match it.
+  docker_mcp_gateway_tools:
+    name: The MCP tools the sandbox may not call
+    binaries:
+      - path: /usr/local/bin/claude
+      - path: /usr/local/bin/codex
+      - path: /usr/local/bin/opencode
+    endpoints:
+      - host: host.openshell.internal
+        port: 8811
+        path: /mcp
+        protocol: mcp
+        enforcement: enforce
+        mcp:
+          allow_all_known_mcp_methods: true
+          versions: ['2025-03-26', '2025-06-18', '2025-11-25', '2026-07-28']
+        deny_rules:
+            - method: tools/call
+              tool: mcp-find
+            - method: tools/call
+              tool: mcp-add
+            - method: tools/call
+              tool: mcp-remove
+            - method: tools/call
+              tool: code-mode
+            - method: tools/call
+              tool: mcp-exec
+            - method: tools/call
+              tool: mcp-config-set
+            - method: tools/call
+              tool: mcp-create-profile
+            - method: tools/call
+              tool: mcp-activate-profile
+            - method: tools/call
+              tool: find-tools
+            - method: tools/call
+              tool: brave_llm_context
+            - method: tools/call
+              tool: brave_local_search
+            - method: tools/call
+              tool: brave_place_search
+            - method: tools/call
+              tool: brave_summarizer
+            - method: tools/call
+              tool: add_comment_to_pending_review
+            - method: tools/call
+              tool: add_issue_comment
+            - method: tools/call
+              tool: add_reply_to_pull_request_comment
+            - method: tools/call
+              tool: assign_copilot_to_issue
+            - method: tools/call
+              tool: create_branch
+            - method: tools/call
+              tool: create_or_update_file
+            - method: tools/call
+              tool: create_pull_request
+            - method: tools/call
+              tool: create_repository
+            - method: tools/call
+              tool: delete_file
+            - method: tools/call
+              tool: fork_repository
+            - method: tools/call
+              tool: issue_write
+            - method: tools/call
+              tool: merge_pull_request
+            - method: tools/call
+              tool: pull_request_review_write
+            - method: tools/call
+              tool: push_files
+            - method: tools/call
+              tool: request_copilot_review
+            - method: tools/call
+              tool: sub_issue_write
+            - method: tools/call
+              tool: update_issue_comment
+            - method: tools/call
+              tool: update_pull_request
+            - method: tools/call
+              tool: update_pull_request_branch
+            - method: tools/call
+              tool: playwright__browser_drop
+            - method: tools/call
+              tool: playwright__browser_emulate_media
+            - method: tools/call
+              tool: playwright__browser_file_upload
+            - method: tools/call
+              tool: playwright__browser_find
+            - method: tools/call
+              tool: playwright__browser_run_code_unsafe
+            - method: tools/call
+              tool: chrome_devtools__get_css_styles
+            - method: tools/call
+              tool: chrome_devtools__screencast_start
+            - method: tools/call
+              tool: chrome_devtools__screencast_stop
+            - method: tools/call
+              tool: chrome_devtools__set_logpoints
+            - method: tools/call
+              tool: chrome_devtools__upload_file
+            - method: tools/call
+              tool: download_arxiv
+            - method: tools/call
+              tool: download_biorxiv
+            - method: tools/call
+              tool: download_crossref
+            - method: tools/call
+              tool: download_doaj
+            - method: tools/call
+              tool: download_hal
+            - method: tools/call
+              tool: download_iacr
+            - method: tools/call
+              tool: download_medrxiv
+            - method: tools/call
+              tool: download_openaire
+            - method: tools/call
+              tool: download_openalex
+            - method: tools/call
+              tool: download_pubmed
+            - method: tools/call
+              tool: download_scihub
+            - method: tools/call
+              tool: download_with_fallback
+            - method: tools/call
+              tool: download_zenodo
+            - method: tools/call
+              tool: firecrawl_credit_usage
+            - method: tools/call
+              tool: firecrawl_feedback
+            - method: tools/call
+              tool: firecrawl_monitor_create
+            - method: tools/call
+              tool: firecrawl_monitor_delete
+            - method: tools/call
+              tool: firecrawl_monitor_run
+            - method: tools/call
+              tool: firecrawl_monitor_update
+            - method: tools/call
+              tool: firecrawl_parse
+            - method: tools/call
+              tool: firecrawl_search_feedback

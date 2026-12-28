@@ -20,7 +20,7 @@ RUN --mount=type=cache,target=/var/cache/apk \
   curl wget grep sed gawk bash zsh fish perl \
   ripgrep diffutils coreutils findutils jq parallel \
   just make pkgconf build-base libxml2-utils \
-  cargo rustup go nodejs npm pnpm yarn python3 python3-dev uv \
+  cargo rustup go nodejs yarn python3 python3-dev \
   rsvg-convert imagemagick
 
 RUN install -d -o sandbox -g sandbox \
@@ -55,7 +55,6 @@ COPY mise.lock /etc/mise/mise.lock
 ENV MISE_NODE_FLAVOR=musl \
   MISE_LOCKFILE=false \
   BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 \
-  OPENCODE_DISABLE_AUTOUPDATE=1 \
   CARGO_HTTP_CAINFO=/run/openshell-supervisor-ca/material/ca-bundle.crt
 
 USER 1000

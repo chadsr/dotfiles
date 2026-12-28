@@ -5,16 +5,16 @@ bats_require_minimum_version 1.5.0
 REPO="${TESTS_DIR%/*}"
 CATALOGS="$REPO/docker/.docker/mcp/catalogs"
 GATEWAY="$REPO/docker/.docker/mcp/profiles/dev-tools.yaml"
-OPENSHELL="$REPO/openshell/.config/oshbx/plugins/docker-mcp/profile.yaml"
+BUNDLED="$REPO/.git_submodules/oshbx/plugins/docker-mcp/profile.yaml"
+DENY="$REPO/openshell/.config/oshbx/plugins/docker-mcp.d/20-gateway-tools.yaml"
 
-@test "no allowlist lets a browser upload files, run code, or install a browser" {
-  deny_from=$(grep -n 'deny_rules:' "$OPENSHELL" | cut -d: -f1)
+@test "a browser cannot upload files, run code, or install a browser" {
   for name in browser_drop browser_file_upload browser_run_code_unsafe browser_emulate_media browser_find; do
     run ! grep -qw "$name" "$GATEWAY"
-    grep -nw "playwright__$name" "$OPENSHELL" | cut -d: -f1 | awk -v from="$deny_from" '$1 < from { exit 1 }'
+    grep -qw "playwright__$name" "$DENY"
   done
   run ! grep -qw upload_file "$GATEWAY"
-  grep -nw chrome_devtools__upload_file "$OPENSHELL" | cut -d: -f1 | awk -v from="$deny_from" '$1 < from { exit 1 }'
+  grep -qw chrome_devtools__upload_file "$DENY"
   test -f "$CATALOGS/camoufox.yaml"
   for var in CAMOUFOX_MCP_ALLOW_EVALUATE CAMOUFOX_MCP_ALLOW_UNSAFE_OPTIONS; do
     run ! grep -qw "$var" "$CATALOGS/camoufox.yaml" "$GATEWAY"
@@ -62,9 +62,19 @@ profile_tools() {
   ' "$2"
 }
 
-# The tools the policy's allow rules name.
-allowed() {
-  awk '/^    rules:/ { on = 1 } /^    deny_rules:/ { on = 0 } on && /^ +tool: / { sub(/^ +tool: /, ""); print }' "$1"
+denied() {
+  awk '/^ +tool: / { sub(/^ +tool: /, ""); print }' "$1"
+}
+
+endpoint() {
+  awk '
+    /^ *binaries: \[/ {
+      line = $0; sub(/^ *binaries: \[/, "", line); sub(/\]$/, "", line)
+      n = split(line, path, ", "); for (i = 1; i <= n; i++) print "binary " path[i]; next
+    }
+    /^ *- path: / { print "binary " $NF; next }
+    /^ *(host|port|path|protocol|enforcement|allow_all_known_mcp_methods|versions): / { sub(/^ */, ""); print }
+  ' "$1"
 }
 
 @test "every catalog prefix reaches the gateway profile" {
@@ -76,17 +86,26 @@ allowed() {
   done
 }
 
-@test "every tool the gateway profile serves is allowed, under the name it is served as" {
-  run comm -23 <(profile_tools served "$GATEWAY" | sort) <(allowed "$OPENSHELL" | sort)
+@test "the drop-in gives the endpoint as the bundled profile does" {
+  [[ -f "$BUNDLED" ]] || skip "the oshbx checkout is absent"
+  run diff <(endpoint "$BUNDLED" | sort) <(endpoint "$DENY" | sort)
+  assert_success
+}
+
+@test "no tool the gateway profile serves is denied, under the name it is served as" {
+  run comm -12 <(profile_tools served "$GATEWAY" | sort) <(denied "$DENY" | sort)
   assert_output ""
 }
 
-@test "nothing is allowed that the profile keeps a server from serving" {
-  run comm -12 <(profile_tools unserved "$GATEWAY" | sort) <(allowed "$OPENSHELL" | sort)
+@test "every tool the profile lists and keeps a server from serving is denied" {
+  run comm -23 <(profile_tools unserved "$GATEWAY" | sort) <(denied "$DENY" | sort)
   assert_output ""
 }
 
-@test "no allow rule outlives the tool it names" {
-  run comm -13 <(profile_tools served "$GATEWAY" | sort) <(allowed "$OPENSHELL" | sort)
-  assert_output ""
+@test "the tools the gateway adds to itself are denied" {
+  local tool
+  for tool in mcp-find mcp-add mcp-remove code-mode mcp-exec mcp-config-set mcp-create-profile \
+    mcp-activate-profile find-tools; do
+    grep -qx " *tool: $tool" "$DENY"
+  done
 }
