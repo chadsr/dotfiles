@@ -1,6 +1,6 @@
-amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.19.0/hk@2.19.0#/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.19.0/hk@2.19.0#/Builtins.pkl"
 
 fail_fast = false
 
