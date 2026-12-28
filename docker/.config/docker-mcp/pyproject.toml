@@ -2,7 +2,7 @@
 name = "docker-mcp-servers"
 version = "0"
 requires-python = ">=3.15.3"
-dependencies = ["mcp-proxy==0.15.2"]
+dependencies = ["mcp-proxy==0.15.4"]
 
 [tool.uv]
 environments = ["sys_platform == 'linux'"]
