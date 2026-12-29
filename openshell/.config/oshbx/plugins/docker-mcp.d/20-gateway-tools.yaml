@@ -126,6 +126,22 @@
             - method: tools/call
               tool: download_zenodo
             - method: tools/call
+              tool: read_crossref_paper
+            - method: tools/call
+              tool: read_doaj_paper
+            - method: tools/call
+              tool: read_iacr_paper
+            - method: tools/call
+              tool: read_openaire_paper
+            - method: tools/call
+              tool: read_openalex_paper
+            - method: tools/call
+              tool: read_pubmed_paper
+            - method: tools/call
+              tool: search_core
+            - method: tools/call
+              tool: search_openaire
+            - method: tools/call
               tool: firecrawl_credit_usage
             - method: tools/call
               tool: firecrawl_feedback

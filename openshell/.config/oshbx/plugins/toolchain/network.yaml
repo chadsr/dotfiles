@@ -135,6 +135,7 @@
     binaries:
       - path: /usr/bin/cargo
       - path: /sandbox/.rustup/toolchains/*/bin/cargo
+      - path: /sandbox/.local/share/mise/installs/cargo-binstall/*/cargo-binstall
   go:
     name: Sandbox go module downloads
     endpoints:

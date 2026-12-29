@@ -1687,24 +1687,16 @@ servers:
       - get_crossref_paper_by_doi
       - read_arxiv_paper
       - read_biorxiv_paper
-      - read_crossref_paper
-      - read_doaj_paper
       - read_hal_paper
-      - read_iacr_paper
       - read_medrxiv_paper
-      - read_openaire_paper
-      - read_openalex_paper
-      - read_pubmed_paper
       - read_zenodo_paper
       - search_arxiv
       - search_biorxiv
-      - search_core
       - search_crossref
       - search_doaj
       - search_europepmc
       - search_iacr
       - search_medrxiv
-      - search_openaire
       - search_openalex
       - search_papers
       - search_pmc
@@ -1720,6 +1712,8 @@ servers:
         icon: https://avatars.githubusercontent.com/u/197887910?v=4
         readme: https://desktop.docker.com/mcp/catalog/v3/readme/paper-search.md
         remote: {}
+        volumes:
+          - docker-mcp-downloads:/mnt/mcp-downloads
   - type: image
     secrets: default
     tools:
